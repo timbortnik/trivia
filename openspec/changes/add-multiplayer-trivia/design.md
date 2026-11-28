@@ -129,7 +129,7 @@ Phases advance on server timers, and the host's only controls are `start` and `p
 ### D13. Node version: 24 LTS
 Node 22 reaches end of life in April 2027, so the service runs on Node 24 LTS. `.node-version` pins only the major version (`24`). The code uses nothing newer than Node 22, so local development on 22 still works.
 
-Not yet checked: whether Render supports Node 24, and whether a major-only pin makes each build use the newest 24.x patch. Confirm both in the first deploy (task 7.5).
+Render's Node docs (checked 2026-11-28) show Node 24 is supported; it is Render's own default (24.22.1). `.node-version` takes precedence over `engines` in `package.json`. The docs don't say how a bare `24` resolves. Render resolves version ranges with `node-version-alias`, so it probably means the newest 24.x. Confirm in the first deploy's build log (task 7.5).
 
 ### D14. Patching workflow
 - GitHub Dependabot opens pull requests for `ws` and for the GitHub Actions used by the Pages workflow.
@@ -147,7 +147,7 @@ Alternative rejected: having the Node server also serve `public/` in development
 - **Pages**: `.github/workflows/pages.yml` publishes `public/` with GitHub's official Pages actions on pushes to `main` that touch `public/**`. The custom domain is set in the repository's Pages settings.
 - **Render**: auto-deploys from `render.yaml`, with a build filter limited to the server's files (`server/**`, `data/**`, `package*.json`, `.node-version`, `render.yaml`). A push that only changes the page then doesn't restart the server and end games in progress.
 
-Not yet checked: whether Render supports build filters in `render.yaml` (task 7.1). Without them, every push redeploys the server, which is harmless except for interrupting live games.
+Render's Blueprint docs (checked 2026-11-28) define `buildFilter.paths` with no plan restriction stated, and `autoDeployTrigger: commit` replaces the deprecated `autoDeploy`. Whether the filter actually skips page-only pushes on the free plan is confirmed in task 7.1. Without it, every push redeploys the server, which is harmless except for interrupting live games.
 
 ### D17. Wire contract (binding)
 The client and server are built separately, so this contract is fixed: a change to it means changing both sides. All messages are JSON text frames with a `type` field.

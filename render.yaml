@@ -1,0 +1,23 @@
+# Render Blueprint for the game server (design D1, D13, D16).
+# The browser client is deployed separately to GitHub Pages (.github/workflows/pages.yml).
+services:
+  - type: web
+    name: trivia-server
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm ci --omit=dev
+    startCommand: node server/index.js
+    healthCheckPath: /healthz
+    autoDeployTrigger: commit
+    # Only server changes redeploy (and restart) the server; client-only pushes don't.
+    buildFilter:
+      paths:
+        - server/**
+        - data/**
+        - package.json
+        - package-lock.json
+        - .node-version
+        - render.yaml
+    domains:
+      - trivia-server.bortnik.org

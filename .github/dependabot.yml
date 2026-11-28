@@ -1,0 +1,11 @@
+# Keeps ws and the Pages workflow's actions patched (design D14).
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
