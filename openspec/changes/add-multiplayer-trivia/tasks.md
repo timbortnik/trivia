@@ -29,8 +29,8 @@
 
 ## 5. Browser client
 
-- [ ] 5.1 Build `public/index.html` and `public/style.css` with screens for home (create or join), lobby, question, reveal and final, readable at 400 px width. Add an `npm run client` script that serves `public/` on port 8080 with `python3 -m http.server` (design D15). Verify by running `npm run client` and opening each screen at `http://localhost:8080` at phone width.
-- [ ] 5.2 Build `public/app.js`:
+- [x] 5.1 Build `public/index.html` and `public/style.css` with screens for home (create or join), lobby, question, reveal and final, readable at 400 px width. Add an `npm run client` script that serves `public/` on port 8080 with `python3 -m http.server` (design D15). Verify by running `npm run client` and opening each screen at `http://localhost:8080` at phone width.
+- [x] 5.2 Build `public/app.js`:
   - pick the server address as in design D15 (`ws://localhost:3000/ws` on localhost, otherwise `wss://trivia-server.bortnik.org/ws`);
   - if the first connection fails, show the "game server is starting, may take up to a minute" notice, keep the form usable, and send the queued create or join request once connected;
   - connect, then create, join or rejoin, storing the token in `localStorage` per room;
@@ -46,7 +46,7 @@
   - refresh mid-question and see your choice kept;
   - stop the server and see the reconnecting notice;
   - open a second tab and see the first one say the game is open elsewhere.
-- [ ] 5.3 Add join by link: `?room=ABCD` pre-fills the code, and the lobby has a "copy link" button that builds the link from the page's own origin and path. Verify that opening a copied link in a fresh browser profile asks only for a nickname.
+- [x] 5.3 Add join by link: `?room=ABCD` pre-fills the code, and the lobby has a "copy link" button that builds the link from the page's own origin and path. Verify that opening a copied link in a fresh browser profile asks only for a nickname.
 
 ## 6. Integration and docs
 
