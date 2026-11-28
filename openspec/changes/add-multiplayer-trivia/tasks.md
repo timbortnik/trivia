@@ -51,7 +51,7 @@
 ## 6. Integration and docs
 
 - [x] 6.1 Write an end-to-end test (`test/e2e.test.js`): start the server on a random port with short timings, connect two players with Node's built-in `WebSocket`, play a 2-question game. Assert the phase order, the scores and that answers stay secret during questions. Verify `npm test` passes in full.
-- [ ] 6.2 Write `README.md` covering: running locally (`npm start` plus `npm run client`), running tests, the question file format, both deploys (Pages and Render) with their DNS records, and the cold-start tip (open the link a minute early). Verify every command in it runs as written from a fresh clone.
+- [x] 6.2 Write `README.md` covering: running locally (`npm start` plus `npm run client`), running tests, the question file format, both deploys (Pages and Render) with their DNS records, and the cold-start tip (open the link a minute early). Verify every command in it runs as written from a fresh clone.
 
 ## 7. Deployment
 
