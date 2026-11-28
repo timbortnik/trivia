@@ -1,0 +1,144 @@
+// realtime-sync spec scenarios at the protocol level (design D17).
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { setTimeout as sleep } from 'node:timers/promises';
+import WsClient from 'ws';
+import { startServer, connect, enter } from './ws-client.js';
+
+test('malformed and invalid messages get bad_message and change no state', async (t) => {
+  const server = await startServer();
+  t.after(() => server.close());
+  const { client, joined } = await enter(server.url, { type: 'create', nickname: 'Host' });
+  const room = server.lobby.rooms.get(joined.code);
+  const version = room.version;
+
+  const cases = [
+    'not json',
+    '[1,2]',
+    JSON.stringify({ nickname: 'x' }),
+    JSON.stringify({ type: 'nope' }),
+    JSON.stringify({ type: 'join', code: 'ABCD' }),
+    JSON.stringify({ type: 'answer', questionIndex: '0', option: 1 }),
+    JSON.stringify({ type: 'answer', questionIndex: 0, option: 1.5 }),
+  ];
+  for (const text of cases) {
+    client.send(text);
+    const error = await client.next('error');
+    assert.equal(error.code, 'bad_message', text);
+    assert.ok(error.message.length > 0);
+  }
+  assert.equal(room.version, version);
+  client.close();
+});
+
+test('a message over 4 KB closes the connection with 1009', async (t) => {
+  const server = await startServer();
+  t.after(() => server.close());
+  const client = connect(server.url);
+  await client.opened;
+  client.send(JSON.stringify({ type: 'create', nickname: 'x'.repeat(5000) }));
+  assert.equal((await client.closed).code, 1009);
+});
+
+test('refused requests get readable errors: not_in_room, already_in_room, room_not_found', async (t) => {
+  const server = await startServer();
+  t.after(() => server.close());
+  const lone = connect(server.url);
+  await lone.opened;
+  lone.send({ type: 'start' });
+  assert.equal((await lone.next('error')).code, 'not_in_room');
+  lone.send({ type: 'join', code: 'QQQQ', nickname: 'Bob' });
+  const missing = await lone.next('error');
+  assert.equal(missing.code, 'room_not_found');
+  assert.match(missing.message, /QQQQ/);
+
+  const { client } = await enter(server.url, { type: 'create', nickname: 'Host' });
+  client.send({ type: 'create', nickname: 'Again' });
+  assert.equal((await client.next('error')).code, 'already_in_room');
+  lone.close();
+  client.close();
+});
+
+test('snapshot on join, and every change reaches every player with a higher version', async (t) => {
+  const server = await startServer();
+  t.after(() => server.close());
+  const host = await enter(server.url, { type: 'create', nickname: 'Host' });
+  assert.equal(host.state.phase, 'lobby');
+  assert.equal(host.state.you.isHost, true);
+
+  const bob = await enter(server.url, { type: 'join', code: host.joined.code.toLowerCase(), nickname: 'Bob' });
+  assert.equal(bob.state.players.length, 2);
+  const hostSees = await host.client.next('state');
+  assert.ok(hostSees.version > host.state.version);
+  assert.equal(hostSees.players.length, 2);
+  host.client.close();
+  bob.client.close();
+});
+
+test('rejoin mid-reveal shows the reveal immediately', async (t) => {
+  const server = await startServer({ QUESTION_MS: 5000, REVEAL_MS: 5000 });
+  t.after(() => server.close());
+  const host = await enter(server.url, { type: 'create', nickname: 'Host' });
+  host.client.send({ type: 'start' });
+  const question = await host.client.next((m) => m.type === 'state' && m.phase === 'question');
+  host.client.send({ type: 'answer', questionIndex: question.questionIndex, option: 0 });
+  await host.client.next((m) => m.type === 'state' && m.phase === 'reveal');
+  host.client.close();
+  await host.client.closed;
+
+  const back = await enter(server.url, { type: 'rejoin', code: host.joined.code, token: host.joined.token });
+  assert.equal(back.joined.playerId, host.joined.playerId);
+  assert.equal(back.state.phase, 'reveal');
+  assert.equal(back.state.you.choice, 0);
+  assert.equal(typeof back.state.reveal.correct, 'number');
+  back.client.close();
+});
+
+test('second tab: first connection gets replaced and is closed with 4001; player stays connected', async (t) => {
+  const server = await startServer();
+  t.after(() => server.close());
+  const first = await enter(server.url, { type: 'create', nickname: 'Host' });
+  const second = await enter(server.url, { type: 'rejoin', code: first.joined.code, token: first.joined.token });
+
+  await first.client.next('replaced');
+  assert.equal((await first.client.closed).code, 4001);
+  await sleep(50);
+  const player = server.lobby.rooms.get(first.joined.code).players.get(first.joined.playerId);
+  assert.equal(player.connected, true);
+  assert.equal(second.state.players[0].connected, true);
+  second.client.close();
+});
+
+test('client-supplied timing is ignored: points come from server receive time', async (t) => {
+  const server = await startServer({ QUESTION_MS: 2000, REVEAL_MS: 5000 });
+  t.after(() => server.close());
+  const host = await enter(server.url, { type: 'create', nickname: 'Host' });
+  host.client.send({ type: 'start' });
+  const question = await host.client.next((m) => m.type === 'state' && m.phase === 'question');
+  await sleep(500);
+  const correct = server.lobby.rooms.get(host.joined.code).questions[question.questionIndex].correct;
+  host.client.send({ type: 'answer', questionIndex: question.questionIndex, option: correct, elapsedMs: 0 });
+  const reveal = await host.client.next((m) => m.type === 'state' && m.phase === 'reveal');
+  const gained = reveal.reveal.gained[host.joined.playerId];
+  assert.ok(gained >= 500 && gained <= 900, `gained ${gained} should reflect ~500 ms elapsed`);
+  host.client.close();
+});
+
+test('heartbeat: a connection that stops answering pings is closed and the player marked disconnected', async (t) => {
+  const server = await startServer({ HEARTBEAT_MS: 100 });
+  t.after(() => server.close());
+  const silent = await enter(server.url, { type: 'create', nickname: 'Silent' }, {
+    Impl: WsClient,
+    options: { autoPong: false },
+  });
+  const lively = await enter(server.url, { type: 'join', code: silent.joined.code, nickname: 'Lively' });
+
+  await silent.client.closed;
+  const update = await lively.client.next(
+    (m) => m.type === 'state' && m.players.some((p) => p.nickname === 'Silent' && !p.connected),
+  );
+  assert.ok(update);
+  await sleep(350); // several more heartbeats: the answering client stays connected
+  assert.equal(lively.client.ws.readyState, WebSocket.OPEN);
+  lively.client.close();
+});
