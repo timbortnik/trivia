@@ -1265,5 +1265,1657 @@
     "correct": 0,
     "category": "Food & Drink",
     "difficulty": "hard"
+  },
+  {
+    "text": "Which data structure is a chain of nodes in which each node points to the next one?",
+    "options": ["Array", "Hash table", "Stack", "Linked list"],
+    "correct": 3,
+    "category": "Computer Science",
+    "difficulty": "easy"
+  },
+  {
+    "text": "In a tree data structure, what is the single node at the top, which has no parent, called?",
+    "options": ["Root", "Leaf", "Head", "Branch"],
+    "correct": 0,
+    "category": "Computer Science",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which algorithm orders a list by repeatedly swapping adjacent items that are in the wrong order?",
+    "options": ["Merge sort", "Bubble sort", "Selection sort", "Quicksort"],
+    "correct": 1,
+    "category": "Computer Science",
+    "difficulty": "easy"
+  },
+  {
+    "text": "What is the classic name for finding the shortest round trip that visits each of several cities once?",
+    "options": ["Knapsack problem", "Bin packing problem", "Travelling salesman problem", "Königsberg bridge problem"],
+    "correct": 2,
+    "category": "Computer Science",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which algorithm design strategy splits a problem into smaller parts, solves each, then combines the results?",
+    "options": ["Greedy algorithm", "Exhaustive search", "Backtracking", "Divide and conquer"],
+    "correct": 3,
+    "category": "Computer Science",
+    "difficulty": "easy"
+  },
+  {
+    "text": "What is quicksort's worst-case time complexity?",
+    "options": ["O(n²)", "O(n log n)", "O(n)", "O(log n)"],
+    "correct": 0,
+    "category": "Computer Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "What is the average time complexity of looking up a key in a hash table?",
+    "options": ["O(log n)", "O(1)", "O(n)", "O(n log n)"],
+    "correct": 1,
+    "category": "Computer Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which traversal of a binary search tree visits its keys from smallest to largest?",
+    "options": ["Pre-order", "Post-order", "In-order", "Level-order"],
+    "correct": 2,
+    "category": "Computer Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which data structure, often stored in an array, always keeps its smallest or largest item at the root?",
+    "options": ["Binary heap", "Hash table", "Red-black tree", "Skip list"],
+    "correct": 0,
+    "category": "Computer Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which ancient Greek mathematician gave his name to a classic method for finding the greatest common divisor?",
+    "options": ["Pythagoras", "Euclid", "Archimedes", "Eratosthenes"],
+    "correct": 1,
+    "category": "Computer Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "What is a sorting algorithm called if it keeps items with equal keys in their original relative order?",
+    "options": ["In-place", "Adaptive", "Online", "Stable"],
+    "correct": 3,
+    "category": "Computer Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "How many edges does a tree with 10 nodes have?",
+    "options": ["9", "10", "11", "45"],
+    "correct": 0,
+    "category": "Computer Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which pathfinding algorithm, published in 1968, extends Dijkstra's with an estimate of the distance left to the goal?",
+    "options": ["Bellman–Ford", "A* search", "Floyd–Warshall", "Prim's algorithm"],
+    "correct": 1,
+    "category": "Computer Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which algorithm for ordering a list did John von Neumann invent in 1945?",
+    "options": ["Heapsort", "Shellsort", "Merge sort", "Insertion sort"],
+    "correct": 2,
+    "category": "Computer Science",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Rudolf Bayer and Edward McCreight invented the B-tree while working at which company?",
+    "options": ["IBM", "Bell Labs", "Xerox PARC", "Boeing"],
+    "correct": 3,
+    "category": "Computer Science",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which applied mathematician coined the term \"dynamic programming\"?",
+    "options": ["Richard Bellman", "George Dantzig", "Alan Turing", "Norbert Wiener"],
+    "correct": 0,
+    "category": "Computer Science",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which minimum spanning tree method takes edges in order of weight, lightest first, adding each one that makes no cycle?",
+    "options": ["Prim's algorithm", "Kruskal's algorithm", "Borůvka's algorithm", "Dijkstra's algorithm"],
+    "correct": 1,
+    "category": "Computer Science",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which string-search algorithm uses a rolling hash to compare the pattern with each part of the text?",
+    "options": ["Boyer–Moore", "Knuth–Morris–Pratt", "Rabin–Karp", "Aho–Corasick"],
+    "correct": 2,
+    "category": "Computer Science",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which abstract model of computation, described in 1936, reads and writes symbols on an infinite tape?",
+    "options": ["Von Neumann machine", "Analytical Engine", "Turing machine", "Difference Engine"],
+    "correct": 2,
+    "category": "Computer Science",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which classic encryption method shifts every letter of a message a fixed number of places along the alphabet?",
+    "options": ["Vigenère cipher", "Caesar cipher", "Playfair cipher", "Atbash cipher"],
+    "correct": 1,
+    "category": "Computer Science",
+    "difficulty": "easy"
+  },
+  {
+    "text": "In Big O notation, which expression describes a running time that stays the same whatever the input size?",
+    "options": ["O(n)", "O(log n)", "O(n log n)", "O(1)"],
+    "correct": 3,
+    "category": "Computer Science",
+    "difficulty": "easy"
+  },
+  {
+    "text": "In complexity theory, what does the class name NP stand for?",
+    "options": ["Nondeterministic polynomial time", "Non-polynomial time", "Nearly polynomial time", "Normalized polynomial time"],
+    "correct": 0,
+    "category": "Computer Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which famous undecidable question asks whether a program will eventually finish running on a given input?",
+    "options": ["Busy beaver problem", "Entscheidungsproblem", "Post correspondence problem", "Halting problem"],
+    "correct": 3,
+    "category": "Computer Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Who proposed the hierarchy that sorts formal grammars into regular, context-free, context-sensitive and unrestricted?",
+    "options": ["John Backus", "Noam Chomsky", "Peter Naur", "Dana Scott"],
+    "correct": 1,
+    "category": "Computer Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In information theory, what name is given to the average information content of a message source?",
+    "options": ["Redundancy", "Bandwidth", "Entropy", "Capacity"],
+    "correct": 2,
+    "category": "Computer Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "The security of the RSA cryptosystem rests on the difficulty of which mathematical task?",
+    "options": ["Factoring large integers", "Computing discrete logarithms", "Finding short lattice vectors", "Solving the knapsack problem"],
+    "correct": 0,
+    "category": "Computer Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "For n items, a sort that only compares pairs must make at least on the order of how many comparisons in the worst case?",
+    "options": ["n", "n log n", "log n", "n²"],
+    "correct": 1,
+    "category": "Computer Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "As n grows without limit, which function grows fastest?",
+    "options": ["2ⁿ", "n¹⁰⁰", "n!", "100ⁿ"],
+    "correct": 2,
+    "category": "Computer Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "What is the number of positions at which two strings of equal length differ called?",
+    "options": ["Levenshtein distance", "Hamming distance", "Jaccard distance", "Euclidean distance"],
+    "correct": 1,
+    "category": "Computer Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which method, published in 1976, lets two parties agree on a shared secret key over a public channel?",
+    "options": ["Diffie–Hellman", "Needham–Schroeder", "Fiat–Shamir", "Goldwasser–Micali"],
+    "correct": 0,
+    "category": "Computer Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "The Cook–Levin theorem showed that which problem is NP-complete?",
+    "options": ["Travelling salesman", "Integer programming", "Subset sum", "Boolean satisfiability"],
+    "correct": 3,
+    "category": "Computer Science",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which abstract machine recognizes exactly the class of context-free languages?",
+    "options": ["Finite automaton", "Pushdown automaton", "Linear bounded automaton", "Turing machine"],
+    "correct": 1,
+    "category": "Computer Science",
+    "difficulty": "hard"
+  },
+  {
+    "text": "In algorithmic information theory, what is the length of the shortest program that outputs a given string called?",
+    "options": ["Shannon entropy", "Busy beaver number", "Kolmogorov complexity", "Cyclomatic number"],
+    "correct": 2,
+    "category": "Computer Science",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which result states that all non-trivial semantic properties of programs are undecidable?",
+    "options": ["Rice's theorem", "Savitch's theorem", "Gödel's incompleteness theorem", "Ladner's theorem"],
+    "correct": 0,
+    "category": "Computer Science",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Grover's quantum algorithm searches n unsorted items using on the order of how many queries?",
+    "options": ["log n", "√n", "∛n", "n/2"],
+    "correct": 1,
+    "category": "Computer Science",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which result says every long enough string in a regular language has a part that can be repeated any number of times?",
+    "options": ["Zorn's lemma", "Yoneda lemma", "Burnside's lemma", "Pumping lemma"],
+    "correct": 3,
+    "category": "Computer Science",
+    "difficulty": "hard"
+  },
+  {
+    "text": "What kind of program translates source code into machine code before that code runs?",
+    "options": ["Interpreter", "Compiler", "Debugger", "Linker"],
+    "correct": 1,
+    "category": "Computer Science",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which data type can hold only two values, true and false?",
+    "options": ["Char", "String", "Float", "Boolean"],
+    "correct": 3,
+    "category": "Computer Science",
+    "difficulty": "easy"
+  },
+  {
+    "text": "In object-oriented programming, what lets a class take on the fields and methods of a parent class?",
+    "options": ["Encapsulation", "Polymorphism", "Inheritance", "Abstraction"],
+    "correct": 2,
+    "category": "Computer Science",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which programming language shares its name with an Indonesian island?",
+    "options": ["Java", "Ruby", "Perl", "Swift"],
+    "correct": 0,
+    "category": "Computer Science",
+    "difficulty": "easy"
+  },
+  {
+    "text": "In programming, what is a named storage location whose value can change while the program runs?",
+    "options": ["Constant", "Variable", "Operator", "Keyword"],
+    "correct": 1,
+    "category": "Computer Science",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which programming language did Dennis Ritchie develop at Bell Labs in the early 1970s?",
+    "options": ["Go", "R", "C", "D"],
+    "correct": 2,
+    "category": "Computer Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Who designed the C++ programming language, first released in 1985?",
+    "options": ["Bjarne Stroustrup", "Niklaus Wirth", "James Gosling", "Ken Thompson"],
+    "correct": 0,
+    "category": "Computer Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "What is the name for automatically freeing memory that a program no longer uses?",
+    "options": ["Memory swapping", "Stack unwinding", "Defragmentation", "Garbage collection"],
+    "correct": 3,
+    "category": "Computer Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Haskell and Erlang are best known as examples of which programming paradigm?",
+    "options": ["Object-oriented", "Functional", "Logic", "Procedural"],
+    "correct": 1,
+    "category": "Computer Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which programming language did Yukihiro Matsumoto create in Japan in the mid-1990s?",
+    "options": ["Perl", "Lua", "Ruby", "Python"],
+    "correct": 2,
+    "category": "Computer Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which language did Niklaus Wirth name after a 17th-century French mathematician?",
+    "options": ["Ada", "Modula-2", "Oberon", "Pascal"],
+    "correct": 3,
+    "category": "Computer Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In a famous 1968 letter, Edsger Dijkstra argued against using which programming statement?",
+    "options": ["GOTO", "WHILE", "SWITCH", "RETURN"],
+    "correct": 0,
+    "category": "Computer Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In which paradigm does code describe the result it wants and leave the steps to the system?",
+    "options": ["Imperative", "Procedural", "Declarative", "Structured"],
+    "correct": 2,
+    "category": "Computer Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Java compilers turn source files into what format, which the Java Virtual Machine then runs?",
+    "options": ["Bytecode", "Microcode", "Assembly code", "Pseudocode"],
+    "correct": 0,
+    "category": "Computer Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "What is it called when a compiler works out what kind of value a variable holds without the code saying so?",
+    "options": ["Type casting", "Type coercion", "Type erasure", "Type inference"],
+    "correct": 3,
+    "category": "Computer Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which language, created in Norway in the 1960s, introduced classes and objects?",
+    "options": ["ALGOL 68", "Simula 67", "Smalltalk", "Modula-2"],
+    "correct": 1,
+    "category": "Computer Science",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which programming language did John McCarthy begin developing at MIT in 1958?",
+    "options": ["Fortran", "COBOL", "APL", "Lisp"],
+    "correct": 3,
+    "category": "Computer Science",
+    "difficulty": "hard"
+  },
+  {
+    "text": "What is turning a function of several arguments into a chain of one-argument functions called?",
+    "options": ["Currying", "Memoization", "Inlining", "Boxing"],
+    "correct": 0,
+    "category": "Computer Science",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which feature, added to ALGOL W in 1965, did Tony Hoare later call his \"billion-dollar mistake\"?",
+    "options": ["Global variable", "Pointer arithmetic", "Null reference", "Implicit conversion"],
+    "correct": 2,
+    "category": "Computer Science",
+    "difficulty": "hard"
+  },
+  {
+    "text": "What does the letter \"S\" at the end of \"HTTPS\" stand for?",
+    "options": ["Server", "Session", "Secure", "Socket"],
+    "correct": 2,
+    "category": "Computer Science",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which HTTP status code means the server found nothing at the requested URL?",
+    "options": ["404", "500", "301", "403"],
+    "correct": 0,
+    "category": "Computer Science",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which language, used alongside HTML, sets the colors, fonts and layout of a web page?",
+    "options": ["XML", "SQL", "JSON", "CSS"],
+    "correct": 3,
+    "category": "Computer Science",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which device forwards data packets between networks, such as a home network and the internet?",
+    "options": ["Hub", "Router", "Repeater", "Switch"],
+    "correct": 1,
+    "category": "Computer Science",
+    "difficulty": "easy"
+  },
+  {
+    "text": "In mobile networks such as 4G and 5G, what does the \"G\" stand for?",
+    "options": ["Gigabit", "Gigahertz", "Global", "Generation"],
+    "correct": 3,
+    "category": "Computer Science",
+    "difficulty": "easy"
+  },
+  {
+    "text": "How many layers does the OSI reference model for networking have?",
+    "options": ["5", "7", "4", "6"],
+    "correct": 1,
+    "category": "Computer Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "How many bits long is an IPv6 address?",
+    "options": ["48", "32", "128", "64"],
+    "correct": 2,
+    "category": "Computer Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which internet service looks up the numeric IP address of a site such as wikipedia.org?",
+    "options": ["DNS", "DHCP", "NAT", "FTP"],
+    "correct": 0,
+    "category": "Computer Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which transport protocol sends packets without first setting up a connection or confirming delivery?",
+    "options": ["TCP", "SCTP", "QUIC", "UDP"],
+    "correct": 3,
+    "category": "Computer Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which US computer project, launched in 1969, was the main forerunner of the internet?",
+    "options": ["ARPANET", "NSFNET", "BITNET", "CSNET"],
+    "correct": 0,
+    "category": "Computer Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which short-range wireless technology is named after a 10th-century Danish king?",
+    "options": ["Zigbee", "Bluetooth", "NFC", "Wi-Fi"],
+    "correct": 1,
+    "category": "Computer Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which family of IEEE standards defines Wi-Fi?",
+    "options": ["802.3", "802.15", "802.11", "802.16"],
+    "correct": 2,
+    "category": "Computer Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "IPv4 addresses beginning with 192.168 are reserved for what use?",
+    "options": ["Multicast groups", "Loopback testing", "Broadcast traffic", "Private networks"],
+    "correct": 3,
+    "category": "Computer Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which company developed Ethernet in the early 1970s?",
+    "options": ["Xerox", "IBM", "AT&T", "Honeywell"],
+    "correct": 0,
+    "category": "Computer Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which network tool, named after the sound of sonar, checks whether a host can be reached?",
+    "options": ["whois", "netstat", "ping", "telnet"],
+    "correct": 2,
+    "category": "Computer Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which programmer chose the @ sign to separate the user from the host in email addresses?",
+    "options": ["Vint Cerf", "Leonard Kleinrock", "Jon Postel", "Ray Tomlinson"],
+    "correct": 3,
+    "category": "Computer Science",
+    "difficulty": "hard"
+  },
+  {
+    "text": "What did Radia Perlman invent to stop loops in bridged Ethernet networks?",
+    "options": ["Border Gateway Protocol", "Spanning Tree Protocol", "Routing Information Protocol", "Address Resolution Protocol"],
+    "correct": 1,
+    "category": "Computer Science",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which web browser, released in 1993, did Marc Andreessen co-create at NCSA?",
+    "options": ["Netscape", "Opera", "Mosaic", "Lynx"],
+    "correct": 2,
+    "category": "Computer Science",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which status code was defined as \"I'm a teapot\" in an April Fools' RFC from 1998?",
+    "options": ["451", "418", "420", "402"],
+    "correct": 1,
+    "category": "Computer Science",
+    "difficulty": "hard"
+  },
+  {
+    "text": "What is the usual technical name for a folder in a computer's file system?",
+    "options": ["Directory", "Cluster", "Sector", "Volume"],
+    "correct": 0,
+    "category": "Computer Science",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which of these keeps its stored data when the computer is switched off?",
+    "options": ["Main memory (RAM)", "Solid-state drive (SSD)", "CPU cache", "CPU registers"],
+    "correct": 1,
+    "category": "Computer Science",
+    "difficulty": "easy"
+  },
+  {
+    "text": "A processor running at 3 GHz goes through how many clock cycles each second?",
+    "options": ["3 thousand", "3 million", "3 billion", "30 billion"],
+    "correct": 2,
+    "category": "Computer Science",
+    "difficulty": "easy"
+  },
+  {
+    "text": "In computing, what does the abbreviation ROM stand for?",
+    "options": ["Random Output Memory", "Rapid Operating Module", "Remote Object Mapping", "Read-Only Memory"],
+    "correct": 3,
+    "category": "Computer Science",
+    "difficulty": "easy"
+  },
+  {
+    "text": "What is the central part of an operating system called, the part with full control over the hardware?",
+    "options": ["Shell", "Firmware", "Bootloader", "Kernel"],
+    "correct": 3,
+    "category": "Computer Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which CPU scheduling method gives every process an equal time slice, taking turns in a repeating cycle?",
+    "options": ["First come, first served", "Shortest job first", "Round robin", "Priority scheduling"],
+    "correct": 2,
+    "category": "Computer Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "What is it called when a program accesses virtual memory that is currently on disk instead of in RAM?",
+    "options": ["Page fault", "Segmentation fault", "Stack overflow", "Bus error"],
+    "correct": 0,
+    "category": "Computer Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In a typical processor, which cache level is the smallest and fastest?",
+    "options": ["L2", "L1", "L3", "L4"],
+    "correct": 1,
+    "category": "Computer Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In the processor design term RISC, what does the letter R stand for?",
+    "options": ["Register", "Rapid", "Restricted", "Reduced"],
+    "correct": 3,
+    "category": "Computer Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "What is it called when the operating system saves one process's state and restores another's?",
+    "options": ["System call", "Interrupt", "Context switch", "Process fork"],
+    "correct": 2,
+    "category": "Computer Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which of these do threads in the same process share with one another?",
+    "options": ["Call stack", "Program counter", "CPU registers", "Heap memory"],
+    "correct": 3,
+    "category": "Computer Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "What is the largest number an unsigned 8-bit integer can hold?",
+    "options": ["255", "256", "127", "128"],
+    "correct": 0,
+    "category": "Computer Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which is the most common method computers use to represent negative integers?",
+    "options": ["Ones' complement", "Two's complement", "Sign-magnitude", "Offset binary"],
+    "correct": 1,
+    "category": "Computer Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which RAID level stores an identical copy of all data on every disk in the array?",
+    "options": ["0", "5", "1", "6"],
+    "correct": 2,
+    "category": "Computer Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Belady's anomaly, where adding page frames causes more page faults, was demonstrated with which policy?",
+    "options": ["First in, first out (FIFO)", "Least recently used (LRU)", "Least frequently used (LFU)", "Most recently used (MRU)"],
+    "correct": 0,
+    "category": "Computer Science",
+    "difficulty": "hard"
+  },
+  {
+    "text": "In the MESI cache coherence protocol, what does the letter E stand for?",
+    "options": ["Evicted", "Empty", "Expired", "Exclusive"],
+    "correct": 3,
+    "category": "Computer Science",
+    "difficulty": "hard"
+  },
+  {
+    "text": "In the classic five-stage RISC pipeline, which stage comes second?",
+    "options": ["Instruction fetch", "Execute", "Instruction decode", "Memory access"],
+    "correct": 2,
+    "category": "Computer Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which technical standard, first published in 1985, defines binary floating-point arithmetic?",
+    "options": ["ISO 8601", "IEEE 754", "IEEE 802.3", "ISO 9660"],
+    "correct": 1,
+    "category": "Computer Science",
+    "difficulty": "hard"
+  },
+  {
+    "text": "In Unix file systems, which data structure holds a file's metadata, such as its owner, size and permissions?",
+    "options": ["Inode", "Superblock", "Dentry", "Extent"],
+    "correct": 0,
+    "category": "Computer Science",
+    "difficulty": "hard"
+  },
+  {
+    "text": "What do you call the column, or set of columns, that a table uses as the main unique ID of each row?",
+    "options": ["Foreign key", "Primary key", "Unique index", "Check constraint"],
+    "correct": 1,
+    "category": "Computer Science",
+    "difficulty": "easy"
+  },
+  {
+    "text": "What is malware called that encrypts a victim's files and demands payment to unlock them?",
+    "options": ["Spyware", "Adware", "Ransomware", "Keylogger"],
+    "correct": 2,
+    "category": "Computer Science",
+    "difficulty": "easy"
+  },
+  {
+    "text": "What is it called when many computers flood a server with traffic to knock it offline?",
+    "options": ["SQL injection", "Phishing", "Brute-force attack", "DDoS attack"],
+    "correct": 3,
+    "category": "Computer Science",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which SQL command is used to read rows of data from a table?",
+    "options": ["SELECT", "INSERT", "UPDATE", "DELETE"],
+    "correct": 0,
+    "category": "Computer Science",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which SQL clause filters the groups made by GROUP BY, such as keeping only those with COUNT(*) > 5?",
+    "options": ["WHERE", "HAVING", "ORDER BY", "LIMIT"],
+    "correct": 1,
+    "category": "Computer Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which SQL operation pairs every row of one table with every row of another, giving the Cartesian product?",
+    "options": ["LEFT JOIN", "SELF JOIN", "CROSS JOIN", "UNION ALL"],
+    "correct": 2,
+    "category": "Computer Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which ACID property guarantees that a committed transaction survives a later crash or power failure?",
+    "options": ["Atomicity", "Consistency", "Isolation", "Durability"],
+    "correct": 3,
+    "category": "Computer Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which data structure do PostgreSQL and MySQL use by default for table indexes?",
+    "options": ["B-tree", "Hash table", "Skip list", "Binary heap"],
+    "correct": 0,
+    "category": "Computer Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which kind of NoSQL system stores data as nodes connected by relationships, as Neo4j does?",
+    "options": ["Document store", "Graph database", "Key-value store", "Wide-column store"],
+    "correct": 1,
+    "category": "Computer Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In the formal relational model, what is the term for a single row of a table?",
+    "options": ["Relation", "Attribute", "Tuple", "Domain"],
+    "correct": 2,
+    "category": "Computer Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "What is the random value called that is added to each password before hashing, so equal passwords hash differently?",
+    "options": ["Pepper", "Seed", "Padding", "Salt"],
+    "correct": 3,
+    "category": "Computer Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which attack gets a trusted web page to run an attacker's code in other users' browsers?",
+    "options": ["Cross-site scripting", "SQL injection", "Session hijacking", "Clickjacking"],
+    "correct": 0,
+    "category": "Computer Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which protocol lets you give an app limited access to your account on another service without sharing your password?",
+    "options": ["LDAP", "OAuth", "RADIUS", "TOTP"],
+    "correct": 1,
+    "category": "Computer Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which property of a cryptographic hash means it is infeasible to find two different inputs with the same output?",
+    "options": ["Preimage resistance", "Avalanche effect", "Collision resistance", "Determinism"],
+    "correct": 2,
+    "category": "Computer Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which network authentication protocol was developed at MIT in the 1980s for Project Athena?",
+    "options": ["RADIUS", "LDAP", "TACACS", "Kerberos"],
+    "correct": 3,
+    "category": "Computer Science",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which hash function did Ron Rivest design in 1991, producing 128-bit hash values?",
+    "options": ["MD5", "SHA-1", "RIPEMD-128", "Whirlpool"],
+    "correct": 0,
+    "category": "Computer Science",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which block cipher, first named Rijndael, did the US government adopt in 2001?",
+    "options": ["DES", "AES", "Blowfish", "Twofish"],
+    "correct": 1,
+    "category": "Computer Science",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Who won the 1998 Turing Award for foundational work on database transaction processing?",
+    "options": ["Charles Bachman", "Edgar F. Codd", "Jim Gray", "Michael Stonebraker"],
+    "correct": 2,
+    "category": "Computer Science",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which computer scientist put forward the CAP theorem for distributed data stores in 2000?",
+    "options": ["Leslie Lamport", "Barbara Liskov", "Michael Stonebraker", "Eric Brewer"],
+    "correct": 3,
+    "category": "Computer Science",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which 19th-century mathematician designed the Difference Engine and the Analytical Engine?",
+    "options": ["Charles Babbage", "George Boole", "John Venn", "Arthur Cayley"],
+    "correct": 0,
+    "category": "Computer Science",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Who co-founded Microsoft with Paul Allen in 1975?",
+    "options": ["Steve Jobs", "Bill Gates", "Larry Ellison", "Steve Wozniak"],
+    "correct": 1,
+    "category": "Computer Science",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which company launched the Macintosh personal computer in 1984?",
+    "options": ["IBM", "Commodore", "Apple", "Atari"],
+    "correct": 2,
+    "category": "Computer Science",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which IBM computer beat world chess champion Garry Kasparov in a 1997 match?",
+    "options": ["Watson", "Deep Thought", "Blue Gene", "Deep Blue"],
+    "correct": 3,
+    "category": "Computer Science",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Whose 1843 notes on the Analytical Engine included a method for computing Bernoulli numbers?",
+    "options": ["Mary Somerville", "Sophie Germain", "Ada Lovelace", "Emmy Noether"],
+    "correct": 2,
+    "category": "Computer Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which early-1800s machine used a chain of punched cards to control the pattern woven into cloth?",
+    "options": ["Jacquard loom", "Power loom", "Spinning jenny", "Spinning mule"],
+    "correct": 0,
+    "category": "Computer Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which machine, designed by Eckert and Mauchly, was unveiled at the University of Pennsylvania in 1946?",
+    "options": ["EDSAC", "UNIVAC I", "Harvard Mark I", "ENIAC"],
+    "correct": 3,
+    "category": "Computer Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which company released the 4004, a 4-bit microprocessor, in 1971?",
+    "options": ["Motorola", "Intel", "Texas Instruments", "Fairchild"],
+    "correct": 1,
+    "category": "Computer Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which company built the Alto, a 1973 computer with a mouse and a graphical user interface?",
+    "options": ["Xerox", "IBM", "Honeywell", "Hewlett-Packard"],
+    "correct": 0,
+    "category": "Computer Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Who led the MIT team that developed the onboard flight software for NASA's Apollo program?",
+    "options": ["Dorothy Vaughan", "Grace Hopper", "Margaret Hamilton", "Frances Allen"],
+    "correct": 2,
+    "category": "Computer Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which ancient Greek geared device, found in a shipwreck, is often called an early analog computer?",
+    "options": ["Heron's aeolipile", "Archimedes' screw", "Ctesibius' water clock", "Antikythera mechanism"],
+    "correct": 3,
+    "category": "Computer Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which computer company did Steve Jobs found in 1985 after leaving Apple?",
+    "options": ["Be Inc.", "NeXT", "General Magic", "Silicon Graphics"],
+    "correct": 1,
+    "category": "Computer Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Where were Larry Page and Sergey Brin PhD students when they began the project that became Google?",
+    "options": ["Harvard University", "Cornell University", "Stanford University", "Yale University"],
+    "correct": 2,
+    "category": "Computer Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which 1960s MIT program by Joseph Weizenbaum imitated a psychotherapist in typed conversations?",
+    "options": ["ELIZA", "PARRY", "SHRDLU", "ALICE"],
+    "correct": 0,
+    "category": "Computer Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which German engineer completed a programmable electromechanical computer in Berlin in 1941?",
+    "options": ["Heinz Nixdorf", "Karl Steinbuch", "Heinz Billing", "Konrad Zuse"],
+    "correct": 3,
+    "category": "Computer Science",
+    "difficulty": "hard"
+  },
+  {
+    "text": "What name did Vannevar Bush give the desk-like information machine imagined in his 1945 essay \"As We May Think\"?",
+    "options": ["Dynabook", "Memex", "Xanadu", "Mundaneum"],
+    "correct": 1,
+    "category": "Computer Science",
+    "difficulty": "hard"
+  },
+  {
+    "text": "In 1957, the \"traitorous eight\" left Shockley's lab to found which company?",
+    "options": ["Fairchild Semiconductor", "Texas Instruments", "Hewlett-Packard", "Varian Associates"],
+    "correct": 0,
+    "category": "Computer Science",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Who gave the 1968 presentation, later called \"The Mother of All Demos\", that showed a computer mouse?",
+    "options": ["Ivan Sutherland", "Butler Lampson", "Douglas Engelbart", "J. C. R. Licklider"],
+    "correct": 2,
+    "category": "Computer Science",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which Polish mathematician worked out the wiring of the German Enigma machine's rotors in 1932?",
+    "options": ["Stefan Banach", "Alfred Tarski", "Stanisław Ulam", "Marian Rejewski"],
+    "correct": 3,
+    "category": "Computer Science",
+    "difficulty": "hard"
+  },
+  {
+    "text": "What is the bending of light called when it passes from air into water?",
+    "options": ["Reflection", "Diffraction", "Refraction", "Dispersion"],
+    "correct": 2,
+    "category": "Science",
+    "difficulty": "easy"
+  },
+  {
+    "text": "What is the SI unit of force?",
+    "options": ["Joule", "Watt", "Volt", "Newton"],
+    "correct": 3,
+    "category": "Science",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which property of a sound wave mainly determines its pitch?",
+    "options": ["Amplitude", "Frequency", "Speed", "Duration"],
+    "correct": 1,
+    "category": "Science",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which instrument measures electric current?",
+    "options": ["Ammeter", "Voltmeter", "Ohmmeter", "Wattmeter"],
+    "correct": 0,
+    "category": "Science",
+    "difficulty": "easy"
+  },
+  {
+    "text": "What type of wave is sound in air?",
+    "options": ["Transverse", "Torsional", "Longitudinal", "Surface"],
+    "correct": 2,
+    "category": "Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "What is the slowing of a moving clock, as predicted by special relativity, called?",
+    "options": ["Length contraction", "Frame dragging", "Gravitational lensing", "Time dilation"],
+    "correct": 3,
+    "category": "Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which quantity does the second law of thermodynamics say never decreases in an isolated system?",
+    "options": ["Entropy", "Enthalpy", "Free energy", "Heat capacity"],
+    "correct": 0,
+    "category": "Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Heisenberg's uncertainty principle limits how precisely we can know both a particle's position and its what?",
+    "options": ["Mass", "Momentum", "Charge", "Spin"],
+    "correct": 1,
+    "category": "Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which process makes the clear daytime sky look blue?",
+    "options": ["Mie scattering", "Raman scattering", "Compton scattering", "Rayleigh scattering"],
+    "correct": 3,
+    "category": "Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "How many base units does the International System of Units (SI) define?",
+    "options": ["6", "7", "8", "10"],
+    "correct": 1,
+    "category": "Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "At which temperature do the Celsius and Fahrenheit scales read the same?",
+    "options": ["-32", "-10", "-40", "-273"],
+    "correct": 2,
+    "category": "Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "What do we call the steady speed a falling object reaches once air resistance equals its weight?",
+    "options": ["Terminal velocity", "Escape velocity", "Orbital velocity", "Drift velocity"],
+    "correct": 0,
+    "category": "Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "What is the SI unit of magnetic flux density?",
+    "options": ["Weber", "Tesla", "Henry", "Gauss"],
+    "correct": 1,
+    "category": "Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which particle carries the strong force that holds quarks together?",
+    "options": ["Photon", "W boson", "Gluon", "Graviton"],
+    "correct": 2,
+    "category": "Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Since 2019, the SI has defined the kilogram by fixing the exact value of what?",
+    "options": ["Planck constant", "Avogadro constant", "Boltzmann constant", "Gravitational constant"],
+    "correct": 0,
+    "category": "Science",
+    "difficulty": "hard"
+  },
+  {
+    "text": "What is the approximate value of the fine-structure constant?",
+    "options": ["1/1836", "1/273", "1/64", "1/137"],
+    "correct": 3,
+    "category": "Science",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which law of thermodynamics says two systems in thermal equilibrium with a third are in equilibrium with each other?",
+    "options": ["First", "Zeroth", "Second", "Third"],
+    "correct": 1,
+    "category": "Science",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Above which named threshold does a ferromagnet, such as iron, lose its permanent magnetism?",
+    "options": ["Néel temperature", "Debye temperature", "Curie temperature", "Fermi temperature"],
+    "correct": 2,
+    "category": "Science",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which three quarks make up a proton?",
+    "options": ["Two up, one down", "One up, two down", "Three up", "Up, down, strange"],
+    "correct": 0,
+    "category": "Science",
+    "difficulty": "hard"
+  },
+  {
+    "text": "What is the pH of pure water at 25 °C?",
+    "options": ["7", "5", "9", "14"],
+    "correct": 0,
+    "category": "Science",
+    "difficulty": "easy"
+  },
+  {
+    "text": "In which state of matter is the metal mercury at room temperature?",
+    "options": ["Solid", "Gas", "Liquid", "Plasma"],
+    "correct": 2,
+    "category": "Science",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Diamond is a crystal form of which chemical element?",
+    "options": ["Silicon", "Boron", "Sulfur", "Carbon"],
+    "correct": 3,
+    "category": "Science",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Rust forms when iron reacts with water and which gas from the air?",
+    "options": ["Nitrogen", "Oxygen", "Hydrogen", "Helium"],
+    "correct": 1,
+    "category": "Science",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which noble gas makes up nearly 1% of dry air by volume?",
+    "options": ["Argon", "Neon", "Helium", "Krypton"],
+    "correct": 0,
+    "category": "Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "What type of chemical bond holds table salt (NaCl) together?",
+    "options": ["Covalent", "Metallic", "Hydrogen", "Ionic"],
+    "correct": 3,
+    "category": "Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "What is it called when a solid turns directly into a gas, as dry ice does?",
+    "options": ["Evaporation", "Condensation", "Sublimation", "Deposition"],
+    "correct": 2,
+    "category": "Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Bronze is an alloy made mostly of copper and which other metal?",
+    "options": ["Zinc", "Tin", "Nickel", "Lead"],
+    "correct": 1,
+    "category": "Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which compound gives vinegar its sour taste and sharp smell?",
+    "options": ["Acetic acid", "Citric acid", "Lactic acid", "Formic acid"],
+    "correct": 0,
+    "category": "Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which element is represented by the symbol K?",
+    "options": ["Krypton", "Calcium", "Phosphorus", "Potassium"],
+    "correct": 3,
+    "category": "Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which gas is known for its smell of rotten eggs?",
+    "options": ["Sulfur dioxide", "Carbon monoxide", "Hydrogen sulfide", "Nitrous oxide"],
+    "correct": 2,
+    "category": "Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "What color is litmus in an acidic solution?",
+    "options": ["Blue", "Red", "Green", "Yellow"],
+    "correct": 1,
+    "category": "Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which term describes a chemical change that releases heat to its surroundings?",
+    "options": ["Exothermic", "Endothermic", "Isothermal", "Adiabatic"],
+    "correct": 0,
+    "category": "Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which metal has the highest melting point?",
+    "options": ["Titanium", "Platinum", "Tungsten", "Chromium"],
+    "correct": 2,
+    "category": "Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "What are two molecules called that are non-superimposable mirror images of each other?",
+    "options": ["Diastereomers", "Tautomers", "Conformers", "Enantiomers"],
+    "correct": 3,
+    "category": "Science",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which industrial method makes ammonia from nitrogen and hydrogen?",
+    "options": ["Contact process", "Haber–Bosch process", "Solvay process", "Ostwald process"],
+    "correct": 1,
+    "category": "Science",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Traces of which element make rubies red?",
+    "options": ["Chromium", "Cobalt", "Copper", "Nickel"],
+    "correct": 0,
+    "category": "Science",
+    "difficulty": "hard"
+  },
+  {
+    "text": "What name is given to different forms of one element, such as oxygen (O₂) and ozone (O₃)?",
+    "options": ["Isotopes", "Isomers", "Isobars", "Allotropes"],
+    "correct": 3,
+    "category": "Science",
+    "difficulty": "hard"
+  },
+  {
+    "text": "The chemical symbol Sb, from the Latin stibium, stands for which element?",
+    "options": ["Strontium", "Antimony", "Selenium", "Scandium"],
+    "correct": 1,
+    "category": "Science",
+    "difficulty": "hard"
+  },
+  {
+    "text": "In plant and animal cells, which structure holds most of the DNA?",
+    "options": ["Ribosome", "Vacuole", "Nucleus", "Cytoplasm"],
+    "correct": 2,
+    "category": "Science",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which small molecules join together in chains to form proteins?",
+    "options": ["Amino acids", "Nucleotides", "Fatty acids", "Simple sugars"],
+    "correct": 0,
+    "category": "Science",
+    "difficulty": "easy"
+  },
+  {
+    "text": "What shape is the DNA molecule famously described as having?",
+    "options": ["Triple helix", "Beta sheet", "Branched chain", "Double helix"],
+    "correct": 3,
+    "category": "Science",
+    "difficulty": "easy"
+  },
+  {
+    "text": "In RNA, which base takes the place of the thymine found in DNA?",
+    "options": ["Cytosine", "Uracil", "Guanine", "Adenine"],
+    "correct": 1,
+    "category": "Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "What is the process called in which a cell copies a gene's DNA sequence into messenger RNA?",
+    "options": ["Translation", "Replication", "Transduction", "Transcription"],
+    "correct": 3,
+    "category": "Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "According to endosymbiotic theory, mitochondria evolved from which kind of organism?",
+    "options": ["Bacteria", "Archaea", "Viruses", "Fungi"],
+    "correct": 0,
+    "category": "Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which polymer is found both in the cell walls of fungi and in the exoskeletons of insects?",
+    "options": ["Cellulose", "Keratin", "Chitin", "Lignin"],
+    "correct": 2,
+    "category": "Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "What are the repeating DNA sequences that protect the ends of chromosomes called?",
+    "options": ["Centromeres", "Telomeres", "Promoters", "Enhancers"],
+    "correct": 1,
+    "category": "Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which parts of a gene are removed from its RNA copy by splicing before translation?",
+    "options": ["Exons", "Codons", "Promoters", "Introns"],
+    "correct": 3,
+    "category": "Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "What is it called when unrelated lineages develop similar traits on their own, such as flight in bats and insects?",
+    "options": ["Divergent evolution", "Adaptive radiation", "Convergent evolution", "Coevolution"],
+    "correct": 2,
+    "category": "Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Enzymes speed up chemical reactions by lowering which quantity?",
+    "options": ["Activation energy", "Free energy change", "Equilibrium constant", "Reaction entropy"],
+    "correct": 0,
+    "category": "Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "What are the small, circular DNA molecules that many bacteria carry apart from their main chromosome?",
+    "options": ["Plastids", "Plasmids", "Nucleoids", "Prions"],
+    "correct": 1,
+    "category": "Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Bacteria described as cocci have which basic shape?",
+    "options": ["Rod-shaped", "Spiral", "Comma-shaped", "Spherical"],
+    "correct": 3,
+    "category": "Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In the standard genetic code, the start codon AUG also codes for which amino acid?",
+    "options": ["Phenylalanine", "Glycine", "Methionine", "Leucine"],
+    "correct": 2,
+    "category": "Science",
+    "difficulty": "hard"
+  },
+  {
+    "text": "What are microbes called that use oxygen when it is available but can also grow without it?",
+    "options": ["Obligate anaerobes", "Obligate aerobes", "Microaerophiles", "Facultative anaerobes"],
+    "correct": 3,
+    "category": "Science",
+    "difficulty": "hard"
+  },
+  {
+    "text": "In the Hardy–Weinberg equation p² + 2pq + q² = 1, what does the term 2pq stand for?",
+    "options": ["Frequency of dominant homozygotes", "Frequency of heterozygotes", "Frequency of recessive homozygotes", "Frequency of the dominant allele"],
+    "correct": 1,
+    "category": "Science",
+    "difficulty": "hard"
+  },
+  {
+    "text": "In astronomy, what does a light-year measure?",
+    "options": ["Time", "Distance", "Speed", "Brightness"],
+    "correct": 1,
+    "category": "Science",
+    "difficulty": "easy"
+  },
+  {
+    "text": "In 2006, astronomers reclassified Pluto as which kind of object?",
+    "options": ["Brown dwarf", "Ice giant", "Giant comet", "Dwarf planet"],
+    "correct": 3,
+    "category": "Science",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which space telescope was carried into orbit by a Space Shuttle in 1990?",
+    "options": ["Hubble", "James Webb", "Chandra", "Spitzer"],
+    "correct": 0,
+    "category": "Science",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which model says the universe expanded from an extremely hot and dense beginning?",
+    "options": ["Steady State", "Big Crunch", "Big Bang", "Big Rip"],
+    "correct": 2,
+    "category": "Science",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which planet has the highest average surface temperature?",
+    "options": ["Mercury", "Venus", "Mars", "Earth"],
+    "correct": 1,
+    "category": "Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which planet spins on its side, with its axis tilted by about 98 degrees?",
+    "options": ["Neptune", "Saturn", "Uranus", "Jupiter"],
+    "correct": 2,
+    "category": "Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which object returns near the Sun about every 76 years, with visits in 1910 and 1986?",
+    "options": ["Halley's Comet", "Comet Hale-Bopp", "Comet Encke", "Comet Hyakutake"],
+    "correct": 0,
+    "category": "Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which moon is the largest in the Solar System?",
+    "options": ["Titan", "Callisto", "Triton", "Ganymede"],
+    "correct": 3,
+    "category": "Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "What do astronomers call a fast-spinning neutron star whose radiation beams sweep past Earth at regular intervals?",
+    "options": ["Pulsar", "Quasar", "Blazar", "Cepheid"],
+    "correct": 0,
+    "category": "Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "What faint radiation, seen in every direction of the sky, is the afterglow of the hot early universe?",
+    "options": ["Cosmic X-ray background", "Cosmic microwave background", "Cosmic infrared background", "Cosmic radio background"],
+    "correct": 1,
+    "category": "Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which mission first carried astronauts into orbit around the Moon?",
+    "options": ["Apollo 10", "Apollo 11", "Apollo 9", "Apollo 8"],
+    "correct": 3,
+    "category": "Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "What is the effect that makes the Moon always show the same face to Earth?",
+    "options": ["Libration", "Precession", "Tidal locking", "Nutation"],
+    "correct": 2,
+    "category": "Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "What is the name of the supermassive black hole at the centre of the Milky Way?",
+    "options": ["Cygnus X-1", "Sagittarius A*", "M87*", "Gaia BH1"],
+    "correct": 1,
+    "category": "Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which spacecraft made the first soft landing on the Moon, in 1966?",
+    "options": ["Surveyor 1", "Ranger 7", "Luna 9", "Luna 2"],
+    "correct": 2,
+    "category": "Science",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which mission placed the first lander on the surface of a comet, in 2014?",
+    "options": ["Giotto", "Stardust", "Deep Impact", "Rosetta"],
+    "correct": 3,
+    "category": "Science",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which class of supernova, with a nearly uniform peak brightness, helps astronomers measure cosmic distances?",
+    "options": ["Type Ia", "Type Ib", "Type Ic", "Type II"],
+    "correct": 0,
+    "category": "Science",
+    "difficulty": "hard"
+  },
+  {
+    "text": "A Hertzsprung–Russell diagram plots the luminosity of stars against which property?",
+    "options": ["Total mass", "Surface temperature", "Distance from Earth", "Rotation speed"],
+    "correct": 1,
+    "category": "Science",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which space telescope, launched in 2009, found thousands of planets by spotting tiny dips in starlight?",
+    "options": ["Spitzer", "TESS", "CoRoT", "Kepler"],
+    "correct": 3,
+    "category": "Science",
+    "difficulty": "hard"
+  },
+  {
+    "text": "The rule a² + b² = c² for right-angled triangles is named after which ancient Greek thinker?",
+    "options": ["Euclid", "Aristotle", "Pythagoras", "Thales"],
+    "correct": 2,
+    "category": "Science",
+    "difficulty": "easy"
+  },
+  {
+    "text": "What is the only even prime number?",
+    "options": ["2", "4", "6", "8"],
+    "correct": 0,
+    "category": "Science",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Rounded to two decimal places, what is the value of pi?",
+    "options": ["3.16", "3.14", "3.12", "3.41"],
+    "correct": 1,
+    "category": "Science",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which mathematician is the sequence 1, 1, 2, 3, 5, 8, 13, 21... named after?",
+    "options": ["Pascal", "Mersenne", "Lagrange", "Fibonacci"],
+    "correct": 3,
+    "category": "Science",
+    "difficulty": "easy"
+  },
+  {
+    "text": "The golden ratio is closest to which number?",
+    "options": ["1.414", "1.732", "1.618", "2.718"],
+    "correct": 2,
+    "category": "Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "What is the square of the imaginary unit i?",
+    "options": ["-1", "1", "0", "√-1"],
+    "correct": 0,
+    "category": "Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In the classic Monty Hall problem with three doors, what is the chance of winning if the player switches?",
+    "options": ["1/2", "1/3", "3/4", "2/3"],
+    "correct": 3,
+    "category": "Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "What is the smallest group size that gives a better than 50% chance that two people share a birthday?",
+    "options": ["50", "23", "183", "366"],
+    "correct": 1,
+    "category": "Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "What is the smallest number of colors needed to color any flat map so no two bordering regions share a color?",
+    "options": ["3", "4", "5", "6"],
+    "correct": 1,
+    "category": "Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Who developed calculus independently of Isaac Newton in the late 17th century?",
+    "options": ["Gottfried Leibniz", "Jacob Bernoulli", "René Descartes", "Blaise Pascal"],
+    "correct": 0,
+    "category": "Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which probability distribution has a symmetric, bell-shaped curve?",
+    "options": ["Uniform", "Poisson", "Exponential", "Normal"],
+    "correct": 3,
+    "category": "Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "What is the shape of the graph of y = x²?",
+    "options": ["Hyperbola", "Parabola", "Catenary", "Ellipse"],
+    "correct": 1,
+    "category": "Science",
+    "difficulty": "easy"
+  },
+  {
+    "text": "In 1900, which mathematician published an influential list of 23 unsolved problems?",
+    "options": ["Henri Poincaré", "Felix Klein", "Hermann Minkowski", "David Hilbert"],
+    "correct": 3,
+    "category": "Science",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which mathematician's diagonal argument showed that some infinite sets are larger than others?",
+    "options": ["Richard Dedekind", "Ernst Zermelo", "Georg Cantor", "Leopold Kronecker"],
+    "correct": 2,
+    "category": "Science",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which mathematician stated a famous hypothesis about the zeros of the zeta function in 1859?",
+    "options": ["Bernhard Riemann", "Leonhard Euler", "Henri Poincaré", "Évariste Galois"],
+    "correct": 0,
+    "category": "Science",
+    "difficulty": "hard"
+  },
+  {
+    "text": "What is the smallest number that is the sum of two positive cubes in two different ways?",
+    "options": ["1001", "1331", "1729", "4104"],
+    "correct": 2,
+    "category": "Science",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Who was the first person to win Nobel Prizes in two different sciences?",
+    "options": ["John Bardeen", "Marie Curie", "Frederick Sanger", "Albert Einstein"],
+    "correct": 1,
+    "category": "Science",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which scientist discovered penicillin in 1928 after spotting mould on a dish of bacteria?",
+    "options": ["Louis Pasteur", "Robert Koch", "Alexander Fleming", "Joseph Lister"],
+    "correct": 2,
+    "category": "Science",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which scientist is famous for experiments on conditioned reflexes in dogs?",
+    "options": ["Ivan Pavlov", "B. F. Skinner", "Sigmund Freud", "Wilhelm Wundt"],
+    "correct": 0,
+    "category": "Science",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Who won the first Nobel Prize in Physics, in 1901, for discovering X-rays?",
+    "options": ["Henri Becquerel", "Ernest Rutherford", "Max Planck", "Wilhelm Röntgen"],
+    "correct": 3,
+    "category": "Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which Greek scholar estimated Earth's circumference in the 3rd century BC using shadows in Egypt?",
+    "options": ["Archimedes", "Eratosthenes", "Aristarchus", "Hipparchus"],
+    "correct": 1,
+    "category": "Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which Indian physicist won the 1930 Nobel Prize in Physics for his work on the scattering of light?",
+    "options": ["Meghnad Saha", "Satyendra Nath Bose", "C. V. Raman", "Jagadish Chandra Bose"],
+    "correct": 2,
+    "category": "Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which physicist demonstrated Earth's rotation in 1851 with a long pendulum in Paris?",
+    "options": ["Léon Foucault", "Hippolyte Fizeau", "André-Marie Ampère", "Augustin Fresnel"],
+    "correct": 0,
+    "category": "Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "The Michelson–Morley experiment of 1887 was designed to detect what?",
+    "options": ["Gravitational waves", "Magnetic monopoles", "Luminiferous aether", "Cosmic background radiation"],
+    "correct": 2,
+    "category": "Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which physicist concluded in 1911, from gold foil experiments, that atoms have a tiny dense nucleus?",
+    "options": ["J. J. Thomson", "Niels Bohr", "James Chadwick", "Ernest Rutherford"],
+    "correct": 3,
+    "category": "Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Whose experiments with swan-neck flasks helped disprove the spontaneous generation of life?",
+    "options": ["Robert Koch", "Louis Pasteur", "Joseph Lister", "Claude Bernard"],
+    "correct": 1,
+    "category": "Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which Italian scientist built the first battery to give a steady electric current, around 1800?",
+    "options": ["Alessandro Volta", "Luigi Galvani", "Evangelista Torricelli", "Guglielmo Marconi"],
+    "correct": 0,
+    "category": "Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In which year did Charles Darwin publish On the Origin of Species?",
+    "options": ["1819", "1839", "1859", "1879"],
+    "correct": 2,
+    "category": "Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Who became the first Japanese Nobel laureate, in 1949, for predicting the meson?",
+    "options": ["Sin-Itiro Tomonaga", "Hideki Yukawa", "Shoichi Sakata", "Hantaro Nagaoka"],
+    "correct": 1,
+    "category": "Science",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Abdus Salam shared the 1979 Nobel Prize in Physics for unifying which two fundamental forces?",
+    "options": ["Electromagnetic and weak", "Strong and weak", "Strong and electromagnetic", "Gravitational and weak"],
+    "correct": 0,
+    "category": "Science",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which Indian astronomer proposed, around 500 AD, that Earth rotates daily on its axis?",
+    "options": ["Brahmagupta", "Varahamihira", "Bhaskara II", "Aryabhata"],
+    "correct": 3,
+    "category": "Science",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which Han dynasty scholar presented a seismoscope to the imperial court in 132 AD?",
+    "options": ["Cai Lun", "Shen Kuo", "Zu Chongzhi", "Zhang Heng"],
+    "correct": 3,
+    "category": "Science",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Who was the first Latin American to win a Nobel Prize in a science, in 1947?",
+    "options": ["Luis Leloir", "César Milstein", "Bernardo Houssay", "Carlos Chagas"],
+    "correct": 2,
+    "category": "Science",
+    "difficulty": "hard"
   }
 ]

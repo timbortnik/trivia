@@ -79,14 +79,15 @@
   - **Longest option.** Writers are told the right answer should be the longest option about a quarter of the time. The report now flags a rate outside 15–35%, measured over questions with a unique longest option. The pilot came out at 3%, because writers overcorrected. The pilot questions stay, since each one is correct.
   - **Difficulty.** Writer counts follow each category's remaining easy/medium/hard targets, so the overall mix lands on 25/50/25.
   - **Batch sizes.** Checkers take batches of about 15. Writers each take one slice of a category's scope.
-  - **Audit.** Before scaling, a stricter auditor re-checks 30 kept pilot questions (seed 7).
+  - **Audit.** Before scaling, a stricter auditor re-checks 30 kept pilot questions (seed 7). Result: 29 fine, 1 minor (chess filed under Sports, a debatable fit, kept), 0 serious.
   - **Spot check.** No question was flagged in the 30-question sample (seed 20261128).
 
   Measured cost per run: about 6.3k tokens per draft and about 6.1k per checked question; about 2.0M tokens for the pilot in total.
 
 ## 5. Scale to the targets (only if 4.4 says continue)
 
-- [ ] 5.1 Wave 1: Computer Science and Science, up to their targets with the 25/50/25 split (D6). Append every verdict to the fact-check log, then commit and push the branch. Verify that the report shows both categories at or above target with no shipped question lacking a keep entry, and that `npm test` passes.
+- [x] 5.1 Wave 1: Computer Science and Science, up to their targets with the 25/50/25 split (D6). Append every verdict to the fact-check log, then commit and push the branch. Verify that the report shows both categories at or above target with no shipped question lacking a keep entry, and that `npm test` passes.
+  Note (2026-11-28): 13 writers, each on one slice of a category, drafted 242 questions. One cross-writer duplicate (Königsberg) was removed before checking. 13 checkers kept 236 and dropped 5. Computer Science is at 157 of 150 and Science at 125 of 120. The longest-option rate across the bank went from 9% back to 23%. Cost: about 1.19M tokens for writing and 1.01M for checking, roughly 9.3k per accepted question.
 - [ ] 5.2 Wave 2: Geography, History, Arts & Literature. Same steps and checks as 5.1.
 - [ ] 5.3 Wave 3: Nature, Film & TV, Music. Same steps and checks as 5.1.
 - [ ] 5.4 Wave 4: Sports, Design, Food & Drink. Same steps and checks as 5.1.
