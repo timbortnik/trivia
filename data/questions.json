@@ -2917,5 +2917,1678 @@
     "correct": 2,
     "category": "Science",
     "difficulty": "hard"
+  },
+  {
+    "text": "Which mountain range forms most of the border between France and Spain?",
+    "options": ["Alps", "Pyrenees", "Apennines", "Carpathians"],
+    "correct": 1,
+    "category": "Geography",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which river flows through the Grand Canyon in Arizona?",
+    "options": ["Missouri", "Columbia", "Snake", "Colorado"],
+    "correct": 3,
+    "category": "Geography",
+    "difficulty": "easy"
+  },
+  {
+    "text": "In which country is Mount Fuji?",
+    "options": ["Japan", "China", "South Korea", "Philippines"],
+    "correct": 0,
+    "category": "Geography",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which river flows through Paris?",
+    "options": ["Loire", "Rhône", "Seine", "Garonne"],
+    "correct": 2,
+    "category": "Geography",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which river flows through Vienna, Budapest and Belgrade?",
+    "options": ["Rhine", "Danube", "Elbe", "Vistula"],
+    "correct": 1,
+    "category": "Geography",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Into which body of water does the Volga River flow?",
+    "options": ["Black Sea", "Baltic Sea", "White Sea", "Caspian Sea"],
+    "correct": 3,
+    "category": "Geography",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Lake Titicaca lies on the border between Peru and which country?",
+    "options": ["Bolivia", "Chile", "Ecuador", "Argentina"],
+    "correct": 0,
+    "category": "Geography",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which river flows through Baghdad, the capital of Iraq?",
+    "options": ["Euphrates", "Tigris", "Jordan", "Karun"],
+    "correct": 1,
+    "category": "Geography",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In which mountain range is Mount Elbrus?",
+    "options": ["Urals", "Altai", "Caucasus", "Carpathians"],
+    "correct": 2,
+    "category": "Geography",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In which country is Angel Falls?",
+    "options": ["Brazil", "Colombia", "Guyana", "Venezuela"],
+    "correct": 3,
+    "category": "Geography",
+    "difficulty": "medium"
+  },
+  {
+    "text": "On which river is Victoria Falls?",
+    "options": ["Zambezi", "Limpopo", "Congo", "Orange"],
+    "correct": 0,
+    "category": "Geography",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Aconcagua, the highest peak in the Americas, lies in which country?",
+    "options": ["Chile", "Argentina", "Peru", "Bolivia"],
+    "correct": 1,
+    "category": "Geography",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which peak is the highest in the Alps?",
+    "options": ["Matterhorn", "Monte Rosa", "Weisshorn", "Mont Blanc"],
+    "correct": 3,
+    "category": "Geography",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Iguazu Falls lie on the border between Argentina and which country?",
+    "options": ["Brazil", "Paraguay", "Uruguay", "Bolivia"],
+    "correct": 0,
+    "category": "Geography",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which river is the only one that flows out of Lake Baikal?",
+    "options": ["Angara", "Selenga", "Yenisei", "Lena"],
+    "correct": 0,
+    "category": "Geography",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which river forms almost all of the border between Romania and Moldova?",
+    "options": ["Dniester", "Siret", "Prut", "Mureș"],
+    "correct": 2,
+    "category": "Geography",
+    "difficulty": "hard"
+  },
+  {
+    "text": "The Blue Nile flows out of which body of water?",
+    "options": ["Lake Turkana", "Lake Albert", "Lake Kivu", "Lake Tana"],
+    "correct": 3,
+    "category": "Geography",
+    "difficulty": "hard"
+  },
+  {
+    "text": "In Tibet, which river is called the Yarlung Tsangpo?",
+    "options": ["Brahmaputra", "Mekong", "Indus", "Salween"],
+    "correct": 0,
+    "category": "Geography",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Mount Toubkal is the highest peak of which mountain range?",
+    "options": ["Ahaggar", "Tibesti", "Atlas", "Rwenzori"],
+    "correct": 2,
+    "category": "Geography",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which Canadian river flows into the Beaufort Sea?",
+    "options": ["Yukon", "Mackenzie", "Fraser", "Nelson"],
+    "correct": 1,
+    "category": "Geography",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which desert covers much of northern Africa?",
+    "options": ["Kalahari", "Gobi", "Sahara", "Namib"],
+    "correct": 2,
+    "category": "Geography",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which supercontinent held almost all of Earth's land about 250 million years ago?",
+    "options": ["Pangaea", "Gondwana", "Rodinia", "Laurasia"],
+    "correct": 0,
+    "category": "Geography",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which warm ocean current flows north along the east coast of the United States?",
+    "options": ["Labrador Current", "Kuroshio", "Canary Current", "Gulf Stream"],
+    "correct": 3,
+    "category": "Geography",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which sea passage separates Asia from North America at their closest point?",
+    "options": ["Davis Strait", "Bering Strait", "Drake Passage", "Strait of Magellan"],
+    "correct": 1,
+    "category": "Geography",
+    "difficulty": "easy"
+  },
+  {
+    "text": "In which ocean trench does Challenger Deep lie?",
+    "options": ["Tonga", "Kermadec", "Puerto Rico", "Mariana"],
+    "correct": 3,
+    "category": "Geography",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which waterway runs along Sumatra's northeast coast, linking the Andaman Sea to the South China Sea?",
+    "options": ["Strait of Malacca", "Sunda Strait", "Lombok Strait", "Makassar Strait"],
+    "correct": 0,
+    "category": "Geography",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which island is divided between Indonesia, Malaysia and Brunei?",
+    "options": ["New Guinea", "Sumatra", "Borneo", "Timor"],
+    "correct": 2,
+    "category": "Geography",
+    "difficulty": "medium"
+  },
+  {
+    "text": "The Azores, a group of islands in the North Atlantic, are an autonomous region of which country?",
+    "options": ["Spain", "Portugal", "United Kingdom", "France"],
+    "correct": 1,
+    "category": "Geography",
+    "difficulty": "medium"
+  },
+  {
+    "text": "The Gobi Desert lies in China and which other country?",
+    "options": ["Kazakhstan", "Russia", "Afghanistan", "Mongolia"],
+    "correct": 3,
+    "category": "Geography",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which cold flow of seawater runs north along the west coast of South America?",
+    "options": ["Humboldt Current", "Brazil Current", "Kuroshio Current", "Oyashio Current"],
+    "correct": 0,
+    "category": "Geography",
+    "difficulty": "medium"
+  },
+  {
+    "text": "What did sailors name the calm belt of light winds near the equator?",
+    "options": ["Horse latitudes", "Roaring Forties", "Doldrums", "Trade winds"],
+    "correct": 2,
+    "category": "Geography",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which phenomenon deflects large-scale winds to the right in the Northern Hemisphere?",
+    "options": ["Doppler effect", "Bernoulli effect", "Venturi effect", "Coriolis effect"],
+    "correct": 3,
+    "category": "Geography",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which climate type is marked by dry summers and mild, rainy winters?",
+    "options": ["Oceanic", "Mediterranean", "Continental", "Humid subtropical"],
+    "correct": 1,
+    "category": "Geography",
+    "difficulty": "medium"
+  },
+  {
+    "text": "What type of plate boundary is California's San Andreas Fault?",
+    "options": ["Transform", "Convergent", "Divergent", "Subduction"],
+    "correct": 0,
+    "category": "Geography",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which body of water lies between mainland Greece and Turkey?",
+    "options": ["Aegean Sea", "Ionian Sea", "Black Sea", "Sea of Marmara"],
+    "correct": 0,
+    "category": "Geography",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which passage links the Red Sea to the Gulf of Aden?",
+    "options": ["Strait of Hormuz", "Strait of Tiran", "Bab-el-Mandeb", "Bosphorus"],
+    "correct": 2,
+    "category": "Geography",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which country is mostly covered by the Karakum Desert?",
+    "options": ["Uzbekistan", "Turkmenistan", "Kazakhstan", "Kyrgyzstan"],
+    "correct": 1,
+    "category": "Geography",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which cold flow of seawater runs north along the coast of the Namib Desert?",
+    "options": ["Agulhas Current", "Canary Current", "Guinea Current", "Benguela Current"],
+    "correct": 3,
+    "category": "Geography",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which oceanic plate subducts beneath most of South America's Pacific coast?",
+    "options": ["Cocos", "Scotia", "Nazca", "Juan de Fuca"],
+    "correct": 2,
+    "category": "Geography",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which part of the Mediterranean lies between Italy's west coast and the islands of Sardinia and Sicily?",
+    "options": ["Ligurian Sea", "Tyrrhenian Sea", "Adriatic Sea", "Balearic Sea"],
+    "correct": 1,
+    "category": "Geography",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which dry, dusty wind blows from the Sahara over West Africa between November and March?",
+    "options": ["Sirocco", "Khamsin", "Harmattan", "Mistral"],
+    "correct": 2,
+    "category": "Geography",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which language is official in Brazil?",
+    "options": ["Portuguese", "Spanish", "Italian", "French"],
+    "correct": 0,
+    "category": "Geography",
+    "difficulty": "easy"
+  },
+  {
+    "text": "What is the currency of Japan?",
+    "options": ["Won", "Yuan", "Ringgit", "Yen"],
+    "correct": 3,
+    "category": "Geography",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which country is entirely surrounded by South Africa?",
+    "options": ["Lesotho", "Eswatini", "Botswana", "Namibia"],
+    "correct": 0,
+    "category": "Geography",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which two South American countries are landlocked?",
+    "options": ["Paraguay and Uruguay", "Bolivia and Ecuador", "Bolivia and Paraguay", "Uruguay and Ecuador"],
+    "correct": 2,
+    "category": "Geography",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which two countries border Mongolia?",
+    "options": ["China and Russia", "China and Kazakhstan", "Russia and Kazakhstan", "China and Kyrgyzstan"],
+    "correct": 0,
+    "category": "Geography",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Apart from its short Atlantic coast, The Gambia is surrounded by which country?",
+    "options": ["Guinea", "Sierra Leone", "Senegal", "Guinea-Bissau"],
+    "correct": 2,
+    "category": "Geography",
+    "difficulty": "medium"
+  },
+  {
+    "text": "What is the official language of Suriname?",
+    "options": ["English", "Dutch", "French", "Portuguese"],
+    "correct": 1,
+    "category": "Geography",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Ljubljana is the capital of which country?",
+    "options": ["Slovakia", "Croatia", "Serbia", "Slovenia"],
+    "correct": 3,
+    "category": "Geography",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which language is official in Belize, in Central America?",
+    "options": ["Spanish", "French", "English", "Dutch"],
+    "correct": 2,
+    "category": "Geography",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Papua New Guinea shares a land border with only one country. Which one?",
+    "options": ["Australia", "Solomon Islands", "Philippines", "Indonesia"],
+    "correct": 3,
+    "category": "Geography",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Besides Liechtenstein, which country is surrounded only by landlocked countries?",
+    "options": ["Kazakhstan", "Uzbekistan", "Turkmenistan", "Afghanistan"],
+    "correct": 1,
+    "category": "Geography",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which country uses the quetzal as its currency?",
+    "options": ["Guatemala", "Honduras", "Panama", "Belize"],
+    "correct": 0,
+    "category": "Geography",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Andorra has one official language. Which is it?",
+    "options": ["Spanish", "French", "Occitan", "Catalan"],
+    "correct": 3,
+    "category": "Geography",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Spanish is an official language of which African country?",
+    "options": ["Gabon", "Cape Verde", "Equatorial Guinea", "Guinea-Bissau"],
+    "correct": 2,
+    "category": "Geography",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Baarle-Hertog, known for its enclaves inside the Netherlands, belongs to which country?",
+    "options": ["Germany", "Belgium", "Luxembourg", "France"],
+    "correct": 1,
+    "category": "Geography",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which line of 0° longitude runs through Greenwich in London?",
+    "options": ["Equator", "Prime Meridian", "International Date Line", "Tropic of Cancer"],
+    "correct": 1,
+    "category": "Geography",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Norway, Sweden and Denmark together make up which region of northern Europe?",
+    "options": ["Baltic states", "Balkans", "Benelux", "Scandinavia"],
+    "correct": 3,
+    "category": "Geography",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which city is split between Europe and Asia by the Bosphorus strait?",
+    "options": ["Athens", "Ankara", "Istanbul", "Izmir"],
+    "correct": 2,
+    "category": "Geography",
+    "difficulty": "easy"
+  },
+  {
+    "text": "The Great Barrier Reef lies off the coast of which country?",
+    "options": ["Australia", "Indonesia", "New Zealand", "Philippines"],
+    "correct": 0,
+    "category": "Geography",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Victoria Falls lies on the border between Zimbabwe and which other country?",
+    "options": ["Botswana", "Mozambique", "Zambia", "Malawi"],
+    "correct": 2,
+    "category": "Geography",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In which country is the temple complex of Angkor Wat?",
+    "options": ["Cambodia", "Thailand", "Laos", "Vietnam"],
+    "correct": 0,
+    "category": "Geography",
+    "difficulty": "medium"
+  },
+  {
+    "text": "The Salar de Uyuni, a vast salt flat, is in which country?",
+    "options": ["Chile", "Peru", "Argentina", "Bolivia"],
+    "correct": 3,
+    "category": "Geography",
+    "difficulty": "medium"
+  },
+  {
+    "text": "The Terracotta Army was found near which Chinese city?",
+    "options": ["Beijing", "Xi'an", "Nanjing", "Luoyang"],
+    "correct": 1,
+    "category": "Geography",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which Chinese city lies at the mouth of the Yangtze River?",
+    "options": ["Guangzhou", "Tianjin", "Wuhan", "Shanghai"],
+    "correct": 3,
+    "category": "Geography",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Dubrovnik lies on the coast of which sea?",
+    "options": ["Aegean", "Adriatic", "Ionian", "Baltic"],
+    "correct": 1,
+    "category": "Geography",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Patagonia is a region shared by Argentina and which other country?",
+    "options": ["Uruguay", "Paraguay", "Chile", "Bolivia"],
+    "correct": 2,
+    "category": "Geography",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Transylvania is a historic region of which present-day country?",
+    "options": ["Romania", "Hungary", "Bulgaria", "Serbia"],
+    "correct": 0,
+    "category": "Geography",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which of these countries lies partly in the Sahel?",
+    "options": ["Mozambique", "Tanzania", "Botswana", "Burkina Faso"],
+    "correct": 3,
+    "category": "Geography",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which line of latitude passes through Mexico, the Sahara and India?",
+    "options": ["Equator", "Tropic of Capricorn", "Tropic of Cancer", "Arctic Circle"],
+    "correct": 2,
+    "category": "Geography",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which country's standard time is 5 hours 45 minutes ahead of UTC?",
+    "options": ["India", "Bhutan", "Sri Lanka", "Nepal"],
+    "correct": 3,
+    "category": "Geography",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which French city stands where the Rhône and Saône rivers meet?",
+    "options": ["Lyon", "Avignon", "Grenoble", "Dijon"],
+    "correct": 0,
+    "category": "Geography",
+    "difficulty": "hard"
+  },
+  {
+    "text": "The ancient temple city of Bagan is in which country?",
+    "options": ["Laos", "Nepal", "Myanmar", "Bhutan"],
+    "correct": 2,
+    "category": "Geography",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Most of the historic region of Silesia lies in which present-day country?",
+    "options": ["Germany", "Poland", "Czech Republic", "Austria"],
+    "correct": 1,
+    "category": "Geography",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which of the Seven Wonders of the Ancient World still stands today?",
+    "options": ["Lighthouse of Alexandria", "Colossus of Rhodes", "Great Pyramid of Giza", "Hanging Gardens of Babylon"],
+    "correct": 2,
+    "category": "History",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which Roman general crossed the Rubicon river with his army in January 49 BC?",
+    "options": ["Julius Caesar", "Pompey the Great", "Marcus Crassus", "Scipio Africanus"],
+    "correct": 0,
+    "category": "History",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which Greek city-state's king led the defence of the pass at Thermopylae in 480 BC?",
+    "options": ["Athens", "Corinth", "Thebes", "Sparta"],
+    "correct": 3,
+    "category": "History",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which network of overland trade routes linked ancient China with the Mediterranean world?",
+    "options": ["Royal Road", "Silk Road", "Amber Road", "Incense Route"],
+    "correct": 1,
+    "category": "History",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which Mesopotamian king issued a law code carved on a stone stele around 1750 BC?",
+    "options": ["Nebuchadnezzar II", "Hammurabi", "Sargon of Akkad", "Ashurbanipal"],
+    "correct": 1,
+    "category": "History",
+    "difficulty": "medium"
+  },
+  {
+    "text": "The Rosetta Stone repeats one decree in hieroglyphic, Demotic and which other script?",
+    "options": ["Latin", "Aramaic", "Greek", "Coptic"],
+    "correct": 2,
+    "category": "History",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which woman ruled Egypt as pharaoh in the 15th century BC and built a temple at Deir el-Bahari?",
+    "options": ["Hatshepsut", "Nefertiti", "Cleopatra VII", "Nefertari"],
+    "correct": 0,
+    "category": "History",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which philosopher did Philip II of Macedon hire to tutor his son Alexander?",
+    "options": ["Plato", "Socrates", "Diogenes", "Aristotle"],
+    "correct": 3,
+    "category": "History",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which Carthaginian general led an army with war elephants across the Alps in 218 BC?",
+    "options": ["Hamilcar", "Hasdrubal", "Hannibal", "Hanno"],
+    "correct": 2,
+    "category": "History",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Who founded the Achaemenid Persian Empire in the 6th century BC?",
+    "options": ["Cyrus the Great", "Darius the Great", "Xerxes I", "Cambyses II"],
+    "correct": 0,
+    "category": "History",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which dynasty followed the Qin and gave its name to China's largest ethnic group?",
+    "options": ["Tang", "Song", "Zhou", "Han"],
+    "correct": 3,
+    "category": "History",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Oracle bone script, an early form of Chinese writing, dates from which dynasty?",
+    "options": ["Xia", "Shang", "Qin", "Tang"],
+    "correct": 1,
+    "category": "History",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which Indus Valley city, in present-day Pakistan, is home to the brick tank known as the Great Bath?",
+    "options": ["Harappa", "Kalibangan", "Mohenjo-daro", "Dholavira"],
+    "correct": 2,
+    "category": "History",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which Mesoamerican civilization carved the colossal stone heads found at San Lorenzo and La Venta?",
+    "options": ["Olmec", "Maya", "Aztec", "Zapotec"],
+    "correct": 0,
+    "category": "History",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In which ancient Mexican city does the Pyramid of the Sun stand?",
+    "options": ["Tenochtitlan", "Chichen Itza", "Monte Albán", "Teotihuacan"],
+    "correct": 3,
+    "category": "History",
+    "difficulty": "medium"
+  },
+  {
+    "text": "The Greek alphabet was adapted from the script of which ancient people?",
+    "options": ["Etruscans", "Phoenicians", "Minoans", "Hittites"],
+    "correct": 1,
+    "category": "History",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In the ancient Mesopotamian epic, Gilgamesh is king of which city?",
+    "options": ["Akkad", "Babylon", "Uruk", "Nineveh"],
+    "correct": 2,
+    "category": "History",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which Persian king had his deeds carved in three languages on a cliff at Behistun?",
+    "options": ["Cyrus the Great", "Xerxes I", "Artaxerxes I", "Darius the Great"],
+    "correct": 3,
+    "category": "History",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Who deposed the Western Roman emperor Romulus Augustulus in 476 AD and took control of Italy?",
+    "options": ["Odoacer", "Alaric I", "Theodoric", "Gaiseric"],
+    "correct": 0,
+    "category": "History",
+    "difficulty": "hard"
+  },
+  {
+    "text": "In which ancient Chinese state was the philosopher Confucius born?",
+    "options": ["Qi", "Lu", "Chu", "Qin"],
+    "correct": 1,
+    "category": "History",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which ancient Indian scholar wrote the Ashtadhyayi, a detailed grammar of Sanskrit?",
+    "options": ["Patanjali", "Kalidasa", "Chanakya", "Panini"],
+    "correct": 3,
+    "category": "History",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which ancient kingdom, based in present-day Eritrea and northern Ethiopia, raised giant granite stelae?",
+    "options": ["Kush", "Carthage", "Aksum", "Numidia"],
+    "correct": 2,
+    "category": "History",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which navigator led the Spanish fleet that set out in 1519 and went on to sail around the world?",
+    "options": ["Vasco da Gama", "Ferdinand Magellan", "Francis Drake", "Bartolomeu Dias"],
+    "correct": 1,
+    "category": "History",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Who wrote the Ninety-five Theses in 1517, often seen as the start of the Protestant Reformation?",
+    "options": ["John Calvin", "Jan Hus", "Martin Luther", "Huldrych Zwingli"],
+    "correct": 2,
+    "category": "History",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which Spanish conquistador led the conquest of the Aztec Empire between 1519 and 1521?",
+    "options": ["Francisco Pizarro", "Hernando de Soto", "Diego de Almagro", "Hernán Cortés"],
+    "correct": 3,
+    "category": "History",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which Venetian merchant described his years at the court of Kublai Khan in a famous book?",
+    "options": ["Marco Polo", "Ibn Battuta", "John Cabot", "Amerigo Vespucci"],
+    "correct": 0,
+    "category": "History",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which banking family led Florence for most of the 15th century and funded many Renaissance artists?",
+    "options": ["Sforza", "Medici", "Borgia", "Visconti"],
+    "correct": 1,
+    "category": "History",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which Ming dynasty admiral led seven great fleets into the Indian Ocean between 1405 and 1433?",
+    "options": ["Qi Jiguang", "Shi Lang", "Zheng He", "Yue Fei"],
+    "correct": 2,
+    "category": "History",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which caliphate founded the city of Baghdad as its new capital in 762?",
+    "options": ["Umayyad", "Fatimid", "Rashidun", "Abbasid"],
+    "correct": 3,
+    "category": "History",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which Byzantine emperor had the Hagia Sophia in Constantinople built between 532 and 537?",
+    "options": ["Justinian I", "Basil II", "Heraclius", "Leo III"],
+    "correct": 0,
+    "category": "History",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which 1494 treaty drew a line dividing newly found lands between Spain and Portugal?",
+    "options": ["Zaragoza", "Tordesillas", "Utrecht", "Alcáçovas"],
+    "correct": 1,
+    "category": "History",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which Inca emperor was captured by Francisco Pizarro's forces at Cajamarca in 1532?",
+    "options": ["Huáscar", "Pachacuti", "Atahualpa", "Huayna Capac"],
+    "correct": 2,
+    "category": "History",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which sultan of Egypt and Syria captured Jerusalem from the crusaders in 1187?",
+    "options": ["Baibars", "Nur ad-Din", "Zengi", "Saladin"],
+    "correct": 3,
+    "category": "History",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Who founded the Mughal Empire after winning the First Battle of Panipat in 1526?",
+    "options": ["Akbar", "Babur", "Humayun", "Shah Jahan"],
+    "correct": 1,
+    "category": "History",
+    "difficulty": "medium"
+  },
+  {
+    "text": "When Tokugawa Ieyasu became shogun in 1603, by what name was the city of Tokyo known?",
+    "options": ["Kamakura", "Heian", "Edo", "Naniwa"],
+    "correct": 2,
+    "category": "History",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which Mongol khanate collected tribute from the Russian principalities from the 13th to the 15th century?",
+    "options": ["Golden Horde", "Ilkhanate", "Chagatai Khanate", "Yuan dynasty"],
+    "correct": 0,
+    "category": "History",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which 14th-century Moroccan traveller described his journeys across Africa and Asia in the Rihla?",
+    "options": ["Ibn Sina", "Al-Idrisi", "Ibn Rushd", "Ibn Battuta"],
+    "correct": 3,
+    "category": "History",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which empire built the temple of Angkor Wat in the 12th century?",
+    "options": ["Srivijaya", "Khmer", "Majapahit", "Pala"],
+    "correct": 1,
+    "category": "History",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which navigator reached New Zealand in 1642 on a voyage for the Dutch East India Company?",
+    "options": ["Willem Janszoon", "Dirk Hartog", "Willem Barentsz", "Abel Tasman"],
+    "correct": 3,
+    "category": "History",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which West African empire was defeated by a Moroccan army at the Battle of Tondibi in 1591?",
+    "options": ["Mali", "Songhai", "Ghana", "Bornu"],
+    "correct": 1,
+    "category": "History",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which Safavid shah made Isfahan the capital of Persia in the late 1590s?",
+    "options": ["Ismail I", "Tahmasp I", "Abbas I", "Sultan Husayn"],
+    "correct": 2,
+    "category": "History",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which Chinese artisan of the Song dynasty made movable type from baked clay in the 1040s?",
+    "options": ["Bi Sheng", "Cai Lun", "Shen Kuo", "Wang Zhen"],
+    "correct": 0,
+    "category": "History",
+    "difficulty": "hard"
+  },
+  {
+    "text": "What name is given to the knotted cords that the Incas used to keep records?",
+    "options": ["Ayllu", "Mita", "Quipu", "Tambo"],
+    "correct": 2,
+    "category": "History",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which Joseon king of Korea introduced the Hangul alphabet in 1446?",
+    "options": ["Sejong", "Taejo", "Yeongjo", "Jeongjo"],
+    "correct": 0,
+    "category": "History",
+    "difficulty": "hard"
+  },
+  {
+    "text": "In which year did crowds in Paris storm the Bastille?",
+    "options": ["1776", "1789", "1792", "1799"],
+    "correct": 1,
+    "category": "History",
+    "difficulty": "easy"
+  },
+  {
+    "text": "In which country did the Industrial Revolution begin, in the 18th century?",
+    "options": ["France", "Netherlands", "Great Britain", "Sweden"],
+    "correct": 2,
+    "category": "History",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Who led the 1930 Salt March in protest against British rule in India?",
+    "options": ["Jawaharlal Nehru", "Subhas Chandra Bose", "Muhammad Ali Jinnah", "Mahatma Gandhi"],
+    "correct": 3,
+    "category": "History",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which country did Germany invade on 1 September 1939, starting the Second World War in Europe?",
+    "options": ["Poland", "Czechoslovakia", "France", "Belgium"],
+    "correct": 0,
+    "category": "History",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Who led the Expedition of the Thousand that landed in Sicily in 1860?",
+    "options": ["Giuseppe Mazzini", "Giuseppe Garibaldi", "Camillo di Cavour", "Victor Emmanuel II"],
+    "correct": 1,
+    "category": "History",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In which palace was the German Empire proclaimed in January 1871?",
+    "options": ["Sanssouci", "Charlottenburg", "Versailles", "Schönbrunn"],
+    "correct": 2,
+    "category": "History",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which US naval officer reached Edo Bay in 1853 with warships, pressing Japan to open its ports?",
+    "options": ["Matthew Perry", "George Dewey", "David Farragut", "Stephen Decatur"],
+    "correct": 0,
+    "category": "History",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which South American independence leader was the first president of Gran Colombia?",
+    "options": ["José de San Martín", "Bernardo O'Higgins", "Antonio José de Sucre", "Simón Bolívar"],
+    "correct": 3,
+    "category": "History",
+    "difficulty": "medium"
+  },
+  {
+    "text": "What name was given to the English textile workers who smashed machines in protest in the 1810s?",
+    "options": ["Chartists", "Luddites", "Levellers", "Diggers"],
+    "correct": 1,
+    "category": "History",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which trading firm ruled much of South Asia until the British Crown took over its territories in 1858?",
+    "options": ["Muscovy Company", "Levant Company", "East India Company", "Virginia Company"],
+    "correct": 2,
+    "category": "History",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Who became the first president of the republic proclaimed in Ankara in October 1923?",
+    "options": ["Mustafa Kemal Atatürk", "İsmet İnönü", "Enver Pasha", "Celal Bayar"],
+    "correct": 0,
+    "category": "History",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In which city was the 1783 treaty that ended the American Revolutionary War signed?",
+    "options": ["London", "Ghent", "Amsterdam", "Paris"],
+    "correct": 3,
+    "category": "History",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Where did Churchill, Roosevelt and Stalin meet in February 1945 to plan postwar Europe?",
+    "options": ["Tehran", "Yalta", "Potsdam", "Casablanca"],
+    "correct": 1,
+    "category": "History",
+    "difficulty": "medium"
+  },
+  {
+    "text": "What was the code name of Germany's invasion of the Soviet Union in June 1941?",
+    "options": ["Sea Lion", "Typhoon", "Barbarossa", "Overlord"],
+    "correct": 2,
+    "category": "History",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Who served as the first provisional president of the Republic of China in 1912?",
+    "options": ["Sun Yat-sen", "Yuan Shikai", "Chiang Kai-shek", "Liang Qichao"],
+    "correct": 0,
+    "category": "History",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In which city did European powers meet in 1884–85 to set rules for claiming land in Africa?",
+    "options": ["Brussels", "Paris", "London", "Berlin"],
+    "correct": 3,
+    "category": "History",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which Haitian revolutionary leader was arrested by the French in 1802 and deported to France?",
+    "options": ["Jean-Jacques Dessalines", "Henri Christophe", "Toussaint Louverture", "Alexandre Pétion"],
+    "correct": 2,
+    "category": "History",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which emperor led Ethiopia to victory over Italy at the Battle of Adwa in 1896?",
+    "options": ["Menelik II", "Tewodros II", "Yohannes IV", "Haile Selassie"],
+    "correct": 0,
+    "category": "History",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Whose long rule as president of Mexico was ended by the revolution that began in 1910?",
+    "options": ["Benito Juárez", "Porfirio Díaz", "Venustiano Carranza", "Antonio López de Santa Anna"],
+    "correct": 1,
+    "category": "History",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Who became Japan's first prime minister when the cabinet system was set up in 1885?",
+    "options": ["Yamagata Aritomo", "Ōkubo Toshimichi", "Saigō Takamori", "Itō Hirobumi"],
+    "correct": 3,
+    "category": "History",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which city gave its name to the March 1918 treaty that took Russia out of the First World War?",
+    "options": ["Riga", "Tartu", "Brest-Litovsk", "Minsk"],
+    "correct": 2,
+    "category": "History",
+    "difficulty": "hard"
+  },
+  {
+    "text": "In which year did India gain independence from British rule?",
+    "options": ["1945", "1947", "1949", "1952"],
+    "correct": 1,
+    "category": "History",
+    "difficulty": "easy"
+  },
+  {
+    "text": "In the October 1962 crisis, on which island had the Soviet Union placed nuclear missiles?",
+    "options": ["Jamaica", "Hispaniola", "Trinidad", "Cuba"],
+    "correct": 3,
+    "category": "History",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which doctor protected a boy from smallpox by inoculating him with cowpox in 1796?",
+    "options": ["Edward Jenner", "Louis Pasteur", "Robert Koch", "Joseph Lister"],
+    "correct": 0,
+    "category": "History",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Who patented a steam engine with a separate condenser in 1769?",
+    "options": ["Thomas Newcomen", "George Stephenson", "James Watt", "Richard Trevithick"],
+    "correct": 2,
+    "category": "History",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which country withdrew from NATO's integrated military command in 1966?",
+    "options": ["Greece", "France", "Turkey", "Norway"],
+    "correct": 1,
+    "category": "History",
+    "difficulty": "medium"
+  },
+  {
+    "text": "How many countries signed the 1957 Treaty of Rome that founded the European Economic Community?",
+    "options": ["Four", "Nine", "Twelve", "Six"],
+    "correct": 3,
+    "category": "History",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which US Secretary of State proposed a plan for Europe's recovery in a 1947 speech at Harvard?",
+    "options": ["George Marshall", "Dean Acheson", "James Byrnes", "Cordell Hull"],
+    "correct": 0,
+    "category": "History",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Who led Ghana to independence from Britain in 1957, becoming its first prime minister?",
+    "options": ["Jomo Kenyatta", "Julius Nyerere", "Kwame Nkrumah", "Kenneth Kaunda"],
+    "correct": 2,
+    "category": "History",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which North African country won independence from France in 1962?",
+    "options": ["Morocco", "Algeria", "Tunisia", "Mauritania"],
+    "correct": 1,
+    "category": "History",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which year is known as the \"Year of Africa\", when many African colonies became independent?",
+    "options": ["1960", "1956", "1964", "1968"],
+    "correct": 0,
+    "category": "History",
+    "difficulty": "medium"
+  },
+  {
+    "text": "What did Winston Churchill say in 1946 had \"descended across the Continent\" of Europe?",
+    "options": ["A bamboo curtain", "A cold war", "An iron curtain", "A long night"],
+    "correct": 2,
+    "category": "History",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which cosmonaut became the first woman in space, flying Vostok 6 in June 1963?",
+    "options": ["Svetlana Savitskaya", "Yelena Kondakova", "Sally Ride", "Valentina Tereshkova"],
+    "correct": 3,
+    "category": "History",
+    "difficulty": "medium"
+  },
+  {
+    "text": "What was the call sign of the Apollo 11 lunar module that landed on the Moon?",
+    "options": ["Columbia", "Eagle", "Falcon", "Snoopy"],
+    "correct": 1,
+    "category": "History",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which American inventor made a safety brake that stops an elevator from falling if its rope breaks?",
+    "options": ["Elisha Otis", "George Westinghouse", "Isaac Singer", "Samuel Colt"],
+    "correct": 0,
+    "category": "History",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which two countries jointly built the Concorde supersonic airliner, first flown in 1969?",
+    "options": ["France and Germany", "Britain and the USA", "Britain and France", "France and Italy"],
+    "correct": 2,
+    "category": "History",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In which city did the UN General Assembly adopt the Universal Declaration of Human Rights in 1948?",
+    "options": ["New York", "Geneva", "London", "Paris"],
+    "correct": 3,
+    "category": "History",
+    "difficulty": "hard"
+  },
+  {
+    "text": "In which city was the Association of Southeast Asian Nations (ASEAN) founded in 1967?",
+    "options": ["Bangkok", "Jakarta", "Manila", "Singapore"],
+    "correct": 0,
+    "category": "History",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Who led Czechoslovakia's Communist Party during the 1968 reforms known as the Prague Spring?",
+    "options": ["Václav Havel", "Alexander Dubček", "Gustáv Husák", "Antonín Novotný"],
+    "correct": 1,
+    "category": "History",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which Soviet engineer, known publicly only as the \"Chief Designer\", led the Sputnik and Vostok programs?",
+    "options": ["Vladimir Chelomei", "Mikhail Yangel", "Sergei Korolev", "Andrei Tupolev"],
+    "correct": 2,
+    "category": "History",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Who invented the spinning mule, a machine for spinning cotton yarn, in the 1770s?",
+    "options": ["Richard Arkwright", "James Hargreaves", "Edmund Cartwright", "Samuel Crompton"],
+    "correct": 3,
+    "category": "History",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Who wrote the novel \"War and Peace\"?",
+    "options": ["Fyodor Dostoevsky", "Anton Chekhov", "Leo Tolstoy", "Ivan Turgenev"],
+    "correct": 2,
+    "category": "Arts & Literature",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which French author wrote the novel \"Les Misérables\"?",
+    "options": ["Alexandre Dumas", "Victor Hugo", "Émile Zola", "Gustave Flaubert"],
+    "correct": 1,
+    "category": "Arts & Literature",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Who wrote the 1818 novel \"Frankenstein\"?",
+    "options": ["Bram Stoker", "Emily Brontë", "Edgar Allan Poe", "Mary Shelley"],
+    "correct": 3,
+    "category": "Arts & Literature",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which author created the detective Sherlock Holmes?",
+    "options": ["Arthur Conan Doyle", "Agatha Christie", "G. K. Chesterton", "Wilkie Collins"],
+    "correct": 0,
+    "category": "Arts & Literature",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Who wrote \"The Old Man and the Sea\"?",
+    "options": ["John Steinbeck", "Herman Melville", "Jack London", "Ernest Hemingway"],
+    "correct": 3,
+    "category": "Arts & Literature",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Who wrote the novel \"One Hundred Years of Solitude\"?",
+    "options": ["Mario Vargas Llosa", "Gabriel García Márquez", "Isabel Allende", "Julio Cortázar"],
+    "correct": 1,
+    "category": "Arts & Literature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Who wrote the 1958 novel \"Things Fall Apart\"?",
+    "options": ["Wole Soyinka", "Ngũgĩ wa Thiong'o", "Chinua Achebe", "Amos Tutuola"],
+    "correct": 2,
+    "category": "Arts & Literature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In which city is James Joyce's novel \"Ulysses\" set?",
+    "options": ["Dublin", "London", "Paris", "Trieste"],
+    "correct": 0,
+    "category": "Arts & Literature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which author wrote \"The Metamorphosis\", about a man who wakes up as a giant insect?",
+    "options": ["Thomas Mann", "Hermann Hesse", "Robert Musil", "Franz Kafka"],
+    "correct": 3,
+    "category": "Arts & Literature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which Indian poet, author of \"Gitanjali\", won the Nobel Prize in Literature in 1913?",
+    "options": ["Muhammad Iqbal", "Rabindranath Tagore", "Sarojini Naidu", "Mirza Ghalib"],
+    "correct": 1,
+    "category": "Arts & Literature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Edward FitzGerald's 1859 \"Rubaiyat\" translates verses attributed to which Persian poet?",
+    "options": ["Nizami Ganjavi", "Saadi Shirazi", "Omar Khayyam", "Jalal al-Din Rumi"],
+    "correct": 2,
+    "category": "Arts & Literature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Who wrote the verse novel \"Eugene Onegin\"?",
+    "options": ["Alexander Pushkin", "Mikhail Lermontov", "Nikolai Gogol", "Ivan Turgenev"],
+    "correct": 0,
+    "category": "Arts & Literature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Who wrote the 1924 collection \"Twenty Love Poems and a Song of Despair\"?",
+    "options": ["Octavio Paz", "Gabriela Mistral", "Jorge Luis Borges", "Pablo Neruda"],
+    "correct": 3,
+    "category": "Arts & Literature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which German author wrote the 1774 novel \"The Sorrows of Young Werther\"?",
+    "options": ["Schiller", "Goethe", "Heine", "Hoffmann"],
+    "correct": 1,
+    "category": "Arts & Literature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which novel opens with \"Happy families are all alike; every unhappy family is unhappy in its own way\"?",
+    "options": ["War and Peace", "Madame Bovary", "Anna Karenina", "Crime and Punishment"],
+    "correct": 2,
+    "category": "Arts & Literature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which American poet wrote the collection \"Leaves of Grass\"?",
+    "options": ["Walt Whitman", "Emily Dickinson", "Robert Frost", "Ezra Pound"],
+    "correct": 0,
+    "category": "Arts & Literature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which Japanese author won the Nobel Prize in Literature in 1968?",
+    "options": ["Yukio Mishima", "Yasunari Kawabata", "Kenzaburō Ōe", "Jun'ichirō Tanizaki"],
+    "correct": 1,
+    "category": "Arts & Literature",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which Egyptian novelist won the Nobel Prize in Literature in 1988?",
+    "options": ["Taha Hussein", "Naguib Mahfouz", "Yusuf Idris", "Yahya Haqqi"],
+    "correct": 1,
+    "category": "Arts & Literature",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Who wrote \"The Lusiads\", the Portuguese epic poem first published in 1572?",
+    "options": ["Fernando Pessoa", "Gil Vicente", "Eça de Queirós", "Luís de Camões"],
+    "correct": 3,
+    "category": "Arts & Literature",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Li Bai and Du Fu were poets of which Chinese dynasty?",
+    "options": ["Han", "Song", "Ming", "Tang"],
+    "correct": 3,
+    "category": "Arts & Literature",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which Chilean poet became the first Latin American to win the Nobel Prize in Literature, in 1945?",
+    "options": ["Gabriela Mistral", "Pablo Neruda", "Vicente Huidobro", "Nicanor Parra"],
+    "correct": 0,
+    "category": "Arts & Literature",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which Italian poet wrote hundreds of love poems to a woman named Laura?",
+    "options": ["Dante", "Boccaccio", "Petrarch", "Ariosto"],
+    "correct": 2,
+    "category": "Arts & Literature",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Who painted the ceiling of the Sistine Chapel between 1508 and 1512?",
+    "options": ["Raphael", "Leonardo da Vinci", "Michelangelo", "Titian"],
+    "correct": 2,
+    "category": "Arts & Literature",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which artist created the 1893 work \"The Scream\"?",
+    "options": ["Gustav Klimt", "Egon Schiele", "James Ensor", "Edvard Munch"],
+    "correct": 3,
+    "category": "Arts & Literature",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which Pop artist painted \"Campbell's Soup Cans\", a series of 32 canvases?",
+    "options": ["Andy Warhol", "Roy Lichtenstein", "Jasper Johns", "Claes Oldenburg"],
+    "correct": 0,
+    "category": "Arts & Literature",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which French painter made about 250 paintings of water lilies in his garden at Giverny?",
+    "options": ["Édouard Manet", "Edgar Degas", "Pierre-Auguste Renoir", "Claude Monet"],
+    "correct": 3,
+    "category": "Arts & Literature",
+    "difficulty": "easy"
+  },
+  {
+    "text": "In which city is the museum that owns Vermeer's \"Girl with a Pearl Earring\"?",
+    "options": ["Amsterdam", "The Hague", "Delft", "Rotterdam"],
+    "correct": 1,
+    "category": "Arts & Literature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which painter created \"The Birth of Venus\", which hangs in the Uffizi Gallery in Florence?",
+    "options": ["Filippo Lippi", "Domenico Ghirlandaio", "Sandro Botticelli", "Piero della Francesca"],
+    "correct": 2,
+    "category": "Arts & Literature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which artist made the woodblock print \"The Great Wave off Kanagawa\"?",
+    "options": ["Katsushika Hokusai", "Utagawa Hiroshige", "Kitagawa Utamaro", "Suzuki Harunobu"],
+    "correct": 0,
+    "category": "Arts & Literature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which Mexican artist painted the \"Detroit Industry\" murals of 1932–33 in the United States?",
+    "options": ["Diego Rivera", "José Clemente Orozco", "David Alfaro Siqueiros", "Rufino Tamayo"],
+    "correct": 0,
+    "category": "Arts & Literature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which painting technique applies pigment mixed with water onto wet lime plaster?",
+    "options": ["Tempera", "Gouache", "Encaustic", "Fresco"],
+    "correct": 3,
+    "category": "Arts & Literature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which movement of around 1905, led by Henri Matisse and André Derain, used bold, unnatural colors?",
+    "options": ["Cubism", "Fauvism", "Futurism", "Symbolism"],
+    "correct": 1,
+    "category": "Arts & Literature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which painter is known for \"drip\" paintings, made by pouring paint onto canvas laid on the floor?",
+    "options": ["Mark Rothko", "Barnett Newman", "Franz Kline", "Jackson Pollock"],
+    "correct": 3,
+    "category": "Arts & Literature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which Austrian painter created \"The Kiss\" (1907–08), an oil painting with added gold leaf?",
+    "options": ["Gustav Klimt", "Egon Schiele", "Oskar Kokoschka", "Koloman Moser"],
+    "correct": 0,
+    "category": "Arts & Literature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which painter created \"Las Meninas\", the 1656 royal group portrait in the Prado in Madrid?",
+    "options": ["Francisco Goya", "El Greco", "Bartolomé Murillo", "Diego Velázquez"],
+    "correct": 3,
+    "category": "Arts & Literature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Where is the ancient Greek marble statue known as the Venus de Milo on display?",
+    "options": ["British Museum, London", "Acropolis Museum, Athens", "Louvre Museum, Paris", "Uffizi Gallery, Florence"],
+    "correct": 2,
+    "category": "Arts & Literature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "The Benin Bronzes were made in the Kingdom of Benin, in what is now which country?",
+    "options": ["Ghana", "Nigeria", "Cameroon", "Senegal"],
+    "correct": 1,
+    "category": "Arts & Literature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which painter made \"The Calling of Saint Matthew\" for a church in Rome around 1600?",
+    "options": ["Guido Reni", "Caravaggio", "Annibale Carracci", "Guercino"],
+    "correct": 1,
+    "category": "Arts & Literature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Who painted the Isenheim Altarpiece, now in a museum in Colmar, France?",
+    "options": ["Albrecht Dürer", "Martin Schongauer", "Matthias Grünewald", "Lucas Cranach"],
+    "correct": 2,
+    "category": "Arts & Literature",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which sculptor made the bronze east doors of Florence's Baptistery, known as the \"Gates of Paradise\"?",
+    "options": ["Lorenzo Ghiberti", "Donatello", "Andrea Pisano", "Filippo Brunelleschi"],
+    "correct": 0,
+    "category": "Arts & Literature",
+    "difficulty": "hard"
+  },
+  {
+    "text": "In which city is Leonardo da Vinci's drawing \"Vitruvian Man\" kept?",
+    "options": ["Florence", "Milan", "Paris", "Venice"],
+    "correct": 3,
+    "category": "Arts & Literature",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which artists' group did Wassily Kandinsky and Franz Marc lead in Munich from 1911?",
+    "options": ["Die Brücke", "Section d'Or", "Der Blaue Reiter", "De Stijl"],
+    "correct": 2,
+    "category": "Arts & Literature",
+    "difficulty": "hard"
+  },
+  {
+    "text": "In which city did the Cabaret Voltaire, the club linked to the birth of Dada, open in 1916?",
+    "options": ["Paris", "Zurich", "Berlin", "Vienna"],
+    "correct": 1,
+    "category": "Arts & Literature",
+    "difficulty": "hard"
+  },
+  {
+    "text": "In Greek mythology, who flew too close to the sun on wings made of feathers and wax?",
+    "options": ["Perseus", "Bellerophon", "Icarus", "Ganymede"],
+    "correct": 2,
+    "category": "Arts & Literature",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which Shakespeare tragedy has a Danish prince as its title character?",
+    "options": ["Macbeth", "Hamlet", "Othello", "King Lear"],
+    "correct": 1,
+    "category": "Arts & Literature",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which Greek hero cut off the head of the Gorgon Medusa?",
+    "options": ["Theseus", "Jason", "Heracles", "Perseus"],
+    "correct": 3,
+    "category": "Arts & Literature",
+    "difficulty": "easy"
+  },
+  {
+    "text": "What is the Roman name for Zeus, the king of the Greek gods?",
+    "options": ["Jupiter", "Saturn", "Neptune", "Mars"],
+    "correct": 0,
+    "category": "Arts & Literature",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which ancient Egyptian god is usually shown with the head of a jackal?",
+    "options": ["Horus", "Thoth", "Anubis", "Sobek"],
+    "correct": 2,
+    "category": "Arts & Literature",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Who wrote the play \"A Doll's House\", first staged in 1879?",
+    "options": ["August Strindberg", "Anton Chekhov", "George Bernard Shaw", "Henrik Ibsen"],
+    "correct": 3,
+    "category": "Arts & Literature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which French playwright wrote the comedy \"Tartuffe\"?",
+    "options": ["Molière", "Jean Racine", "Pierre Corneille", "Beaumarchais"],
+    "correct": 0,
+    "category": "Arts & Literature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In Shakespeare's \"Othello\", which character makes Othello believe his wife is unfaithful?",
+    "options": ["Iago", "Cassio", "Roderigo", "Brabantio"],
+    "correct": 0,
+    "category": "Arts & Literature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Who wrote the play \"A Streetcar Named Desire\"?",
+    "options": ["Arthur Miller", "Eugene O'Neill", "Tennessee Williams", "Edward Albee"],
+    "correct": 2,
+    "category": "Arts & Literature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which ancient Greek playwright wrote the comedy \"Lysistrata\"?",
+    "options": ["Euripides", "Aristophanes", "Menander", "Aeschylus"],
+    "correct": 1,
+    "category": "Arts & Literature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Who wrote the play \"Six Characters in Search of an Author\"?",
+    "options": ["Carlo Goldoni", "Eugène Ionesco", "Luigi Pirandello", "Gabriele D'Annunzio"],
+    "correct": 2,
+    "category": "Arts & Literature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In Egyptian mythology, which god kills his brother Osiris?",
+    "options": ["Set", "Horus", "Thoth", "Ptah"],
+    "correct": 0,
+    "category": "Arts & Literature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In the Epic of Gilgamesh, who is the wild man who becomes Gilgamesh's closest friend?",
+    "options": ["Humbaba", "Utnapishtim", "Enkidu", "Urshanabi"],
+    "correct": 2,
+    "category": "Arts & Literature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In Norse mythology, which plant was the one thing able to harm the god Baldr?",
+    "options": ["Hawthorn", "Juniper", "Rowan", "Mistletoe"],
+    "correct": 3,
+    "category": "Arts & Literature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In Norse mythology, what is the name of Odin's eight-legged horse?",
+    "options": ["Grani", "Sleipnir", "Skinfaxi", "Gullfaxi"],
+    "correct": 1,
+    "category": "Arts & Literature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In Greek mythology, which king must forever roll a boulder up a hill in the underworld?",
+    "options": ["Sisyphus", "Tantalus", "Ixion", "Tityos"],
+    "correct": 0,
+    "category": "Arts & Literature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Verdi's opera \"Rigoletto\" is based on a play by which writer?",
+    "options": ["Friedrich Schiller", "Victor Hugo", "Lord Byron", "Alexandre Dumas"],
+    "correct": 1,
+    "category": "Arts & Literature",
+    "difficulty": "hard"
+  },
+  {
+    "text": "In Hindu mythology, gods and demons churn the Ocean of Milk using which serpent as a rope?",
+    "options": ["Kaliya", "Takshaka", "Karkotaka", "Vasuki"],
+    "correct": 3,
+    "category": "Arts & Literature",
+    "difficulty": "hard"
+  },
+  {
+    "text": "In the Babylonian creation epic \"Enuma Elish\", which god defeats the sea goddess Tiamat?",
+    "options": ["Enlil", "Marduk", "Enki", "Nabu"],
+    "correct": 1,
+    "category": "Arts & Literature",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which classical Indian writer wrote the Sanskrit play \"Shakuntala\"?",
+    "options": ["Bhasa", "Shudraka", "Valmiki", "Kalidasa"],
+    "correct": 3,
+    "category": "Arts & Literature",
+    "difficulty": "hard"
+  },
+  {
+    "text": "In \"One Thousand and One Nights\", who tells the stories to the king, night after night?",
+    "options": ["Scheherazade", "Shajar al-Durr", "Morgiana", "Zubaidah"],
+    "correct": 0,
+    "category": "Arts & Literature",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which story features the miser Ebenezer Scrooge?",
+    "options": ["Oliver Twist", "Great Expectations", "Bleak House", "A Christmas Carol"],
+    "correct": 3,
+    "category": "Arts & Literature",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Who is Don Quixote's squire in Cervantes's novel?",
+    "options": ["Sansón Carrasco", "Sancho Panza", "Diego de Miranda", "Juan Haldudo"],
+    "correct": 1,
+    "category": "Arts & Literature",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which author created the character Rodion Raskolnikov?",
+    "options": ["Nikolai Chernyshevsky", "Fyodor Dostoevsky", "Nikolai Gogol", "Ivan Turgenev"],
+    "correct": 1,
+    "category": "Arts & Literature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which author created Captain Nemo, commander of the submarine Nautilus?",
+    "options": ["Jules Verne", "H. G. Wells", "Alexandre Dumas", "Victor Hugo"],
+    "correct": 0,
+    "category": "Arts & Literature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which author created Mowgli, a boy raised by wolves in the Indian jungle?",
+    "options": ["Edgar Rice Burroughs", "Jack London", "Rudyard Kipling", "H. Rider Haggard"],
+    "correct": 2,
+    "category": "Arts & Literature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Okonkwo, a famed wrestler in the Igbo village of Umuofia, is the main character of which novel?",
+    "options": ["Things Fall Apart", "Arrow of God", "Petals of Blood", "The Famished Road"],
+    "correct": 0,
+    "category": "Arts & Literature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In which novel do seven generations of the Buendía family live in the town of Macondo?",
+    "options": ["Love in the Time of Cholera", "The House of the Spirits", "One Hundred Years of Solitude", "Like Water for Chocolate"],
+    "correct": 2,
+    "category": "Arts & Literature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which classic Chinese novel features Sun Wukong, the Monkey King?",
+    "options": ["The Scholars", "Dream of the Red Chamber", "The Plum in the Golden Vase", "Journey to the West"],
+    "correct": 3,
+    "category": "Arts & Literature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "The Bhagavad Gita, a dialogue between Arjuna and Krishna, is part of which epic?",
+    "options": ["Ramayana", "Mahabharata", "Shahnameh", "Gilgamesh"],
+    "correct": 1,
+    "category": "Arts & Literature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In the \"Ramayana\", which demon king abducts Sita, the wife of Rama?",
+    "options": ["Kamsa", "Duryodhana", "Ravana", "Mahishasura"],
+    "correct": 2,
+    "category": "Arts & Literature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "The Popol Vuh, which tells of the Hero Twins, comes from which Mesoamerican people?",
+    "options": ["Aztec", "Maya", "Olmec", "Zapotec"],
+    "correct": 1,
+    "category": "Arts & Literature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Who won the first Nobel Prize in Literature, in 1901?",
+    "options": ["Leo Tolstoy", "Bjørnstjerne Bjørnson", "Henrik Ibsen", "Sully Prudhomme"],
+    "correct": 3,
+    "category": "Arts & Literature",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which Persian poet wrote the epic \"Shahnameh\", or \"Book of Kings\"?",
+    "options": ["Omar Khayyam", "Rumi", "Ferdowsi", "Nizami"],
+    "correct": 2,
+    "category": "Arts & Literature",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Sei Shōnagon, a lady at the Heian court in Japan, wrote which classic work?",
+    "options": ["The Tale of Genji", "The Tale of the Heike", "Essays in Idleness", "The Pillow Book"],
+    "correct": 3,
+    "category": "Arts & Literature",
+    "difficulty": "hard"
+  },
+  {
+    "text": "The West African Epic of Sundiata tells the story of the founder of which empire?",
+    "options": ["Mali", "Songhai", "Ghana", "Kanem"],
+    "correct": 0,
+    "category": "Arts & Literature",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which classic Chinese novel tells of 108 outlaws who gather at Mount Liang?",
+    "options": ["Journey to the West", "Dream of the Red Chamber", "Water Margin", "The Scholars"],
+    "correct": 2,
+    "category": "Arts & Literature",
+    "difficulty": "hard"
   }
 ]
