@@ -54,7 +54,7 @@
   - Write the result to `data/questions.json`, and append every verdict to `data/fact-checks.jsonl` (D7).
 
   Verify that every remaining entry has a category from the 11 and a difficulty, that `npm test` passes, and that the report shows a keep entry for every remaining question and a reason for each dropped one.
-- [ ] 4.2 Add shipped-file tests that hold from now on (D4, D9). Each rule is a function on a bank, run against the real file and against a fixture that breaks the rule:
+- [x] 4.2 Add shipped-file tests that hold from now on (D4, D9). Each rule is a function on a bank, run against the real file and against a fixture that breaks the rule:
   - Required fields (category and difficulty) and a category from the list.
   - Length limits.
   - Options that work in any order.

@@ -6,6 +6,13 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { drawQuestions, loadQuestions, QuestionFileError } from '../server/questions.js';
 import type { DrawnQuestion } from '../server/questions.js';
+import {
+  categoryAndDifficultyProblems,
+  lengthProblems,
+  negativeWordingProblems,
+  optionOrderProblems,
+  type RawQuestion,
+} from '../tools/bank-rules.js';
 
 // Compiled to dist/test/, so the data file is two levels up (add-ci-and-typescript D1).
 const REAL_FILE = fileURLToPath(new URL('../../data/questions.json', import.meta.url));
@@ -593,14 +600,87 @@ describe('starter question file', () => {
     assert.ok(bank.length >= 50, `found ${bank.length}`);
   });
 
-  test('every starter question has a category', () => {
-    for (const [index, question] of loadQuestions(REAL_FILE).entries()) {
-      assert.equal(typeof question.category, 'string', `entry ${index + 1}`);
-    }
-  });
-
   test('no starter question appears twice', () => {
     const texts = loadQuestions(REAL_FILE).map((question) => question.text.trim().toLowerCase());
     assert.equal(new Set(texts).size, texts.length);
   });
+});
+
+// Editorial rules on the shipped file (expand-question-bank design D4). Each rule runs on the real
+// file, read raw because loading drops `difficulty`, and on a fixture that breaks it.
+describe('shipped question bank rules', () => {
+  const shipped = JSON.parse(fs.readFileSync(REAL_FILE, 'utf8')) as RawQuestion[];
+  const good: RawQuestion = {
+    text: 'Which planet is known as the Red Planet?',
+    options: ['Venus', 'Mars', 'Jupiter', 'Mercury'],
+    correct: 1,
+    category: 'Science',
+    difficulty: 'easy',
+  };
+
+  const rules: Array<[string, (bank: readonly RawQuestion[]) => string[], RawQuestion[], string[]]> = [
+    [
+      'category from the list and a difficulty (spec: starter question set)',
+      categoryAndDifficultyProblems,
+      [
+        good,
+        { ...good, category: 'Technology' },
+        { text: 'No category or difficulty?', options: ['A', 'B', 'C', 'D'], correct: 0 },
+        { ...good, difficulty: 'Hard' },
+      ],
+      [
+        'entry 2: category "Technology" is not one of the 11',
+        'entry 3: category is missing; difficulty is missing',
+        'entry 4: difficulty "Hard" is not easy, medium or hard',
+      ],
+    ],
+    [
+      'length limits (spec: phone-sized questions)',
+      lengthProblems,
+      [
+        { ...good, text: `${'x'.repeat(120)}` },
+        { ...good, text: `${'x'.repeat(121)}` },
+        { ...good, options: ['Venus', 'y'.repeat(41), 'Jupiter', 'z'.repeat(40)] },
+      ],
+      [
+        'entry 2: text is 121 characters (max 120)',
+        `entry 3: option "${'y'.repeat(41)}" is 41 characters (max 40)`,
+      ],
+    ],
+    [
+      'options that work in any order (spec scenario: option referring to other options)',
+      optionOrderProblems,
+      [
+        { ...good, options: ['All of the above', 'Mars', 'None of these', 'Venus'] },
+        { ...good, options: ['Both Mars and Venus', 'Mars', 'Venus', 'Earth'] },
+        { ...good, options: ['A and B', 'Options C or D', 'Mars', 'Venus'] },
+        { ...good, options: ['Vitamins C and D', 'Mars', 'Venus', 'All-rounder'] },
+      ],
+      [
+        'entry 1: option "All of the above", "None of these" depends on the other options',
+        'entry 2: option "Both Mars and Venus" depends on the other options',
+        'entry 3: option "A and B", "Options C or D" depends on the other options',
+      ],
+    ],
+    [
+      'no negative wording (spec scenario: negative wording)',
+      negativeWordingProblems,
+      [
+        { ...good, text: 'Which of these is NOT a planet?' },
+        { ...good, text: 'All of these are mammals except which one?' },
+        { ...good, text: 'Which knot is used to join two ropes of unequal thickness?' },
+      ],
+      ['entry 1: text contains "NOT"', 'entry 2: text contains "except"'],
+    ],
+  ];
+
+  for (const [name, rule, fixture, expected] of rules) {
+    test(`${name}: the shipped file follows it`, () => {
+      assert.deepEqual(rule(shipped), []);
+    });
+
+    test(`${name}: a fixture that breaks it fails`, () => {
+      assert.deepEqual(rule(fixture), expected);
+    });
+  }
 });
