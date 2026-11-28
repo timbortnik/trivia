@@ -8,9 +8,9 @@
 
 ## 2. Question bank
 
-- [ ] 2.1 Implement loading and validation in `server/questions.js`, with errors that name each bad entry by position (question-bank spec). Verify `node --test test/questions.test.js` covers: missing file, invalid JSON, fewer than 10 questions, wrong option count, duplicate or empty options, invalid correct option, empty text.
-- [ ] 2.2 Implement drawing: 10 distinct questions, avoiding the room's previous game when possible, options shuffled with the correct index remapped, randomness injectable for tests. Verify the drawing tests pass, including the "no repeats within a game" and "play again" scenarios.
-- [ ] 2.3 Write `data/questions.json` with at least 50 English general-knowledge questions. Verify with a test that loads the real file and checks that it is valid and has at least 50 entries.
+- [x] 2.1 Implement loading and validation in `server/questions.js`, with errors that name each bad entry by position (question-bank spec). Verify `node --test test/questions.test.js` covers: missing file, invalid JSON, fewer than 10 questions, wrong option count, duplicate or empty options, invalid correct option, empty text.
+- [x] 2.2 Implement drawing: 10 distinct questions, avoiding the room's previous game when possible, options shuffled with the correct index remapped, randomness injectable for tests. Verify the drawing tests pass, including the "no repeats within a game" and "play again" scenarios.
+- [x] 2.3 Write `data/questions.json` with at least 50 English general-knowledge questions. Verify with a test that loads the real file and checks that it is valid and has at least 50 entries.
 
 ## 3. Game core (pure functions, fake clock)
 
@@ -25,7 +25,7 @@
 - [x] 4.1 Implement the server's HTTP routes from design D8 with `node:http`: `/healthz` returns `200 ok`, everything except the `/ws` upgrade returns 404. Verify `test/http.test.js` checks with `fetch` against a server on a random port that `/healthz` returns `ok` and that `/`, `/index.html` and `/../package.json` return 404.
 - [x] 4.2 Implement the WebSocket layer on `/ws`: `maxPayload` of 4 KB, checks for JSON, message type and required fields, `error` replies, connection-to-player mapping, `replaced` when a token reconnects, one `setTimeout` per room driven by the core's timer effects, snapshot broadcast after every change. Verify `test/net.test.js` covers the invalid-message, one-live-connection and snapshot-on-join scenarios.
 - [x] 4.3 Implement the heartbeat: ping every `HEARTBEAT_MS`, close connections that miss a pong, mark the player disconnected. Verify with a test that uses a shortened interval and a client that stops answering pings.
-- [ ] 4.4 Create the entry point `server/index.js`: read `PORT` (default 3000), load questions (exit non-zero with the validation errors if invalid), start HTTP and WebSocket. Verify that `npm start` followed by `curl localhost:3000/healthz` returns `ok`, and that a broken question file makes `npm start` exit with the error.
+- [x] 4.4 Create the entry point `server/index.js`: read `PORT` (default 3000), load questions (exit non-zero with the validation errors if invalid), start HTTP and WebSocket. Verify that `npm start` followed by `curl localhost:3000/healthz` returns `ok`, and that a broken question file makes `npm start` exit with the error.
 
 ## 5. Browser client
 
