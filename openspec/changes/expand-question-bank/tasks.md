@@ -38,7 +38,7 @@
 
 ## 3. Report script
 
-- [ ] 3.1 Write `tools/question-report.ts` (D5), add `tools` to the root `tsconfig.json` `include`, and add the npm script `questions:report`. Document the script in the README. Verify:
+- [x] 3.1 Write `tools/question-report.ts` (D5), add `tools` to the root `tsconfig.json` `include`, and add the npm script `questions:report`. Document the script in the README. Verify:
   - On the current file it prints the category × difficulty table, the longest-option rate and the 10 longest texts and options, then exits 0.
   - With no log yet, it lists all 64 questions as having no keep entry.
   - On a scratch copy with an added reworded duplicate and a same-answer pair, it lists both pairs.

@@ -86,6 +86,15 @@ The server checks the whole file at startup. If anything is wrong, it refuses to
 
 `verdict` is `keep` or `drop`. `source` is whatever the checker relied on, a link or any other reference. The server never reads this file.
 
+`npm run questions:report` prints a review report on the bank and the log. Its findings are for review only; the test suite does the pass/fail checks. It covers:
+- counts by category and difficulty against the targets, and the difficulty mix;
+- how often the correct option is the longest (random order gives about 25%);
+- possible duplicates: questions with the same correct answer, or very similar wording;
+- the longest question texts and options, to check on a phone;
+- fact-check results per category, every dropped question with its reason, and any question in the bank without a passed check.
+
+It reads `data/questions.json` and `data/fact-checks.jsonl`. To report on other files, set `QUESTIONS_FILE` and `FACT_CHECKS_FILE`.
+
 ## Configuration
 
 - Limits and timings are in `server/config.ts`: players per room, seconds per question, and so on.

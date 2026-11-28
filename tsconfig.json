@@ -1,5 +1,5 @@
 {
-  // Server, shared types and tests (design D2). Output mirrors the source tree in dist/.
+  // Server, shared types, tests and tools (add-ci-and-typescript D2; tools: expand-question-bank D5). Output mirrors the source tree in dist/.
   "compilerOptions": {
     "target": "ES2023",
     "lib": ["ES2023"],
@@ -13,5 +13,5 @@
     "verbatimModuleSyntax": true,
     "skipLibCheck": true
   },
-  "include": ["server", "shared", "test"]
+  "include": ["server", "shared", "test", "tools"]
 }
