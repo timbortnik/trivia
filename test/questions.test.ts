@@ -320,7 +320,7 @@ describe('loadQuestions', () => {
     });
 
     test('unknown difficulty (scenario: entry 4 has "tricky")', () => {
-      assert.deepEqual(problemsOf(bankWithEntry(4, questionWith({ difficulty: 'tricky' }))), [
+      assert.deepEqual(problemsOf(bankWithEntry(4, { ...makeQuestion(4), difficulty: 'tricky' })), [
         'entry 4: difficulty must be one of "easy", "medium", "hard" when present (got "tricky")',
       ]);
     });
@@ -344,7 +344,7 @@ describe('loadQuestions', () => {
     const allowed = '(allowed: text, options, correct, category, difficulty)';
 
     test('misspelled field (scenario: entry 9 has "dificulty")', () => {
-      assert.deepEqual(problemsOf(bankWithEntry(9, questionWith({ dificulty: 'hard' }))), [
+      assert.deepEqual(problemsOf(bankWithEntry(9, { ...makeQuestion(9), dificulty: 'hard' })), [
         `entry 9: unknown field "dificulty" ${allowed}`,
       ]);
     });
@@ -352,6 +352,50 @@ describe('loadQuestions', () => {
     test('note and source are rejected, named together', () => {
       const entry = questionWith({ note: 'checked', source: 'https://example.org/' });
       assert.deepEqual(problemsOfEntry(entry), [`entry 5: unknown fields "note", "source" ${allowed}`]);
+    });
+  });
+
+  describe('duplicate question texts', () => {
+    test('same question twice (scenario: entries 30 and 412)', () => {
+      const bank = makeBank(412);
+      bank[29]!.text = 'What is the capital of Peru?';
+      bank[411]!.text = 'what is the capital of  Peru? ';
+      assert.deepEqual(problemsOf(bank), ['entry 412: duplicate of entry 30 (same question text)']);
+    });
+
+    test('case, surrounding whitespace and repeated spaces are ignored', () => {
+      const bank = makeBank(12);
+      bank[0]!.text = 'Which planet has the  most moons?';
+      bank[3]!.text = '  WHICH planet has the most\tmoons?\n';
+      assert.deepEqual(problemsOf(bank), ['entry 4: duplicate of entry 1 (same question text)']);
+    });
+
+    test('different punctuation or wording is not a duplicate', () => {
+      const bank = makeBank(12);
+      bank[0]!.text = 'What is the capital of Peru?';
+      bank[1]!.text = 'What is the capital of Peru';
+      bank[2]!.text = 'Which city is the capital of Peru?';
+      assert.equal(loadQuestions(writeFixture(bank)).length, 12);
+    });
+
+    test('every repeat names the first entry', () => {
+      const bank = makeBank(12);
+      for (const index of [2, 5, 9]) bank[index]!.text = 'Same?';
+      assert.deepEqual(problemsOf(bank), [
+        'entry 6: duplicate of entry 3 (same question text)',
+        'entry 10: duplicate of entry 3 (same question text)',
+      ]);
+    });
+
+    test('a duplicate is reported together with other problems', () => {
+      const bank = makeBank(12);
+      bank[1]!.options = ['A', 'B', 'C'];
+      bank[7]!.text = bank[0]!.text;
+      bank[7]!.correct = 9;
+      assert.deepEqual(problemsOf(bank), [
+        'entry 2: needs exactly 4 options (has 3)',
+        'entry 8: correct must be an integer from 0 to 3 (got 9); duplicate of entry 1 (same question text)',
+      ]);
     });
   });
 

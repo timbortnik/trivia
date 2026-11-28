@@ -22,7 +22,7 @@
   - Replace "keeps only the D18 fields" with a test that loads `difficulty` and drops it, plus a test that rejects `note` and `source` fields.
 
   Verify that `npm test` passes, including the real-file test.
-- [ ] 2.2 Reject duplicate question texts after normalization (D3), reporting the later entry as a duplicate of the earlier one. Add tests:
+- [x] 2.2 Reject duplicate question texts after normalization (D3), reporting the later entry as a duplicate of the earlier one. Add tests:
   - The spec scenario "Same question twice", entries 30 and 412.
   - Case, surrounding whitespace and repeated spaces are ignored.
   - A duplicate is reported together with other problems in the same file.

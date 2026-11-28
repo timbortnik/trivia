@@ -53,8 +53,16 @@ export function loadQuestions(path: string): readonly Question[] {
   if (entries.length < MIN_QUESTIONS) {
     problems.push(`at least ${MIN_QUESTIONS} questions are required (found ${entries.length})`);
   }
+  // Normalized question text -> 1-based position of the first entry with that text.
+  const firstByText = new Map<string, number>();
   entries.forEach((entry, index) => {
     const entryProblems = checkEntry(entry);
+    const key = textKey(entry);
+    if (key !== undefined) {
+      const first = firstByText.get(key);
+      if (first === undefined) firstByText.set(key, index + 1);
+      else entryProblems.push(`duplicate of entry ${first} (same question text)`);
+    }
     if (entryProblems.length > 0) {
       problems.push(`entry ${index + 1}: ${entryProblems.join('; ')}`);
     }
@@ -135,6 +143,15 @@ function checkEntry(entry: unknown): string[] {
     ...checkDifficulty(fields),
     ...checkUnknownFields(fields),
   ];
+}
+
+// Question text compared ignoring case, surrounding whitespace and repeated spaces (design D3).
+// Undefined when the entry has no usable text, which checkText reports.
+function textKey(entry: unknown): string | undefined {
+  if (entry === null || typeof entry !== 'object') return undefined;
+  const { text } = entry as Entry;
+  if (typeof text !== 'string' || text.trim() === '') return undefined;
+  return text.trim().toLowerCase().replace(/\s+/g, ' ');
 }
 
 function checkText(text: unknown): string[] {
