@@ -1,0 +1,24 @@
+// Every tunable limit in one place (design D11).
+// Modules receive a config object as a parameter; tests build one with makeConfig().
+
+export const DEFAULTS = Object.freeze({
+  MAX_ROOMS: 100,
+  MAX_PLAYERS: 20,
+  QUESTIONS_PER_GAME: 10,
+  QUESTION_MS: 20_000,
+  REVEAL_MS: 8_000,
+  HEARTBEAT_MS: 25_000,
+  HOST_GRACE_MS: 15_000,
+  ROOM_IDLE_MS: 600_000,
+  MAX_MESSAGE_BYTES: 4_096,
+});
+
+export function makeConfig(overrides = {}) {
+  for (const [key, value] of Object.entries(overrides)) {
+    if (!Object.hasOwn(DEFAULTS, key)) throw new Error(`Unknown config key: ${key}`);
+    if (!Number.isInteger(value) || value <= 0) {
+      throw new Error(`Config ${key} must be a positive integer, got ${value}`);
+    }
+  }
+  return Object.freeze({ ...DEFAULTS, ...overrides });
+}

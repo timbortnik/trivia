@@ -1,0 +1,46 @@
+schema: spec-driven
+
+context: |
+  Remote multiplayer trivia game played in the browser.
+  Repository: public GitHub repo timbortnik/trivia (public is required for Pages on GitHub Free).
+  Browser client: static files on GitHub Pages at https://trivia.bortnik.org.
+  Game server: Render Free web service (Node runtime, not Docker) at
+  https://trivia-server.bortnik.org, serving only the WebSocket endpoint and a health check.
+  Must cost nothing: no paid plans, no services that need a card on file to work.
+  Render Free constraints: single instance, ~1 min cold start after 15 min idle,
+  may restart at any time, ephemeral filesystem, no persistent disk.
+  Players are remote behind NATs and firewalls; HTTP proxies are out of scope.
+  All connections are client-initiated wss:// on 443; no peer-to-peer.
+  Minimize dependencies to minimize CVE patching: Node standard library plus `ws`;
+  no frameworks, no build step, no client-side libraries.
+
+# Project context (optional)
+# Add only constraints that should guide OpenSpec artifacts and workflows.
+# Include constraints an agent cannot infer by reading the code.
+# Keep general project documentation and discoverable codebase facts out.
+# Example:
+#   context: |
+#     Designs and tasks must cover Windows, macOS, and Linux
+#     Write all artifacts in Spanish
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always state what is out of scope
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
+
+# Per-operation guidance (optional)
+# Add advisory guidance for how apply and archive work should be conducted.
+# This is separate from artifact rules above.
+# Example:
+#   operations:
+#     apply:
+#       guidance:
+#         - Keep test summaries concise
+#     archive:
+#       guidance:
+#         - Summarize the archive outcome before finishing
