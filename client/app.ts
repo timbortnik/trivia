@@ -1,5 +1,21 @@
 // Trivia browser client. It speaks the wire contract in design D17
 // (openspec/changes/add-multiplayer-trivia/design.md); the server owns all game state.
+// Types come from shared/protocol.ts with `import type`, so the compiled file has no imports.
+
+import type {
+  ClientMessage,
+  CreateMessage,
+  ErrorMessage,
+  JoinedMessage,
+  JoinMessage,
+  PlayerView,
+  RejoinMessage,
+  ServerMessage,
+  StateMessage,
+} from '../shared/protocol.js';
+
+type RoomRequest = CreateMessage | JoinMessage | RejoinMessage;
+type Screen = 'home' | 'rejoin' | StateMessage['phase'];
 
 const SERVER_URL = ['localhost', '127.0.0.1'].includes(location.hostname)
   ? 'ws://localhost:3000/ws'
@@ -9,6 +25,7 @@ const MAX_RETRY_MS = 10000;
 // If the very first connection neither opens nor fails within this time, the
 // server is probably waking up, so show the wake-up notice anyway.
 const SLOW_START_MS = 3000;
+const CLOSE_REPLACED = 4001;
 const LETTERS = ['A', 'B', 'C', 'D'];
 
 const NOTICE_STARTING = 'The game server is starting. This may take up to a minute.';
@@ -16,38 +33,53 @@ const NOTICE_RECONNECTING = 'Connection lost. Reconnecting…';
 const NOTICE_REPLACED = 'The game is open in another tab, so this tab has stopped.';
 
 // Connection
-let ws = null;
+let ws: WebSocket | null = null;
 let everConnected = false;
 let retryMs = FIRST_RETRY_MS;
 let stopped = false; // set by `replaced`: never reconnect automatically
 
 // Room and requests
 let roomCode = (new URLSearchParams(location.search).get('room') || '').trim().toUpperCase();
-let queued = null;     // create or join chosen while not connected; sent on open
-let awaiting = null;   // create, join or rejoin sent and not yet answered
+let queued: CreateMessage | JoinMessage | null = null; // chosen while not connected; sent on open
+let awaiting: RoomRequest | null = null; // sent and not yet answered
 let shownVersion = -1; // version of the snapshot on screen
-let state = null;      // the snapshot on screen
-let clockOffset = 0;   // server clock minus device clock, in ms
-let sentAnswer = null; // {questionIndex, option}; option becomes null if the server rejects it
-let currentScreen = null;
+let state: StateMessage | null = null; // the snapshot on screen
+let clockOffset = 0; // server clock minus device clock, in ms
+// The answer sent for a question; option becomes null if the server rejects it.
+let sentAnswer: { questionIndex: number; option: number | null } | null = null;
+let currentScreen: Screen | null = null;
 
-const $ = (id) => document.getElementById(id);
-const optionButtons = [...document.querySelectorAll('#q-options button')];
+/** The element with this id; the page is broken if it is missing. */
+function $<T extends HTMLElement = HTMLElement>(id: string): T {
+  const node = document.getElementById(id);
+  if (!node) throw new Error(`Missing element #${id}`);
+  return node as T;
+}
+
+const optionButtons = [...document.querySelectorAll<HTMLButtonElement>('#q-options button')];
+
+function letter(index: number): string {
+  return LETTERS[index] ?? String(index + 1);
+}
 
 // ---- Connection -----------------------------------------------------------
 
-function connect() {
+function connect(): void {
   ws = new WebSocket(SERVER_URL);
   ws.addEventListener('open', onOpen);
   ws.addEventListener('message', onMessage);
   ws.addEventListener('close', onClose);
 }
 
-function isOpen() {
+function isOpen(): boolean {
   return ws !== null && ws.readyState === WebSocket.OPEN;
 }
 
-function onOpen() {
+function send(msg: ClientMessage): void {
+  ws?.send(JSON.stringify(msg));
+}
+
+function onOpen(): void {
   everConnected = true;
   retryMs = FIRST_RETRY_MS;
   setNotice(null);
@@ -59,12 +91,12 @@ function onOpen() {
   }
 }
 
-function onClose(event) {
+function onClose(event: CloseEvent): void {
   ws = null;
   // A create or join that got no answer is sent again after reconnecting.
   if (awaiting && awaiting.type !== 'rejoin') queued = awaiting;
   awaiting = null;
-  if (event.code === 4001) stopped = true;
+  if (event.code === CLOSE_REPLACED) stopped = true;
   if (stopped) {
     setNotice(NOTICE_REPLACED, true);
     return;
@@ -76,31 +108,31 @@ function onClose(event) {
 }
 
 // Sends a create, join or rejoin; the reply is `joined` or `error`.
-function request(msg) {
+function request(msg: RoomRequest): void {
   queued = null;
   awaiting = msg;
-  ws.send(JSON.stringify(msg));
+  send(msg);
   render(state);
 }
 
 // Sends start, playAgain or answer. Returns whether it was sent.
 // Nothing is sent while a rejoin is still waiting for its reply.
-function sendAction(msg) {
+function sendAction(msg: ClientMessage): boolean {
   clearError();
   if (!isOpen() || awaiting !== null) {
     showError('Not connected yet. Try again in a moment.');
     return false;
   }
-  ws.send(JSON.stringify(msg));
+  send(msg);
   return true;
 }
 
 // ---- Messages from the server ---------------------------------------------
 
-function onMessage(event) {
-  let msg;
+function onMessage(event: MessageEvent<string>): void {
+  let msg: ServerMessage;
   try {
-    msg = JSON.parse(event.data);
+    msg = JSON.parse(event.data) as ServerMessage;
   } catch {
     showError('The server sent a message this page cannot read.');
     return;
@@ -110,11 +142,12 @@ function onMessage(event) {
     case 'state': onState(msg); break;
     case 'error': onError(msg); break;
     case 'replaced': onReplaced(); break;
-    default: showError(`The server sent a message this page does not understand: ${msg.type}`);
+    default:
+      showError(`The server sent a message this page does not understand: ${(msg as { type?: unknown }).type}`);
   }
 }
 
-function onJoined(msg) {
+function onJoined(msg: JoinedMessage): void {
   roomCode = msg.code;
   writeToken(msg.code, msg.token);
   history.replaceState(null, '', `${location.pathname}?room=${encodeURIComponent(msg.code)}`);
@@ -125,7 +158,7 @@ function onJoined(msg) {
   // The `state` that always follows draws the screen.
 }
 
-function onState(msg) {
+function onState(msg: StateMessage): void {
   if (msg.version <= shownVersion) return; // older than what is on screen
   shownVersion = msg.version;
   clockOffset = msg.serverNow - Date.now();
@@ -134,7 +167,7 @@ function onState(msg) {
   render(state);
 }
 
-function onError(msg) {
+function onError(msg: ErrorMessage): void {
   const failed = awaiting;
   awaiting = null;
   if (failed && failed.type === 'rejoin') {
@@ -144,38 +177,38 @@ function onError(msg) {
     shownVersion = -1;
     if (msg.code === 'room_not_found') {
       roomCode = '';
-      $('code').value = '';
+      $<HTMLInputElement>('code').value = '';
       history.replaceState(null, '', location.pathname);
       render(state);
       showError(`Room ${failed.code} no longer exists. Enter a nickname to create a new room.`);
       $('nickname').focus();
       return;
     }
-    $('code').value = failed.code;
+    $<HTMLInputElement>('code').value = failed.code;
   }
   if (msg.code === 'answer_rejected' && sentAnswer) sentAnswer.option = null;
   render(state);
   showError(msg.message || `The server refused the request (${msg.code}).`);
 }
 
-function onReplaced() {
+function onReplaced(): void {
   stopped = true; // the server closes with 4001 next; onClose must not reconnect
   setNotice(NOTICE_REPLACED, true);
 }
 
 // ---- Player actions --------------------------------------------------------
 
-function onHomeSubmit(event) {
+function onHomeSubmit(event: SubmitEvent): void {
   event.preventDefault();
   clearError();
-  const nickname = $('nickname').value;
-  const code = $('code').value.trim().toUpperCase();
-  const create = event.submitter && event.submitter.value === 'create';
+  const nickname = $<HTMLInputElement>('nickname').value;
+  const code = $<HTMLInputElement>('code').value.trim().toUpperCase();
+  const create = (event.submitter as HTMLButtonElement | null)?.value === 'create';
   if (!create && !code) {
     showError('Enter a room code to join, or create a new room.');
     return;
   }
-  const msg = create ? { type: 'create', nickname } : { type: 'join', code, nickname };
+  const msg: CreateMessage | JoinMessage = create ? { type: 'create', nickname } : { type: 'join', code, nickname };
   if (isOpen()) {
     request(msg);
   } else {
@@ -184,8 +217,8 @@ function onHomeSubmit(event) {
   }
 }
 
-function answer(option) {
-  if (!state || state.phase !== 'question') return;
+function answer(option: number): void {
+  if (!state || state.phase !== 'question' || state.questionIndex === null) return;
   if (state.you.choice !== null) return;
   if (sentAnswer && sentAnswer.questionIndex === state.questionIndex) return;
   if (!sendAction({ type: 'answer', questionIndex: state.questionIndex, option })) return;
@@ -193,8 +226,8 @@ function answer(option) {
   render(state);
 }
 
-async function copyLink() {
-  const input = $('share-link');
+async function copyLink(): Promise<void> {
+  const input = $<HTMLInputElement>('share-link');
   try {
     await navigator.clipboard.writeText(input.value);
     $('copy-status').textContent = 'Link copied.';
@@ -206,7 +239,7 @@ async function copyLink() {
 
 // ---- Rendering --------------------------------------------------------------
 
-function render(s) {
+function render(s: StateMessage | null): void {
   if (!s) {
     if (roomCode && readToken(roomCode)) {
       $('rejoin-code').textContent = roomCode;
@@ -223,16 +256,16 @@ function render(s) {
     case 'reveal': renderReveal(s); break;
     case 'final': renderFinal(s); break;
     default:
-      showError(`The server sent an unknown game phase: ${s.phase}`);
+      showError(`The server sent an unknown game phase: ${(s as { phase?: unknown }).phase}`);
       return;
   }
   showScreen(s.phase);
   tick();
 }
 
-function renderHome() {
-  $('join-btn').disabled = awaiting !== null;
-  $('create-btn').disabled = awaiting !== null;
+function renderHome(): void {
+  $<HTMLButtonElement>('join-btn').disabled = awaiting !== null;
+  $<HTMLButtonElement>('create-btn').disabled = awaiting !== null;
   let status = '';
   if (awaiting) {
     status = awaiting.type === 'create' ? 'Creating a room…' : `Joining room ${awaiting.code}…`;
@@ -244,72 +277,77 @@ function renderHome() {
   $('home-status').textContent = status;
 }
 
-function renderLobby(s) {
+function renderLobby(s: StateMessage): void {
   $('lobby-code').textContent = s.code;
-  $('share-link').value = location.origin + location.pathname + '?room=' + s.code;
+  $<HTMLInputElement>('share-link').value = location.origin + location.pathname + '?room=' + s.code;
   renderPlayers($('lobby-players'), s, false);
   $('start-btn').hidden = !s.you.isHost;
   $('lobby-wait').hidden = s.you.isHost;
 }
 
-function renderQuestion(s) {
-  const sentHere = sentAnswer !== null && sentAnswer.questionIndex === s.questionIndex;
-  const mine = s.you.choice ?? (sentHere ? sentAnswer.option : null);
+function renderQuestion(s: StateMessage): void {
+  const { question, questionIndex } = s;
+  if (!question || questionIndex === null) return showError('The server sent a question without its text.');
+  const sentHere = sentAnswer !== null && sentAnswer.questionIndex === questionIndex;
+  const mine = s.you.choice ?? (sentHere ? sentAnswer!.option : null);
   const locked = s.you.choice !== null || sentHere;
 
-  $('q-heading').textContent = `Question ${s.questionIndex + 1} of ${s.questionCount}`;
-  $('q-category').textContent = s.question.category || '';
-  $('q-category').hidden = !s.question.category;
-  $('q-text').textContent = s.question.text;
+  $('q-heading').textContent = `Question ${questionIndex + 1} of ${s.questionCount}`;
+  $('q-category').textContent = question.category || '';
+  $('q-category').hidden = !question.category;
+  $('q-text').textContent = question.text;
   optionButtons.forEach((button, i) => {
-    button.querySelector('.text').textContent = s.question.options[i];
+    const text = button.querySelector('.text');
+    if (text) text.textContent = question.options[i] ?? '';
     button.disabled = locked;
     button.classList.toggle('chosen', i === mine);
     button.setAttribute('aria-pressed', String(i === mine));
   });
   if (mine !== null) {
-    $('q-status').textContent = `You chose ${LETTERS[mine]}. Waiting for the others…`;
+    $('q-status').textContent = `You chose ${letter(mine)}. Waiting for the others…`;
   } else {
     $('q-status').textContent = locked ? 'Your answer was not accepted.' : 'Choose your answer.';
   }
   renderPlayers($('q-players'), s, true);
 }
 
-function renderReveal(s) {
-  const last = s.questionIndex + 1 >= s.questionCount;
-  const correct = s.reveal.correct;
+function renderReveal(s: StateMessage): void {
+  const { question, questionIndex, reveal } = s;
+  if (!question || !reveal || questionIndex === null) return showError('The server sent a reveal without its answer.');
+  const last = questionIndex + 1 >= s.questionCount;
+  const correct = reveal.correct;
   const mine = s.you.choice;
 
-  $('r-heading').textContent = `Question ${s.questionIndex + 1} of ${s.questionCount}`;
+  $('r-heading').textContent = `Question ${questionIndex + 1} of ${s.questionCount}`;
   $('r-next').textContent = last ? 'Final results' : 'Next question';
-  $('r-text').textContent = s.question.text;
-  $('r-options').replaceChildren(...s.question.options.map((text, i) => {
+  $('r-text').textContent = question.text;
+  $('r-options').replaceChildren(...question.options.map((text, i) => {
     const item = el('li', 'option');
     item.classList.toggle('correct', i === correct);
     item.classList.toggle('chosen', i === mine);
-    item.append(el('span', 'letter', LETTERS[i]), el('span', 'text', text));
+    item.append(el('span', 'letter', letter(i)), el('span', 'text', text));
     if (i === correct) item.append(el('span', 'tag done', 'correct'));
     if (i === mine) item.append(el('span', 'tag', 'your answer'));
     return item;
   }));
   if (mine === null) {
-    $('r-you').textContent = `You did not answer. The correct answer was ${LETTERS[correct]}.`;
+    $('r-you').textContent = `You did not answer. The correct answer was ${letter(correct)}.`;
   } else if (mine === correct) {
-    $('r-you').textContent = `Correct! You gained ${s.reveal.gained[s.you.id] ?? 0} points.`;
+    $('r-you').textContent = `Correct! You gained ${reveal.gained[s.you.id] ?? 0} points.`;
   } else {
-    $('r-you').textContent = `Wrong answer. The correct answer was ${LETTERS[correct]}.`;
+    $('r-you').textContent = `Wrong answer. The correct answer was ${letter(correct)}.`;
   }
   renderStandings($('r-standings'), s, true);
 }
 
-function renderFinal(s) {
+function renderFinal(s: StateMessage): void {
   renderStandings($('final-standings'), s, false);
   $('again-btn').hidden = !s.you.isHost;
   $('final-wait').hidden = s.you.isHost;
 }
 
 // Lobby and question screens: one line per player.
-function renderPlayers(list, s, showAnswered) {
+function renderPlayers(list: HTMLElement, s: StateMessage, showAnswered: boolean): void {
   list.replaceChildren(...s.players.map((p) => {
     const item = el('li', p.connected ? '' : 'offline');
     item.append(...playerLabel(p, s));
@@ -321,7 +359,7 @@ function renderPlayers(list, s, showAnswered) {
 }
 
 // Reveal and final screens: a table in standings order (the server sorts `players`).
-function renderStandings(tbody, s, withRound) {
+function renderStandings(tbody: HTMLElement, s: StateMessage, withRound: boolean): void {
   tbody.replaceChildren(...s.players.map((p, i) => {
     const row = el('tr', p.id === s.you.id ? 'me' : '');
     const who = el('div', 'player');
@@ -329,9 +367,9 @@ function renderStandings(tbody, s, withRound) {
     const nameCell = el('td');
     nameCell.append(who);
     row.append(el('td', 'num', String(i + 1)), nameCell);
-    if (withRound) {
+    if (withRound && s.reveal) {
       const choice = s.reveal.choices[p.id];
-      row.append(el('td', '', choice === undefined ? 'none' : LETTERS[choice]));
+      row.append(el('td', '', choice === undefined ? 'none' : letter(choice)));
       row.append(el('td', 'num', `+${s.reveal.gained[p.id] ?? 0}`));
     }
     row.append(el('td', 'num', String(p.score)));
@@ -340,25 +378,25 @@ function renderStandings(tbody, s, withRound) {
 }
 
 // Connection dot, nickname, and tags for "you", "host" and "disconnected".
-function playerLabel(p, s) {
+function playerLabel(p: PlayerView, s: StateMessage): HTMLElement[] {
   const dot = el('span', p.connected ? 'dot' : 'dot off');
   dot.setAttribute('aria-hidden', 'true');
-  const nodes = [dot, el('span', 'name', p.nickname)];
+  const nodes: HTMLElement[] = [dot, el('span', 'name', p.nickname)];
   if (p.id === s.you.id) nodes.push(el('span', 'tag', 'you'));
   if (p.isHost) nodes.push(el('span', 'tag', 'host'));
   if (!p.connected) nodes.push(el('span', 'tag', 'disconnected'));
   return nodes;
 }
 
-function el(tag, className, text) {
+function el<K extends keyof HTMLElementTagNameMap>(tag: K, className?: string, text?: string): HTMLElementTagNameMap[K] {
   const node = document.createElement(tag);
   if (className) node.className = className;
   if (text !== undefined) node.textContent = text;
   return node;
 }
 
-function showScreen(name) {
-  for (const section of document.querySelectorAll('main > section')) {
+function showScreen(name: Screen): void {
+  for (const section of document.querySelectorAll<HTMLElement>('main > section')) {
     section.hidden = section.id !== `screen-${name}`;
   }
   if (name === currentScreen) return;
@@ -366,29 +404,29 @@ function showScreen(name) {
   currentScreen = name;
   clearError();
   // Move focus to the new screen's heading so screen readers announce it.
-  if (!firstScreen) $(`screen-${name}`).querySelector('h2').focus();
+  if (!firstScreen) $(`screen-${name}`).querySelector('h2')?.focus();
 }
 
 // Countdown from the server's deadline, corrected for the device clock.
-function tick() {
+function tick(): void {
   if (!state || state.deadline === null) return;
   const msLeft = Math.max(0, state.deadline - (Date.now() + clockOffset));
   const text = String(Math.ceil(msLeft / 1000));
   for (const span of document.querySelectorAll('.seconds')) span.textContent = text;
 }
 
-function setNotice(text, offerReload = false) {
+function setNotice(text: string | null, offerReload = false): void {
   $('notice').hidden = !text;
   $('notice-text').textContent = text || '';
   $('reload-btn').hidden = !offerReload;
 }
 
-function showError(text) {
+function showError(text: string): void {
   $('error').textContent = text;
   $('error').hidden = false;
 }
 
-function clearError() {
+function clearError(): void {
   $('error').hidden = true;
   $('error').textContent = '';
 }
@@ -397,7 +435,7 @@ function clearError() {
 // localStorage can be blocked by browser settings; the game still works then,
 // only a refresh cannot rejoin.
 
-function readToken(code) {
+function readToken(code: string): string | null {
   try {
     return localStorage.getItem(`trivia:token:${code}`);
   } catch (err) {
@@ -406,7 +444,7 @@ function readToken(code) {
   }
 }
 
-function writeToken(code, token) {
+function writeToken(code: string, token: string): void {
   try {
     localStorage.setItem(`trivia:token:${code}`, token);
   } catch (err) {
@@ -414,7 +452,7 @@ function writeToken(code, token) {
   }
 }
 
-function removeToken(code) {
+function removeToken(code: string): void {
   try {
     localStorage.removeItem(`trivia:token:${code}`);
   } catch (err) {
@@ -424,14 +462,14 @@ function removeToken(code) {
 
 // ---- Start -------------------------------------------------------------------
 
-$('home-form').addEventListener('submit', onHomeSubmit);
+$<HTMLFormElement>('home-form').addEventListener('submit', onHomeSubmit);
 optionButtons.forEach((button, i) => button.addEventListener('click', () => answer(i)));
 $('start-btn').addEventListener('click', () => sendAction({ type: 'start' }));
 $('again-btn').addEventListener('click', () => sendAction({ type: 'playAgain' }));
-$('copy-btn').addEventListener('click', copyLink);
+$('copy-btn').addEventListener('click', () => void copyLink());
 $('reload-btn').addEventListener('click', () => location.reload());
 
-$('code').value = roomCode;
+$<HTMLInputElement>('code').value = roomCode;
 render(state);
 connect();
 setInterval(tick, 250);

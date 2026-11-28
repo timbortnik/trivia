@@ -6,17 +6,20 @@ services:
     runtime: node
     plan: free
     region: frankfurt
-    buildCommand: npm ci --omit=dev
-    startCommand: node server/index.js
+    # Dev dependencies (TypeScript) are needed to build, then removed (add-ci-and-typescript D6).
+    buildCommand: npm ci --include=dev && npm run build:server && npm prune --omit=dev
+    startCommand: node dist/server/index.js
     healthCheckPath: /healthz
     autoDeployTrigger: commit
     # Only server changes redeploy (and restart) the server; client-only pushes don't.
     buildFilter:
       paths:
         - server/**
+        - shared/**
         - data/**
         - package.json
         - package-lock.json
+        - tsconfig.json
         - .node-version
         - render.yaml
     domains:

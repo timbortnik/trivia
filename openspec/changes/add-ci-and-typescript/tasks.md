@@ -20,12 +20,12 @@
 
 ## 4. Client port
 
-- [ ] 4.1 Move `public/index.html` and `public/style.css` to `client/` with `git mv`, and port `public/app.js` to `client/app.ts`. Type incoming frames as `ServerMessage` and outgoing ones as `ClientMessage`, with only `import type` from `shared/`. Remove `public/`. Verify that `npm run build:client` leaves exactly `index.html`, `style.css` and `app.js` in `dist/client/`, that `dist/client/app.js` has no import statements, and that `npm run client` serves all three (curl returns 200).
+- [x] 4.1 Move `public/index.html` and `public/style.css` to `client/` with `git mv`, and port `public/app.js` to `client/app.ts`. Type incoming frames as `ServerMessage` and outgoing ones as `ClientMessage`, with only `import type` from `shared/`. Remove `public/`. Verify that `npm run build:client` leaves exactly `index.html`, `style.css` and `app.js` in `dist/client/`, that `dist/client/app.js` has no import statements, and that `npm run client` serves all three (curl returns 200).
 
 ## 5. Browser test
 
-- [ ] 5.1 Write `test/browser/game.browser.ts` as in D9. Verify that `npm run test:browser` passes locally and covers every listed scenario.
-- [ ] 5.2 Make the browser test fail clearly and leave evidence. Verify:
+- [x] 5.1 Write `test/browser/game.browser.ts` as in D9. Verify that `npm run test:browser` passes locally and covers every listed scenario.
+- [x] 5.2 Make the browser test fail clearly and leave evidence. Verify:
   - with `CHROME_PATH=/nonexistent` it fails saying Chrome wasn't found;
   - with `npm start` holding port 3000 it fails saying the port is in use;
   - after temporarily changing one expected text, it fails and saves screenshots in `test-results/`. Revert the change afterwards.

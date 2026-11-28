@@ -1,0 +1,408 @@
+// Browser test (add-ci-and-typescript D9): two players in headless Chrome play a short
+// game against the real server. Chrome is driven over the DevTools protocol with Node's
+// built-in WebSocket, so there are no extra dependencies. Run with `npm run test:browser`.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import type { ChildProcess } from 'node:child_process';
+import { createServer } from 'node:http';
+import type { Server } from 'node:http';
+import type { AddressInfo } from 'node:net';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { setTimeout as sleep } from 'node:timers/promises';
+import { makeConfig } from '../../server/config.js';
+import { drawQuestions, loadQuestions } from '../../server/questions.js';
+import { createGameServer } from '../../server/net.js';
+import type { GameServer } from '../../server/net.js';
+import { quiet } from '../ws-client.js';
+
+// Compiled to dist/test/browser/ (D1).
+const CLIENT_DIR = fileURLToPath(new URL('../../client/', import.meta.url));
+const QUESTIONS_FILE = fileURLToPath(new URL('../../../data/questions.json', import.meta.url));
+const RESULTS_DIR = fileURLToPath(new URL('../../../test-results/', import.meta.url));
+const GAME_PORT = 3000; // the address the client uses on localhost (add-multiplayer-trivia D15)
+const CHROME = process.env.CHROME_PATH ?? 'google-chrome';
+// Chrome's own log line when the server is down; expected during the cold-start and restart steps.
+const EXPECTED_LOG = /WebSocket connection to 'ws:\/\/localhost:3000\/ws' failed/;
+
+// ---------- servers ----------
+
+const STATIC_FILES: Record<string, [file: string, type: string]> = {
+  '/': ['index.html', 'text/html'],
+  '/index.html': ['index.html', 'text/html'],
+  '/style.css': ['style.css', 'text/css'],
+  '/app.js': ['app.js', 'text/javascript'],
+};
+
+function listen(server: Server, port: number): Promise<void> {
+  return new Promise((resolve, reject) => {
+    server.once('error', reject);
+    server.listen(port, () => {
+      server.off('error', reject);
+      resolve();
+    });
+  });
+}
+
+async function startStaticServer(): Promise<{ server: Server; url: string }> {
+  const server = createServer((req, res) => {
+    const entry = STATIC_FILES[new URL(req.url ?? '/', 'http://localhost').pathname];
+    if (!entry) {
+      res.writeHead(404).end('not found');
+      return;
+    }
+    res.writeHead(200, { 'content-type': entry[1] }).end(readFileSync(path.join(CLIENT_DIR, entry[0])));
+  });
+  await listen(server, 0);
+  return { server, url: `http://localhost:${(server.address() as AddressInfo).port}` };
+}
+
+async function assertGamePortFree(): Promise<void> {
+  const probe = createServer();
+  try {
+    await listen(probe, GAME_PORT);
+  } catch (err) {
+    throw new Error(`Port ${GAME_PORT} is in use, so the browser test can't start its game server. ` +
+      `Stop whatever is using it (\`npm start\`?) and try again. (${(err as Error).message})`);
+  }
+  await new Promise<void>((resolve) => probe.close(() => resolve()));
+}
+
+async function startGameServer(): Promise<GameServer> {
+  const config = makeConfig({ QUESTIONS_PER_GAME: 2, QUESTION_MS: 8000, REVEAL_MS: 2500 });
+  const bank = loadQuestions(QUESTIONS_FILE);
+  const draw = (exclude: ReadonlySet<number>) => drawQuestions(bank, { count: config.QUESTIONS_PER_GAME, exclude });
+  const server = createGameServer({ config, draw, log: quiet });
+  await listen(server.http, GAME_PORT);
+  return server;
+}
+
+// ---------- Chrome over the DevTools protocol ----------
+
+interface CdpMessage {
+  id?: number;
+  method?: string;
+  params?: any;
+  result?: any;
+  error?: { message: string };
+}
+
+interface Cdp {
+  send(method: string, params?: object): Promise<any>;
+  on(listener: (message: CdpMessage) => void): void;
+}
+
+async function connectCdp(url: string): Promise<Cdp> {
+  const ws = new WebSocket(url);
+  await new Promise<void>((resolve, reject) => {
+    ws.addEventListener('open', () => resolve());
+    ws.addEventListener('error', () => reject(new Error(`cannot reach Chrome at ${url}`)));
+  });
+  let lastId = 0;
+  const pending = new Map<number, { resolve: (value: any) => void; reject: (err: Error) => void }>();
+  const listeners: Array<(message: CdpMessage) => void> = [];
+  ws.addEventListener('message', (event: { data: string }) => {
+    const message = JSON.parse(event.data) as CdpMessage;
+    const waiter = message.id === undefined ? undefined : pending.get(message.id);
+    if (waiter && message.id !== undefined) {
+      pending.delete(message.id);
+      if (message.error) waiter.reject(new Error(message.error.message));
+      else waiter.resolve(message.result);
+    } else {
+      for (const listener of listeners) listener(message);
+    }
+  });
+  return {
+    send: (method, params = {}) =>
+      new Promise((resolve, reject) => {
+        const id = ++lastId;
+        pending.set(id, { resolve, reject });
+        ws.send(JSON.stringify({ id, method, params }));
+      }),
+    on: (listener) => listeners.push(listener),
+  };
+}
+
+async function launchChrome(profile: string): Promise<{ chrome: ChildProcess; port: number }> {
+  const chrome = spawn(CHROME, [
+    '--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`,
+    '--no-first-run', '--no-default-browser-check', '--disable-gpu', 'about:blank',
+  ], { stdio: 'ignore' });
+  const failed = new Promise<never>((_, reject) => {
+    chrome.once('error', (err) => reject(new Error(
+      `Chrome not found at "${CHROME}". Install Google Chrome or set CHROME_PATH. (${err.message})`)));
+    chrome.once('exit', (code) => reject(new Error(`Chrome exited during startup (code ${code})`)));
+  });
+  const portFile = path.join(profile, 'DevToolsActivePort');
+  const started = (async () => {
+    for (let i = 0; i < 150; i++) {
+      if (existsSync(portFile)) {
+        const port = Number(readFileSync(portFile, 'utf8').split('\n')[0]);
+        if (port > 0) return port;
+      }
+      await sleep(100);
+    }
+    throw new Error('Chrome did not open its debugging port within 15 s');
+  })();
+  return { chrome, port: await Promise.race([started, failed]) };
+}
+
+interface Page {
+  name: string;
+  contextId: string;
+  problems: string[];
+  requests: string[];
+  evaluate<T = unknown>(expression: string): Promise<T>;
+  waitFor(expression: string, label: string, timeoutMs?: number): Promise<void>;
+  goto(url: string): Promise<void>;
+  reload(): Promise<void>;
+  close(): Promise<void>;
+  screenshot(file: string): Promise<void>;
+  visible(id: string): Promise<boolean>;
+  text(id: string): Promise<string>;
+  type(id: string, value: string): Promise<void>;
+  click(id: string): Promise<void>;
+  clickOption(index: number): Promise<void>;
+}
+
+const shown = (id: string) => `!document.getElementById('${id}').hidden`;
+const noticeMatches = (pattern: string) =>
+  `${shown('notice')} && /${pattern}/i.test(document.getElementById('notice-text').innerText)`;
+
+async function openPage(browser: Cdp, debugPort: number, name: string, contextId?: string): Promise<Page> {
+  const context: string = contextId ?? (await browser.send('Target.createBrowserContext')).browserContextId;
+  const { targetId } = await browser.send('Target.createTarget', { url: 'about:blank', browserContextId: context });
+  const cdp = await connectCdp(`ws://127.0.0.1:${debugPort}/devtools/page/${targetId}`);
+  const problems: string[] = [];
+  const requests: string[] = [];
+  cdp.on(({ method, params }) => {
+    if (method === 'Runtime.exceptionThrown') {
+      problems.push(`${name} exception: ${params.exceptionDetails.exception?.description ?? params.exceptionDetails.text}`);
+    } else if (method === 'Runtime.consoleAPICalled' && ['error', 'warning'].includes(params.type)) {
+      problems.push(`${name} console.${params.type}: ${params.args.map((a: any) => a.value ?? a.description).join(' ')}`);
+    } else if (method === 'Log.entryAdded' && params.entry.level === 'error' && !EXPECTED_LOG.test(params.entry.text)) {
+      problems.push(`${name} log: ${params.entry.text}`);
+    } else if (method === 'Network.requestWillBeSent') {
+      requests.push(params.request.url);
+    } else if (method === 'Network.webSocketCreated') {
+      requests.push(params.url);
+    }
+  });
+  for (const domain of ['Runtime', 'Log', 'Page', 'Network']) await cdp.send(`${domain}.enable`);
+  await cdp.send('Emulation.setDeviceMetricsOverride', { width: 400, height: 900, deviceScaleFactor: 1, mobile: true });
+
+  const evaluate = async <T>(expression: string): Promise<T> => {
+    const result = await cdp.send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true });
+    if (result.exceptionDetails) {
+      throw new Error(`${name}: ${expression}: ${result.exceptionDetails.exception?.description ?? 'failed'}`);
+    }
+    return result.result.value as T;
+  };
+  const waitFor = async (expression: string, label: string, timeoutMs = 10_000): Promise<void> => {
+    const end = Date.now() + timeoutMs;
+    while (Date.now() < end) {
+      try {
+        if (await evaluate<boolean>(expression)) return;
+      } catch {
+        // the page is navigating; try again
+      }
+      await sleep(100);
+    }
+    throw new Error(`${name}: timed out after ${timeoutMs} ms waiting for ${label}`);
+  };
+  const loaded = () => waitFor('document.readyState === "complete" && !!document.getElementById("notice")', 'page load');
+  return {
+    name,
+    contextId: context,
+    problems,
+    requests,
+    evaluate,
+    waitFor,
+    async goto(url) {
+      await cdp.send('Page.navigate', { url });
+      await sleep(200);
+      await loaded();
+    },
+    async reload() {
+      await cdp.send('Page.reload');
+      await sleep(200);
+      await loaded();
+    },
+    async close() {
+      await browser.send('Target.closeTarget', { targetId });
+    },
+    async screenshot(file) {
+      const { data } = await cdp.send('Page.captureScreenshot', { format: 'png' });
+      writeFileSync(path.join(RESULTS_DIR, file), Buffer.from(data, 'base64'));
+    },
+    visible: (id) => evaluate<boolean>(shown(id)),
+    text: async (id) => (await evaluate<string>(`document.getElementById('${id}').innerText`)).trim(),
+    async type(id, value) {
+      await evaluate(`(el => { el.value = ${JSON.stringify(value)}; ` +
+        `el.dispatchEvent(new Event('input', { bubbles: true })); })(document.getElementById('${id}'))`);
+    },
+    async click(id) {
+      await evaluate(`document.getElementById('${id}').click()`);
+    },
+    async clickOption(index) {
+      await evaluate(`document.querySelectorAll('#q-options button')[${index}].click()`);
+    },
+  };
+}
+
+// ---------- the test ----------
+
+test('two players play a game in headless Chrome', { timeout: 180_000 }, async (t) => {
+  await assertGamePortFree();
+  const site = await startStaticServer();
+  const profile = mkdtempSync(path.join(tmpdir(), 'trivia-chrome-'));
+  const { chrome, port } = await launchChrome(profile);
+  let game: GameServer | null = null;
+  t.after(async () => {
+    // Wait for Chrome to exit before deleting its profile, which it writes to until then.
+    const exited = new Promise<void>((resolve) => {
+      if (chrome.exitCode !== null || chrome.signalCode !== null) resolve();
+      else chrome.once('exit', () => resolve());
+    });
+    chrome.kill('SIGKILL');
+    await exited;
+    await game?.close();
+    await new Promise<void>((resolve) => site.server.close(() => resolve()));
+    rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
+  });
+  const { webSocketDebuggerUrl } = (await (await fetch(`http://127.0.0.1:${port}/json/version`)).json()) as {
+    webSocketDebuggerUrl: string;
+  };
+  const browser = await connectCdp(webSocketDebuggerUrl);
+  const pages: Page[] = [];
+  const open = async (name: string, contextId?: string) => {
+    const page = await openPage(browser, port, name, contextId);
+    pages.push(page);
+    return page;
+  };
+
+  // Runs one scenario; on failure, saves a screenshot of every open page.
+  const step = (name: string, body: () => Promise<void>) =>
+    t.test(name, async () => {
+      try {
+        await body();
+      } catch (err) {
+        mkdirSync(RESULTS_DIR, { recursive: true });
+        const slug = name.replace(/[^a-z0-9]+/gi, '-').toLowerCase();
+        for (const page of pages) await page.screenshot(`${slug}-${page.name}.png`).catch(() => {});
+        throw err;
+      }
+    });
+
+  let alice!: Page;
+  let bob!: Page;
+  let aliceTab2!: Page;
+  let code = '';
+
+  await step('cold start: wake-up notice, then a queued create goes through', async () => {
+    alice = await open('alice');
+    await alice.goto(`${site.url}/`);
+    await alice.waitFor(noticeMatches('starting'), 'wake-up notice', 8000);
+    await alice.type('nickname', 'Alice');
+    await alice.click('create-btn');
+    await sleep(300);
+    assert.ok(await alice.visible('screen-home'), 'form stays usable while waiting');
+    game = await startGameServer();
+    await alice.waitFor(shown('screen-lobby'), 'lobby after the server starts', 25_000);
+    code = await alice.text('lobby-code');
+    assert.match(code, /^[A-HJ-NP-Z]{4}$/);
+    assert.equal(await alice.evaluate('location.search'), `?room=${code}`);
+    assert.equal(await alice.evaluate(`document.getElementById('share-link').value`), `${site.url}/?room=${code}`);
+    assert.equal(await alice.visible('notice'), false, 'wake-up notice cleared');
+  });
+
+  await step('join by link; host-only Start', async () => {
+    bob = await open('bob');
+    await bob.goto(`${site.url}/?room=${code}`);
+    await bob.waitFor(shown('screen-home'), 'home');
+    assert.equal(await bob.evaluate(`document.getElementById('code').value`), code, 'link pre-fills the code');
+    await bob.type('nickname', 'Bob');
+    await bob.click('join-btn');
+    await bob.waitFor(shown('screen-lobby'), 'Bob in the lobby');
+    await alice.waitFor(`document.querySelectorAll('#lobby-players li').length === 2`, 'Alice sees two players');
+    assert.equal(await alice.visible('start-btn'), true);
+    assert.equal(await bob.visible('start-btn'), false);
+  });
+
+  await step('duplicate nickname is refused', async () => {
+    const carol = await open('carol');
+    await carol.goto(`${site.url}/?room=${code}`);
+    await carol.waitFor(shown('screen-home'), 'home');
+    await carol.type('nickname', 'alice');
+    await carol.click('join-btn');
+    await carol.waitFor(`${shown('error')} && /taken/i.test(document.getElementById('error').innerText)`, 'taken error');
+    await carol.close();
+    pages.splice(pages.indexOf(carol), 1);
+  });
+
+  await step('question 1: answer, refresh keeps the choice, early close', async () => {
+    await alice.click('start-btn');
+    await alice.waitFor(shown('screen-question'), 'Alice on question 1');
+    await bob.waitFor(shown('screen-question'), 'Bob on question 1');
+    const seconds = Number(await alice.evaluate(`document.querySelector('#screen-question .seconds').innerText`));
+    assert.ok(seconds >= 5 && seconds <= 8, `countdown shows ${seconds} s of 8`);
+    await alice.clickOption(0);
+    await bob.waitFor(`/answered/.test(document.getElementById('q-players').innerText)`, "Bob sees Alice's answer");
+    await alice.reload();
+    await alice.waitFor(shown('screen-question'), 'Alice back on the question after reload');
+    assert.equal(await alice.visible('screen-home'), false, 'no nickname prompt after reload');
+    assert.equal(
+      await alice.evaluate(`[...document.querySelectorAll('#q-options button')].every((b) => b.disabled)`),
+      true,
+      'buttons stay locked',
+    );
+    assert.match(await alice.evaluate<string>(`document.querySelectorAll('#q-options button')[0].className`), /chosen/);
+    await bob.clickOption(1);
+    await alice.waitFor(shown('screen-reveal'), 'reveal right after both answered', 5000);
+    await bob.waitFor(shown('screen-reveal'), 'Bob sees the reveal');
+    const standings = await alice.text('r-standings');
+    assert.match(standings, /Alice/);
+    assert.match(standings, /Bob/);
+  });
+
+  await step('question 2, final results, play again', async () => {
+    await alice.waitFor(`${shown('screen-question')} && /2 of 2/.test(document.getElementById('q-heading').innerText)`,
+      'question 2', 6000);
+    await alice.clickOption(2);
+    await bob.waitFor(shown('screen-question'), 'Bob on question 2');
+    await bob.clickOption(3);
+    await alice.waitFor(shown('screen-final'), 'final results', 8000);
+    await bob.waitFor(shown('screen-final'), 'Bob sees final results', 8000);
+    assert.equal(await alice.visible('again-btn'), true);
+    assert.equal(await bob.visible('again-btn'), false);
+    await alice.click('again-btn');
+    await alice.waitFor(shown('screen-lobby'), 'Alice back in the lobby');
+    await bob.waitFor(shown('screen-lobby'), 'Bob back in the lobby');
+  });
+
+  await step('a second tab takes over; the first stops', async () => {
+    aliceTab2 = await open('alice-tab2', alice.contextId);
+    await aliceTab2.goto(`${site.url}/?room=${code}`);
+    await aliceTab2.waitFor(shown('screen-lobby'), 'second tab rejoins');
+    await alice.waitFor(noticeMatches('another tab'), 'first tab is told');
+  });
+
+  await step('server restart: reconnecting, then the room no longer exists', async () => {
+    await game?.close();
+    game = null;
+    await bob.waitFor(noticeMatches('reconnect'), 'reconnecting notice');
+    game = await startGameServer();
+    await bob.waitFor(`${shown('screen-home')} && /no longer exists/i.test(document.body.innerText)`,
+      'room-gone message', 20_000);
+  });
+
+  await step('no page errors and no unexpected requests', async () => {
+    assert.deepEqual(pages.flatMap((page) => page.problems), []);
+    const allowed = new RegExp(`^${site.url}/(\\?room=[A-Z]{4})?$|^${site.url}/(style\\.css|app\\.js)$|^ws://localhost:3000/ws$`);
+    const unexpected = [...new Set(pages.flatMap((page) => page.requests))].filter((url) => !allowed.test(url));
+    assert.deepEqual(unexpected, []);
+  });
+});
