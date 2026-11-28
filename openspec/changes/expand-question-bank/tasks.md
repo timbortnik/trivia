@@ -28,7 +28,7 @@
   - A duplicate is reported together with other problems in the same file.
 
   Verify that `npm test` passes.
-- [ ] 2.3 Update the README's Questions section:
+- [x] 2.3 Update the README's Questions section:
   - The `difficulty` field, with the example entry showing it.
   - The fact-check log `data/fact-checks.jsonl` and its line format (D7).
   - Unknown fields and duplicate texts are rejected.

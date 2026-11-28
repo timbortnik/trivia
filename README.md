@@ -64,16 +64,27 @@ Questions live in `data/questions.json`, an array of entries like this:
   "text": "Which planet is known as the Red Planet?",
   "options": ["Venus", "Mars", "Jupiter", "Mercury"],
   "correct": 1,
-  "category": "Science"
+  "category": "Science",
+  "difficulty": "easy"
 }
 ```
 
 - `options` must be exactly 4 distinct, non-empty strings.
 - `correct` is the index (0–3) of the right option, in the order written. The game shuffles option order for each game.
 - `category` is optional.
+- `difficulty` is optional; if present, it is `easy`, `medium` or `hard`. The game doesn't use it yet, and players never see it.
+- No other fields are allowed, and no two entries may have the same question text (ignoring case and extra spaces).
 - The file needs at least 10 questions; each game uses 10.
 
 The server checks the whole file at startup. If anything is wrong, it refuses to start and lists every problem by entry number. To try a different file, run `npm run build` and then `QUESTIONS_FILE=/path/to/file.json npm start`.
+
+**Adding questions.** [`data/GUIDELINES.md`](data/GUIDELINES.md) covers who the questions are for, the categories and targets, the topics to avoid, the writing rules and the fact check. Every question is fact-checked by someone other than its writer before it goes in. Each check, kept or dropped, is one line in `data/fact-checks.jsonl`:
+
+```json
+{"text": "Which planet is known as the Red Planet?", "category": "Science", "verdict": "keep", "reason": "Confirmed", "source": "https://en.wikipedia.org/wiki/Mars", "date": "2026-11-28"}
+```
+
+`verdict` is `keep` or `drop`. `source` is whatever the checker relied on, a link or any other reference. The server never reads this file.
 
 ## Configuration
 
