@@ -1,0 +1,12 @@
+{
+  // Browser client (design D2): DOM types, no Node types. rootDir/outDir come from
+  // ../tsconfig.json and resolve relative to it, so output lands in dist/client/.
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "module": "es2022",
+    "moduleResolution": "bundler",
+    "types": []
+  },
+  "include": [".", "../shared"]
+}

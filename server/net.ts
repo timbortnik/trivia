@@ -1,14 +1,21 @@
 // Network layer (design D3, D8, D17): HTTP health check, WebSocket protocol,
-// one timer per room, heartbeat. All game decisions live in game.js.
+// one timer per room, heartbeat. All game decisions live in game.ts.
 
 import { createServer } from 'node:http';
+import type { IncomingMessage, Server } from 'node:http';
 import { WebSocketServer } from 'ws';
+import type { RawData, WebSocket } from 'ws';
 import * as game from './game.js';
+import type { Config } from './config.js';
+import type { Draw, GameError, Lobby, Room } from './game.js';
+import type { ClientMessage, ServerMessage } from '../shared/protocol.js';
 
 const CLOSE_REPLACED = 4001;
 
+type FieldKind = 'string' | 'integer';
+
 // Required fields per client message type (D17). Extra fields are ignored.
-const MESSAGE_FIELDS = {
+const MESSAGE_FIELDS: Record<ClientMessage['type'], Record<string, FieldKind>> = {
   create: { nickname: 'string' },
   join: { code: 'string', nickname: 'string' },
   rejoin: { code: 'string', token: 'string' },
@@ -17,55 +24,83 @@ const MESSAGE_FIELDS = {
   playAgain: {},
 };
 
-const FIELD_CHECKS = {
-  string: (v) => typeof v === 'string',
-  integer: (v) => Number.isInteger(v),
+const FIELD_CHECKS: Record<FieldKind, (value: unknown) => boolean> = {
+  string: (value) => typeof value === 'string',
+  integer: (value) => Number.isInteger(value),
 };
 
+function isMessageType(type: string): type is ClientMessage['type'] {
+  return Object.hasOwn(MESSAGE_FIELDS, type);
+}
+
+function toBuffer(data: RawData): Buffer {
+  if (Buffer.isBuffer(data)) return data;
+  if (Array.isArray(data)) return Buffer.concat(data);
+  return Buffer.from(data);
+}
+
 /** Returns { msg } or { problem } with a readable reason. */
-export function parseMessage(data, isBinary) {
+export function parseMessage(data: RawData, isBinary: boolean): { msg: ClientMessage } | { problem: string } {
   if (isBinary) return { problem: 'Messages must be JSON text.' };
-  let msg;
+  let parsed: unknown;
   try {
-    msg = JSON.parse(data.toString('utf8'));
+    parsed = JSON.parse(toBuffer(data).toString('utf8'));
   } catch {
     return { problem: 'Message is not valid JSON.' };
   }
-  if (msg === null || typeof msg !== 'object' || Array.isArray(msg) || typeof msg.type !== 'string') {
+  if (parsed === null || typeof parsed !== 'object' || Array.isArray(parsed)) {
     return { problem: 'Message must be an object with a "type" field.' };
   }
-  if (!Object.hasOwn(MESSAGE_FIELDS, msg.type)) return { problem: `Unknown message type "${msg.type}".` };
-  for (const [field, kind] of Object.entries(MESSAGE_FIELDS[msg.type])) {
-    if (!FIELD_CHECKS[kind](msg[field])) {
-      return { problem: `Field "${field}" of "${msg.type}" must be ${kind === 'integer' ? 'an integer' : 'a string'}.` };
+  const fields = parsed as Record<string, unknown>;
+  const { type } = fields;
+  if (typeof type !== 'string') return { problem: 'Message must be an object with a "type" field.' };
+  if (!isMessageType(type)) return { problem: `Unknown message type "${type}".` };
+  for (const [field, kind] of Object.entries(MESSAGE_FIELDS[type])) {
+    if (!FIELD_CHECKS[kind](fields[field])) {
+      return { problem: `Field "${field}" of "${type}" must be ${kind === 'integer' ? 'an integer' : 'a string'}.` };
     }
   }
-  return { msg };
+  return { msg: fields as unknown as ClientMessage };
 }
 
-function pathOf(req) {
-  return new URL(req.url, 'http://localhost').pathname;
+function pathOf(req: IncomingMessage): string {
+  return new URL(req.url ?? '/', 'http://localhost').pathname;
 }
 
-function send(ws, message) {
+function send(ws: WebSocket, message: ServerMessage): void {
   if (ws.readyState === ws.OPEN) ws.send(JSON.stringify(message));
 }
 
-/**
- * @param {object} options
- * @param {object} options.config  from makeConfig()
- * @param {(exclude: Set<number>) => object[]} options.draw  questions for a new game
- * @param {() => number} [options.now]
- * @param {Console} [options.log]
- * @returns {{ http: import('node:http').Server, lobby: object, close: () => Promise<void> }}
- */
-export function createGameServer({ config, draw, now = Date.now, log = console }) {
+interface Connection {
+  ws: WebSocket;
+  room: Room | null;
+  playerId: string | null;
+}
+
+export type Logger = Pick<Console, 'info' | 'warn' | 'error'>;
+
+export interface GameServerOptions {
+  config: Config;
+  /** Questions for a new game. */
+  draw: Draw;
+  now?: () => number;
+  log?: Logger;
+}
+
+export interface GameServer {
+  http: Server;
+  lobby: Lobby;
+  close: () => Promise<void>;
+}
+
+export function createGameServer({ config, draw, now = Date.now, log = console }: GameServerOptions): GameServer {
   const lobby = game.createLobby({ config, draw });
-  const connections = new Map(); // "CODE:playerId" -> conn
-  const timers = new Map(); // room code -> Timeout
+  const connections = new Map<string, Connection>(); // "CODE:playerId" -> connection
+  const timers = new Map<string, NodeJS.Timeout>(); // room code -> timer
+  const alive = new WeakSet<WebSocket>(); // answered the last heartbeat
   let closing = false;
 
-  const keyOf = (room, playerId) => `${room.code}:${playerId}`;
+  const keyOf = (room: Room, playerId: string): string => `${room.code}:${playerId}`;
 
   // ---------- HTTP ----------
 
@@ -91,12 +126,10 @@ export function createGameServer({ config, draw, now = Date.now, log = console }
 
   // ---------- connections ----------
 
-  wss.on('connection', (ws) => {
-    const conn = { ws, room: null, playerId: null };
-    ws.isAlive = true;
-    ws.on('pong', () => {
-      ws.isAlive = true;
-    });
+  wss.on('connection', (ws: WebSocket) => {
+    const conn: Connection = { ws, room: null, playerId: null };
+    alive.add(ws);
+    ws.on('pong', () => alive.add(ws));
     ws.on('message', (data, isBinary) => {
       try {
         handleMessage(conn, data, isBinary);
@@ -109,36 +142,42 @@ export function createGameServer({ config, draw, now = Date.now, log = console }
     ws.on('error', (err) => log.warn(`WebSocket error: ${err.message}`));
   });
 
-  function sendError(conn, { code, message }) {
+  function sendError(conn: Connection, { code, message }: GameError): void {
     send(conn.ws, { type: 'error', code, message });
   }
 
-  function handleMessage(conn, data, isBinary) {
-    const { msg, problem } = parseMessage(data, isBinary);
-    if (problem) return sendError(conn, { code: 'bad_message', message: problem });
+  function handleMessage(conn: Connection, data: RawData, isBinary: boolean): void {
+    const parsed = parseMessage(data, isBinary);
+    if ('problem' in parsed) return sendError(conn, { code: 'bad_message', message: parsed.problem });
+    const { msg } = parsed;
     const t = now();
 
     if (msg.type === 'create' || msg.type === 'join' || msg.type === 'rejoin') return enter(conn, msg, t);
 
-    if (!conn.room) return sendError(conn, { code: 'not_in_room', message: 'Join a room first.' });
-    const room = conn.room;
+    const { room, playerId } = conn;
+    if (!room || !playerId) return sendError(conn, { code: 'not_in_room', message: 'Join a room first.' });
     const before = room.version;
-    let result;
-    if (msg.type === 'start') result = game.startGame(lobby, room, conn.playerId, t);
-    else if (msg.type === 'answer') {
-      result = game.submitAnswer(lobby, room, conn.playerId, msg.questionIndex, msg.option, t);
-    } else result = game.playAgain(lobby, room, conn.playerId, t);
-    if (result.error) sendError(conn, result.error);
+    let result: object;
+    if (msg.type === 'start') result = game.startGame(lobby, room, playerId, t);
+    else if (msg.type === 'answer') result = game.submitAnswer(lobby, room, playerId, msg.questionIndex, msg.option, t);
+    else result = game.playAgain(lobby, room, playerId, t);
+    if (game.isFailure(result)) sendError(conn, result.error);
     afterChange(room, before);
   }
 
-  function enter(conn, msg, t) {
+  function enter(
+    conn: Connection,
+    msg: Extract<ClientMessage, { type: 'create' | 'join' | 'rejoin' }>,
+    t: number,
+  ): void {
     if (conn.room) return sendError(conn, { code: 'already_in_room', message: 'You are already in a room.' });
-    let result;
-    if (msg.type === 'create') result = game.createRoom(lobby, msg.nickname, t);
-    else if (msg.type === 'join') result = game.joinRoom(lobby, msg.code, msg.nickname, t);
-    else result = game.rejoinRoom(lobby, msg.code, msg.token, t);
-    if (result.error) return sendError(conn, result.error);
+    const result =
+      msg.type === 'create'
+        ? game.createRoom(lobby, msg.nickname, t)
+        : msg.type === 'join'
+          ? game.joinRoom(lobby, msg.code, msg.nickname, t)
+          : game.rejoinRoom(lobby, msg.code, msg.token, t);
+    if (game.isFailure(result)) return sendError(conn, result.error);
 
     const { room, player } = result;
     if (msg.type === 'create') log.info(`Room ${room.code} created (${lobby.rooms.size} rooms)`);
@@ -159,9 +198,9 @@ export function createGameServer({ config, draw, now = Date.now, log = console }
     schedule(room);
   }
 
-  function detach(conn) {
-    if (!conn.room) return;
+  function detach(conn: Connection): void {
     const { room, playerId } = conn;
+    if (!room || !playerId) return;
     conn.room = null;
     conn.playerId = null;
     connections.delete(keyOf(room, playerId));
@@ -173,19 +212,19 @@ export function createGameServer({ config, draw, now = Date.now, log = console }
 
   // ---------- state fan-out and timers ----------
 
-  function afterChange(room, versionBefore) {
+  function afterChange(room: Room, versionBefore: number): void {
     if (room.version !== versionBefore) broadcast(room, now());
     schedule(room);
   }
 
-  function broadcast(room, t) {
+  function broadcast(room: Room, t: number): void {
     for (const player of room.players.values()) {
       const conn = connections.get(keyOf(room, player.id));
       if (conn) send(conn.ws, game.snapshot(lobby, room, player.id, t));
     }
   }
 
-  function schedule(room) {
+  function schedule(room: Room): void {
     clearTimeout(timers.get(room.code));
     timers.delete(room.code);
     const wake = game.nextWake(lobby, room);
@@ -209,16 +248,16 @@ export function createGameServer({ config, draw, now = Date.now, log = console }
 
   const heartbeat = setInterval(() => {
     for (const ws of wss.clients) {
-      if (!ws.isAlive) {
+      if (!alive.has(ws)) {
         ws.terminate(); // emits 'close', which marks the player disconnected
         continue;
       }
-      ws.isAlive = false;
+      alive.delete(ws);
       ws.ping();
     }
   }, config.HEARTBEAT_MS);
 
-  function close() {
+  function close(): Promise<void> {
     closing = true;
     clearInterval(heartbeat);
     for (const timer of timers.values()) clearTimeout(timer);

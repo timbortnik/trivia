@@ -1,8 +1,11 @@
 // Game rules (design D3). Plain functions over plain objects; the caller passes
-// the current time. No sockets, no timers: net.js reacts to `room.version`
+// the current time. No sockets, no timers: net.ts reacts to `room.version`
 // changes by broadcasting, and to nextWake(room) by scheduling one timer.
 
 import { randomUUID } from 'node:crypto';
+import type { Config } from './config.js';
+import type { DrawnQuestion } from './questions.js';
+import type { ErrorCode, Phase, StateMessage } from '../shared/protocol.js';
 
 const CODE_LETTERS = 'ABCDEFGHJKLMNPQRSTUVWXYZ'; // no I or O
 const CODE_LENGTH = 4;
@@ -10,23 +13,85 @@ const NICKNAME_MAX = 20;
 const BASE_POINTS = 500;
 const MAX_SPEED_BONUS = 500;
 
-function fail(code, message) {
+export interface Player {
+  id: string;
+  token: string;
+  nickname: string;
+  connected: boolean;
+  score: number;
+  /** Total answer time across correct answers; breaks ties in the standings. */
+  correctMs: number;
+  joinedAt: number;
+}
+
+export interface Answer {
+  option: number;
+  at: number;
+}
+
+export interface Room {
+  code: string;
+  version: number;
+  phase: Phase;
+  /** Insertion order = join order. */
+  players: Map<string, Player>;
+  hostId: string;
+  hostLostAt: number | null;
+  emptySince: number | null;
+  questions: DrawnQuestion[];
+  previousIds: Set<number>;
+  questionIndex: number | null;
+  questionOpenedAt: number | null;
+  deadline: number | null;
+  /** playerId -> answer to the current question. */
+  answers: Map<string, Answer>;
+  /** playerId -> points from the last closed question. */
+  gained: Map<string, number>;
+}
+
+/** Draws the questions for a new game, avoiding ids from the previous one. */
+export type Draw = (exclude: ReadonlySet<number>) => DrawnQuestion[];
+
+export interface Lobby {
+  rooms: Map<string, Room>;
+  config: Config;
+  draw: Draw;
+  random: () => number;
+}
+
+export interface GameError {
+  code: ErrorCode;
+  message: string;
+}
+
+export interface Failure {
+  error: GameError;
+}
+
+export interface Entered {
+  room: Room;
+  player: Player;
+}
+
+export function isFailure(result: object): result is Failure {
+  return 'error' in result;
+}
+
+function fail(code: ErrorCode, message: string): Failure {
   return { error: { code, message } };
 }
 
 // ---------- lobby: all rooms on this server ----------
 
-/**
- * @param {object} deps
- * @param {object} deps.config  from makeConfig()
- * @param {(exclude: Set<number>) => Array<{id, text, options, correct, category}>} deps.draw
- * @param {() => number} [deps.random]
- */
-export function createLobby({ config, draw, random = Math.random }) {
+export function createLobby({ config, draw, random = Math.random }: {
+  config: Config;
+  draw: Draw;
+  random?: () => number;
+}): Lobby {
   return { rooms: new Map(), config, draw, random };
 }
 
-function newCode(lobby) {
+function newCode(lobby: Lobby): string {
   for (;;) {
     let code = '';
     for (let i = 0; i < CODE_LENGTH; i++) {
@@ -36,16 +101,16 @@ function newCode(lobby) {
   }
 }
 
-function normalizeNickname(nickname) {
+function normalizeNickname(nickname: string): string | null {
   const trimmed = nickname.trim();
   const length = [...trimmed].length;
   return length >= 1 && length <= NICKNAME_MAX ? trimmed : null;
 }
 
-function addPlayer(room, nickname, now) {
-  let id;
+function addPlayer(room: Room, nickname: string, now: number): Player {
+  let id: string;
   do id = randomUUID().slice(0, 8); while (room.players.has(id));
-  const player = {
+  const player: Player = {
     id,
     token: randomUUID(),
     nickname,
@@ -58,18 +123,18 @@ function addPlayer(room, nickname, now) {
   return player;
 }
 
-export function createRoom(lobby, nickname, now) {
+export function createRoom(lobby: Lobby, nickname: string, now: number): Entered | Failure {
   const name = normalizeNickname(nickname);
   if (!name) return fail('nickname_invalid', `Please enter a nickname of 1–${NICKNAME_MAX} characters.`);
   if (lobby.rooms.size >= lobby.config.MAX_ROOMS) {
     return fail('server_full', 'The server is full right now. Please try again later.');
   }
-  const room = {
+  const room: Room = {
     code: newCode(lobby),
     version: 0,
     phase: 'lobby',
-    players: new Map(), // insertion order = join order
-    hostId: null,
+    players: new Map(),
+    hostId: '',
     hostLostAt: null,
     emptySince: null,
     questions: [],
@@ -77,8 +142,8 @@ export function createRoom(lobby, nickname, now) {
     questionIndex: null,
     questionOpenedAt: null,
     deadline: null,
-    answers: new Map(), // playerId -> { option, at } for the current question
-    gained: new Map(), // playerId -> points from the last closed question
+    answers: new Map(),
+    gained: new Map(),
   };
   const player = addPlayer(room, name, now);
   room.hostId = player.id;
@@ -86,11 +151,11 @@ export function createRoom(lobby, nickname, now) {
   return { room, player };
 }
 
-export function findRoom(lobby, code) {
+export function findRoom(lobby: Lobby, code: string): Room | null {
   return lobby.rooms.get(String(code).trim().toUpperCase()) ?? null;
 }
 
-export function joinRoom(lobby, code, nickname, now) {
+export function joinRoom(lobby: Lobby, code: string, nickname: string, now: number): Entered | Failure {
   const room = findRoom(lobby, code);
   if (!room) return fail('room_not_found', `Room ${String(code).trim().toUpperCase()} does not exist.`);
   const name = normalizeNickname(nickname);
@@ -107,10 +172,10 @@ export function joinRoom(lobby, code, nickname, now) {
   return { room, player };
 }
 
-export function rejoinRoom(lobby, code, token, now) {
+export function rejoinRoom(lobby: Lobby, code: string, token: string, now: number): Entered | Failure {
   const room = findRoom(lobby, code);
   const player = room && [...room.players.values()].find((p) => p.token === token);
-  if (!player) return fail('room_not_found', `Room ${String(code).trim().toUpperCase()} no longer exists.`);
+  if (!room || !player) return fail('room_not_found', `Room ${String(code).trim().toUpperCase()} no longer exists.`);
   player.connected = true;
   if (player.id === room.hostId) room.hostLostAt = null;
   playerConnected(lobby, room, now);
@@ -118,13 +183,13 @@ export function rejoinRoom(lobby, code, token, now) {
 }
 
 // Shared bookkeeping after someone joins or comes back.
-function playerConnected(lobby, room, now) {
+function playerConnected(lobby: Lobby, room: Room, now: number): void {
   room.emptySince = null;
   room.version++;
   handOverHostIfDue(lobby, room, now);
 }
 
-export function disconnect(lobby, room, playerId, now) {
+export function disconnect(lobby: Lobby, room: Room, playerId: string, now: number): void {
   const player = room.players.get(playerId);
   if (!player || !player.connected) return;
   player.connected = false;
@@ -134,11 +199,11 @@ export function disconnect(lobby, room, playerId, now) {
   closeQuestionIfAllAnswered(lobby, room, now);
 }
 
-function connectedPlayers(room) {
+function connectedPlayers(room: Room): Player[] {
   return [...room.players.values()].filter((p) => p.connected);
 }
 
-function handOverHostIfDue(lobby, room, now) {
+function handOverHostIfDue(lobby: Lobby, room: Room, now: number): void {
   if (room.hostLostAt === null || now - room.hostLostAt < lobby.config.HOST_GRACE_MS) return;
   const successor = connectedPlayers(room)[0]; // Map order = join order
   if (!successor) return; // nobody to hand over to yet; retried when someone connects
@@ -149,7 +214,14 @@ function handOverHostIfDue(lobby, room, now) {
 
 // ---------- game flow ----------
 
-export function startGame(lobby, room, playerId, now) {
+/** Current question; only valid in the `question` and `reveal` phases. */
+function currentQuestion(room: Room): DrawnQuestion {
+  const question = room.questionIndex === null ? undefined : room.questions[room.questionIndex];
+  if (!question) throw new Error(`Room ${room.code} has no current question in phase ${room.phase}`);
+  return question;
+}
+
+export function startGame(lobby: Lobby, room: Room, playerId: string, now: number): object | Failure {
   if (playerId !== room.hostId) return fail('not_host', 'Only the host can start the game.');
   if (room.phase !== 'lobby') return fail('wrong_phase', 'The game has already started.');
   room.questions = lobby.draw(room.previousIds);
@@ -158,7 +230,7 @@ export function startGame(lobby, room, playerId, now) {
   return {};
 }
 
-function openQuestion(lobby, room, index, now) {
+function openQuestion(lobby: Lobby, room: Room, index: number, now: number): void {
   room.phase = 'question';
   room.questionIndex = index;
   room.questionOpenedAt = now;
@@ -168,13 +240,20 @@ function openQuestion(lobby, room, index, now) {
   room.version++;
 }
 
-export function submitAnswer(lobby, room, playerId, questionIndex, option, now) {
+export function submitAnswer(
+  lobby: Lobby,
+  room: Room,
+  playerId: string,
+  questionIndex: number,
+  option: number,
+  now: number,
+): { ignored?: true } | Failure {
   const rejected = fail('answer_rejected', 'That answer was not accepted: too late, or not a valid option.');
   if (room.phase !== 'question' || questionIndex !== room.questionIndex) return rejected;
-  if (!Number.isInteger(option) || option < 0 || option >= room.questions[room.questionIndex].options.length) {
+  if (!Number.isInteger(option) || option < 0 || option >= currentQuestion(room).options.length) {
     return rejected;
   }
-  if (now >= room.deadline) return rejected;
+  if (room.deadline === null || now >= room.deadline) return rejected;
   if (room.answers.has(playerId)) return { ignored: true }; // first answer is final
   room.answers.set(playerId, { option, at: now });
   room.version++;
@@ -182,25 +261,26 @@ export function submitAnswer(lobby, room, playerId, questionIndex, option, now) 
   return {};
 }
 
-function closeQuestionIfAllAnswered(lobby, room, now) {
+function closeQuestionIfAllAnswered(lobby: Lobby, room: Room, now: number): void {
   if (room.phase !== 'question') return;
   const connected = connectedPlayers(room);
   if (connected.length > 0 && connected.every((p) => room.answers.has(p.id))) closeQuestion(lobby, room, now);
 }
 
 /** Points for one answer (scoring spec): timed only by the server's receive time. */
-export function pointsFor(elapsedMs, questionMs) {
+export function pointsFor(elapsedMs: number, questionMs: number): number {
   const remaining = Math.min(1, Math.max(0, (questionMs - elapsedMs) / questionMs));
   return BASE_POINTS + Math.floor(MAX_SPEED_BONUS * remaining);
 }
 
-function closeQuestion(lobby, room, now) {
-  const correct = room.questions[room.questionIndex].correct;
+function closeQuestion(lobby: Lobby, room: Room, now: number): void {
+  const { correct } = currentQuestion(room);
+  const openedAt = room.questionOpenedAt ?? now;
   room.gained = new Map();
   for (const [playerId, { option, at }] of room.answers) {
     const player = room.players.get(playerId);
-    if (option !== correct) continue;
-    const elapsed = at - room.questionOpenedAt;
+    if (!player || option !== correct) continue;
+    const elapsed = at - openedAt;
     const points = pointsFor(elapsed, lobby.config.QUESTION_MS);
     player.score += points;
     player.correctMs += elapsed;
@@ -211,9 +291,10 @@ function closeQuestion(lobby, room, now) {
   room.version++;
 }
 
-function endReveal(lobby, room, now) {
-  if (room.questionIndex + 1 < room.questions.length) {
-    openQuestion(lobby, room, room.questionIndex + 1, now);
+function endReveal(lobby: Lobby, room: Room, now: number): void {
+  const index = room.questionIndex ?? 0;
+  if (index + 1 < room.questions.length) {
+    openQuestion(lobby, room, index + 1, now);
     return;
   }
   room.phase = 'final';
@@ -224,7 +305,7 @@ function endReveal(lobby, room, now) {
   room.version++;
 }
 
-export function playAgain(lobby, room, playerId, now) {
+export function playAgain(lobby: Lobby, room: Room, playerId: string, now: number): object | Failure {
   if (playerId !== room.hostId) return fail('not_host', 'Only the host can start a new game.');
   if (room.phase !== 'final') return fail('wrong_phase', 'The game is not over yet.');
   room.phase = 'lobby';
@@ -240,8 +321,8 @@ export function playAgain(lobby, room, playerId, now) {
 // ---------- timers ----------
 
 /** The earliest time anything in this room is due, or null (design D4). */
-export function nextWake(lobby, room) {
-  const times = [];
+export function nextWake(lobby: Lobby, room: Room): number | null {
+  const times: number[] = [];
   if (room.deadline !== null) times.push(room.deadline);
   // Handover needs a connected successor; with nobody connected it waits for the
   // next join (playerConnected) instead of waking repeatedly.
@@ -253,7 +334,7 @@ export function nextWake(lobby, room) {
 }
 
 /** Process everything due at `now`. Returns { deleted: true } if the room was removed. */
-export function tick(lobby, room, now) {
+export function tick(lobby: Lobby, room: Room, now: number): { deleted?: true } {
   if (room.emptySince !== null && now - room.emptySince >= lobby.config.ROOM_IDLE_MS) {
     lobby.rooms.delete(room.code);
     return { deleted: true };
@@ -269,7 +350,7 @@ export function tick(lobby, room, now) {
 // ---------- views ----------
 
 /** Players in standings order (scoring spec). */
-export function standings(room) {
+export function standings(room: Room): Player[] {
   return [...room.players.values()].sort(
     (a, b) =>
       b.score - a.score ||
@@ -279,10 +360,11 @@ export function standings(room) {
 }
 
 /** The `state` message for one player (design D17). Never contains tokens. */
-export function snapshot(lobby, room, playerId, now) {
+export function snapshot(lobby: Lobby, room: Room, playerId: string, now: number): StateMessage {
   const inQuestion = room.phase === 'question' || room.phase === 'reveal';
-  const question = inQuestion ? room.questions[room.questionIndex] : null;
+  const question = inQuestion ? currentQuestion(room) : null;
   const me = room.players.get(playerId);
+  if (!me) throw new Error(`Player ${playerId} is not in room ${room.code}`);
   return {
     type: 'state',
     version: room.version,
@@ -292,9 +374,9 @@ export function snapshot(lobby, room, playerId, now) {
     questionIndex: inQuestion ? room.questionIndex : null,
     questionCount: room.questions.length || lobby.config.QUESTIONS_PER_GAME,
     deadline: inQuestion ? room.deadline : null,
-    question: question && { text: question.text, options: question.options, category: question.category ?? null },
+    question: question && { text: question.text, options: question.options, category: question.category },
     reveal:
-      room.phase === 'reveal'
+      room.phase === 'reveal' && question
         ? {
             correct: question.correct,
             choices: Object.fromEntries([...room.answers].map(([id, a]) => [id, a.option])),

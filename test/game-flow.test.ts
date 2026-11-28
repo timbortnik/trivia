@@ -2,10 +2,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { startGame, submitAnswer, playAgain, tick, disconnect, joinRoom, nextWake } from '../server/game.js';
-import { makeLobby, makeRoom, T0 } from './helpers.js';
+import { T0, currentQuestion, failure, makeLobby, makeRoom, ok } from './helpers.js';
+import type { Room } from '../server/game.js';
 
-const right = (room) => room.questions[room.questionIndex].correct;
-const wrong = (room) => (right(room) + 1) % 4;
+const right = (room: Room): number => currentQuestion(room).correct;
+const wrong = (room: Room): number => (right(room) + 1) % 4;
 
 test('full game sequence: lobby, (question, reveal) x 10, final', () => {
   const { lobby } = makeLobby();
@@ -15,7 +16,7 @@ test('full game sequence: lobby, (question, reveal) x 10, final', () => {
   let now = T0;
   while (room.phase !== 'final') {
     phases.push(room.phase);
-    now = nextWake(lobby, room);
+    now = nextWake(lobby, room)!;
     tick(lobby, room, now);
   }
   phases.push(room.phase);
@@ -35,10 +36,10 @@ test('host starts: room moves to the first question', () => {
 test('non-host cannot start; a started game cannot be started again', () => {
   const { lobby } = makeLobby();
   const { room, host, players: [bob] } = makeRoom(lobby, 'Bob');
-  assert.equal(startGame(lobby, room, bob.id, T0).error.code, 'not_host');
+  assert.equal(failure(startGame(lobby, room, bob.id, T0)).code, 'not_host');
   assert.equal(room.phase, 'lobby');
   startGame(lobby, room, host.id, T0);
-  assert.equal(startGame(lobby, room, host.id, T0).error.code, 'wrong_phase');
+  assert.equal(failure(startGame(lobby, room, host.id, T0)).code, 'wrong_phase');
 });
 
 test('time runs out: reveal after 20 s, non-answering players get 0', () => {
@@ -94,7 +95,7 @@ test('changing an answer: the second answer is ignored', () => {
   submitAnswer(lobby, room, host.id, 0, wrong(room), T0 + 1000);
   const version = room.version;
   assert.deepEqual(submitAnswer(lobby, room, host.id, 0, right(room), T0 + 2000), { ignored: true });
-  assert.equal(room.answers.get(host.id).option, wrong(room));
+  assert.equal(room.answers.get(host.id)!.option, wrong(room));
   assert.equal(room.version, version);
   assert.ok(bob);
 });
@@ -103,7 +104,7 @@ test('late answer: rejected even before the timer has fired', () => {
   const { lobby } = makeLobby();
   const { room, host, players: [bob] } = makeRoom(lobby, 'Bob');
   startGame(lobby, room, host.id, T0);
-  assert.equal(submitAnswer(lobby, room, bob.id, 0, right(room), T0 + 20_000).error.code, 'answer_rejected');
+  assert.equal(failure(submitAnswer(lobby, room, bob.id, 0, right(room), T0 + 20_000)).code, 'answer_rejected');
   tick(lobby, room, T0 + 20_000);
   assert.equal(bob.score, 0);
 });
@@ -111,12 +112,12 @@ test('late answer: rejected even before the timer has fired', () => {
 test('answers for the wrong question, invalid options, or outside a question are rejected', () => {
   const { lobby } = makeLobby();
   const { room, host } = makeRoom(lobby, 'Bob');
-  assert.equal(submitAnswer(lobby, room, host.id, 0, 0, T0).error.code, 'answer_rejected', 'in lobby');
+  assert.equal(failure(submitAnswer(lobby, room, host.id, 0, 0, T0)).code, 'answer_rejected', 'in lobby');
   startGame(lobby, room, host.id, T0);
-  assert.equal(submitAnswer(lobby, room, host.id, 1, 0, T0 + 1).error.code, 'answer_rejected', 'wrong index');
-  assert.equal(submitAnswer(lobby, room, host.id, 0, 4, T0 + 1).error.code, 'answer_rejected', 'option 4');
-  assert.equal(submitAnswer(lobby, room, host.id, 0, -1, T0 + 1).error.code, 'answer_rejected', 'option -1');
-  assert.equal(submitAnswer(lobby, room, host.id, 0, 1.5, T0 + 1).error.code, 'answer_rejected', 'option 1.5');
+  assert.equal(failure(submitAnswer(lobby, room, host.id, 1, 0, T0 + 1)).code, 'answer_rejected', 'wrong index');
+  assert.equal(failure(submitAnswer(lobby, room, host.id, 0, 4, T0 + 1)).code, 'answer_rejected', 'option 4');
+  assert.equal(failure(submitAnswer(lobby, room, host.id, 0, -1, T0 + 1)).code, 'answer_rejected', 'option -1');
+  assert.equal(failure(submitAnswer(lobby, room, host.id, 0, 1.5, T0 + 1)).code, 'answer_rejected', 'option 1.5');
   assert.equal(room.answers.size, 0);
 });
 
@@ -142,7 +143,7 @@ test('late joiner mid-question can answer and starts with 0 points', () => {
   const { lobby } = makeLobby();
   const { room, host } = makeRoom(lobby);
   startGame(lobby, room, host.id, T0);
-  const { player: dave } = joinRoom(lobby, room.code, 'Dave', T0 + 8000);
+  const { player: dave } = ok(joinRoom(lobby, room.code, 'Dave', T0 + 8000));
   assert.equal(dave.score, 0);
   assert.deepEqual(submitAnswer(lobby, room, dave.id, 0, right(room), T0 + 9000), {});
   assert.equal(room.phase, 'question', 'host has not answered yet');
@@ -155,22 +156,22 @@ test('play again: lobby with the same players, scores reset, new questions drawn
   const firstIds = room.questions.map((q) => q.id);
   submitAnswer(lobby, room, host.id, 0, right(room), T0 + 100);
   submitAnswer(lobby, room, bob.id, 0, right(room), T0 + 100);
-  while (room.phase !== 'final') tick(lobby, room, nextWake(lobby, room));
+  while (room.phase !== 'final') tick(lobby, room, nextWake(lobby, room)!);
   assert.ok(host.score > 0);
 
-  assert.equal(playAgain(lobby, room, bob.id, T0).error.code, 'not_host');
+  assert.equal(failure(playAgain(lobby, room, bob.id, T0)).code, 'not_host');
   assert.deepEqual(playAgain(lobby, room, host.id, T0), {});
   assert.equal(room.phase, 'lobby');
   assert.deepEqual([...room.players.values()].map((p) => p.score), [0, 0]);
   assert.equal(room.players.size, 2);
 
   startGame(lobby, room, host.id, T0);
-  assert.deepEqual([...draws[1]], firstIds, 'second draw excludes the first game');
+  assert.deepEqual([...draws[1]!], firstIds, 'second draw excludes the first game');
   assert.ok(room.questions.every((q) => !firstIds.includes(q.id)));
 });
 
 test('play again is only allowed in final', () => {
   const { lobby } = makeLobby();
   const { room, host } = makeRoom(lobby);
-  assert.equal(playAgain(lobby, room, host.id, T0).error.code, 'wrong_phase');
+  assert.equal(failure(playAgain(lobby, room, host.id, T0)).code, 'wrong_phase');
 });

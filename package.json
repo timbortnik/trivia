@@ -8,11 +8,22 @@
     "node": ">=22"
   },
   "scripts": {
-    "start": "node server/index.js",
-    "client": "python3 -m http.server 8080 --directory public",
-    "test": "node --test"
+    "build": "rm -rf dist && npm run build:server && npm run build:client",
+    "build:server": "tsc -p tsconfig.json",
+    "build:client": "tsc -p client/tsconfig.json && cp client/index.html client/style.css dist/client/",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p client/tsconfig.json --noEmit",
+    "start": "node dist/server/index.js",
+    "pretest": "npm run build",
+    "test": "node --test \"dist/test/*.test.js\"",
+    "test:browser": "npm run build && node --test \"dist/test/browser/*.js\"",
+    "client": "npm run build:client && python3 -m http.server 8080 --directory dist/client"
   },
   "dependencies": {
     "ws": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "@types/ws": "^8.18.2",
+    "typescript": "^7.0.2"
   }
 }

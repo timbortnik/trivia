@@ -2,19 +2,19 @@
 
 ## 1. Tooling
 
-- [ ] 1.1 Add the dev dependencies `typescript` ^7.0.2, `@types/node` ^24 and `@types/ws` ^8.18.2 (design D5). Verify that `npx tsc --version` prints 7.0.x and that `npm ls --omit=dev --all` still lists only `ws`.
-- [ ] 1.2 Add `tsconfig.json` and `client/tsconfig.json` (D2) and the npm scripts (D4). Add `dist/` and `test-results/` to `.gitignore`, and update the constraints in `openspec/config.yaml` (D11). Verify that `npm run typecheck` exits 0.
+- [x] 1.1 Add the dev dependencies `typescript` ^7.0.2, `@types/node` ^24 and `@types/ws` ^8.18.2 (design D5). Verify that `npx tsc --version` prints 7.0.x and that `npm ls --omit=dev --all` still lists only `ws`.
+- [x] 1.2 Add `tsconfig.json` and `client/tsconfig.json` (D2) and the npm scripts (D4). Add `dist/` and `test-results/` to `.gitignore`, and update the constraints in `openspec/config.yaml` (D11). Verify that `npm run typecheck` exits 0.
 
 ## 2. Shared contract
 
-- [ ] 2.1 Write `shared/protocol.ts` with the D17 types (D3), plus `test/protocol.types.ts`, a compile-only file whose `// @ts-expect-error` lines use wrong shapes: a missing `version`, an unknown `phase`, an unknown error code, an `answer` without `option`. Verify that `npm run typecheck` passes, and fails if any one of those `@ts-expect-error` lines is removed.
+- [x] 2.1 Write `shared/protocol.ts` with the D17 types (D3), plus `test/protocol.types.ts`, a compile-only file whose `// @ts-expect-error` lines use wrong shapes: a missing `version`, an unknown `phase`, an unknown error code, an `answer` without `option`. Verify that `npm run typecheck` passes, and fails if any one of those `@ts-expect-error` lines is removed.
 
 ## 3. Server port (tests ported with each module)
 
-- [ ] 3.1 Port `server/config.js` and `server/questions.js` to `.ts` with `git mv`, and port `test/questions.test.js` and `test/helpers.js`. Use the compiled-location path to `data/questions.json` (D1). Verify that `npm test` passes the ported question tests, including the real-file test.
-- [ ] 3.2 Port `server/game.js` to `.ts`, with `snapshot()` returning `StateMessage`, and port the rooms, game-flow, scoring and snapshot tests. Verify that `npm test` passes them all.
-- [ ] 3.3 Port `server/net.js` and `server/index.js` to `.ts`, with `parseMessage()` returning `ClientMessage` (D10), and port `test/ws-client.js` and the HTTP, network and end-to-end tests. Remove every remaining `.js` file under `server/` and `test/`. Verify:
-  - `npm test` reports **115 passing, 0 failing**;
+- [x] 3.1 Port `server/config.js` and `server/questions.js` to `.ts` with `git mv`, and port `test/questions.test.js` and `test/helpers.js`. Use the compiled-location path to `data/questions.json` (D1). Verify that `npm test` passes the ported question tests, including the real-file test.
+- [x] 3.2 Port `server/game.js` to `.ts`, with `snapshot()` returning `StateMessage`, and port the rooms, game-flow, scoring and snapshot tests. Verify that `npm test` passes them all.
+- [x] 3.3 Port `server/net.js` and `server/index.js` to `.ts`, with `parseMessage()` returning `ClientMessage` (D10), and port `test/ws-client.js` and the HTTP, network and end-to-end tests. Remove every remaining `.js` file under `server/` and `test/`. Verify:
+  - `npm test` reports **113 passing, 0 failing**. The "115" from before counted `helpers.js` and `ws-client.js` as test files; every test file has the same number of tests as before;
   - `npm run build && npm start` then `curl localhost:3000/healthz` returns `ok`;
   - `QUESTIONS_FILE=<broken file> npm start` exits 1 and lists the problems.
 

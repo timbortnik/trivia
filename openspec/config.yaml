@@ -11,8 +11,10 @@ context: |
   may restart at any time, ephemeral filesystem, no persistent disk.
   Players are remote behind NATs and firewalls; HTTP proxies are out of scope.
   All connections are client-initiated wss:// on 443; no peer-to-peer.
-  Minimize dependencies to minimize CVE patching: Node standard library plus `ws`;
-  no frameworks, no build step, no client-side libraries.
+  Minimize dependencies to minimize CVE patching: the only runtime dependency is `ws`;
+  dev dependencies are limited to `typescript` and `@types/*`.
+  TypeScript compiled with plain `tsc`: no bundler, no frameworks, no client-side libraries.
+  CI on GitHub Actions type-checks and runs the unit, end-to-end and headless-Chrome tests.
 
 # Project context (optional)
 # Add only constraints that should guide OpenSpec artifacts and workflows.

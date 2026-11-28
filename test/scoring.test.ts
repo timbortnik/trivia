@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { pointsFor, startGame, submitAnswer, tick, standings } from '../server/game.js';
-import { makeLobby, makeRoom, T0 } from './helpers.js';
+import { T0, makeLobby, makeRoom, ok } from './helpers.js';
 
 test('points: instant 1000, halfway 750, last moment at least 500', () => {
   assert.equal(pointsFor(0, 20_000), 1000);
@@ -19,7 +19,7 @@ test('correct answer scores by server receive time; wrong answer scores 0', () =
   const { lobby } = makeLobby();
   const { room, host, players: [bob] } = makeRoom(lobby, 'Bob');
   startGame(lobby, room, host.id, T0);
-  const correct = room.questions[0].correct;
+  const correct = room.questions[0]!.correct;
   submitAnswer(lobby, room, host.id, 0, correct, T0 + 10_000);
   submitAnswer(lobby, room, bob.id, 0, (correct + 1) % 4, T0 + 1000);
   assert.equal(room.phase, 'reveal');
@@ -30,11 +30,11 @@ test('correct answer scores by server receive time; wrong answer scores 0', () =
 });
 
 test('early close does not change points', () => {
-  const run = (closeEarly) => {
+  const run = (closeEarly: boolean): number => {
     const { lobby } = makeLobby();
     const { room, host, players: [bob] } = makeRoom(lobby, 'Bob');
     startGame(lobby, room, host.id, T0);
-    const correct = room.questions[0].correct;
+    const correct = room.questions[0]!.correct;
     submitAnswer(lobby, room, host.id, 0, correct, T0 + 3000);
     if (closeEarly) submitAnswer(lobby, room, bob.id, 0, correct, T0 + 5000);
     else tick(lobby, room, T0 + 20_000);

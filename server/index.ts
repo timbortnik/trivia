@@ -2,22 +2,24 @@
 import { fileURLToPath } from 'node:url';
 import { makeConfig } from './config.js';
 import { loadQuestions, drawQuestions } from './questions.js';
+import type { Question } from './questions.js';
 import { createGameServer } from './net.js';
 
 const config = makeConfig();
 const port = Number(process.env.PORT ?? 3000);
+// Runs as dist/server/index.js, so the data file is two levels up (add-ci-and-typescript D1).
 const questionsFile =
-  process.env.QUESTIONS_FILE ?? fileURLToPath(new URL('../data/questions.json', import.meta.url));
+  process.env.QUESTIONS_FILE ?? fileURLToPath(new URL('../../data/questions.json', import.meta.url));
 
-let bank;
+let bank: readonly Question[];
 try {
   bank = loadQuestions(questionsFile);
 } catch (err) {
-  console.error(`Cannot start: problem with question file ${questionsFile}\n${err.message}`);
+  console.error(`Cannot start: problem with question file ${questionsFile}\n${err instanceof Error ? err.message : err}`);
   process.exit(1);
 }
 
-const draw = (exclude) => drawQuestions(bank, { count: config.QUESTIONS_PER_GAME, exclude });
+const draw = (exclude: ReadonlySet<number>) => drawQuestions(bank, { count: config.QUESTIONS_PER_GAME, exclude });
 const { http, close } = createGameServer({ config, draw });
 
 http.listen(port, () => {
@@ -26,5 +28,5 @@ http.listen(port, () => {
 
 process.on('SIGTERM', () => {
   console.log('SIGTERM received, shutting down');
-  close().then(() => process.exit(0));
+  void close().then(() => process.exit(0));
 });

@@ -5,11 +5,16 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { drawQuestions, loadQuestions, QuestionFileError } from '../server/questions.js';
+import type { DrawnQuestion } from '../server/questions.js';
 
-const REAL_FILE = fileURLToPath(new URL('../data/questions.json', import.meta.url));
+// Compiled to dist/test/, so the data file is two levels up (add-ci-and-typescript D1).
+const REAL_FILE = fileURLToPath(new URL('../../data/questions.json', import.meta.url));
+
+// Fixtures are deliberately loose: many tests write invalid entries.
+type QuestionFixture = { text: any; options: any; correct: any; category?: any; [field: string]: any };
 
 // Small seeded PRNG (mulberry32) so that draw tests are deterministic.
-function mulberry32(seed) {
+function mulberry32(seed: number): () => number {
   let state = seed >>> 0;
   return () => {
     state = (state + 0x6d2b79f5) >>> 0;
@@ -20,7 +25,7 @@ function mulberry32(seed) {
   };
 }
 
-function makeQuestion(n) {
+function makeQuestion(n: number): QuestionFixture {
   return {
     text: `Question ${n}?`,
     options: [`A${n}`, `B${n}`, `C${n}`, `D${n}`],
@@ -29,28 +34,28 @@ function makeQuestion(n) {
   };
 }
 
-function makeBank(size) {
+function makeBank(size: number): QuestionFixture[] {
   return Array.from({ length: size }, (_, index) => makeQuestion(index + 1));
 }
 
 // A valid 12-question file with the entry at 1-based `position` replaced.
-function bankWithEntry(position, entry, size = 12) {
-  const bank = makeBank(size);
+function bankWithEntry(position: number, entry: unknown, size = 12): unknown[] {
+  const bank: unknown[] = makeBank(size);
   bank[position - 1] = entry;
   return bank;
 }
 
 // A valid question with some fields overridden; a field set to undefined is dropped by JSON.
-function questionWith(overrides) {
+function questionWith(overrides: Record<string, unknown>): Record<string, unknown> {
   return { ...makeQuestion(5), ...overrides };
 }
 
-function ids(drawn) {
+function ids(drawn: DrawnQuestion[]): number[] {
   return drawn.map((question) => question.id);
 }
 
 describe('loadQuestions', () => {
-  let dir;
+  let dir: string;
   let fileCount = 0;
 
   before(() => {
@@ -61,14 +66,14 @@ describe('loadQuestions', () => {
     fs.rmSync(dir, { recursive: true, force: true });
   });
 
-  function writeFixture(content) {
+  function writeFixture(content: unknown): string {
     fileCount += 1;
     const file = path.join(dir, `questions-${fileCount}.json`);
     fs.writeFileSync(file, typeof content === 'string' ? content : JSON.stringify(content));
     return file;
   }
 
-  function problemsOf(content) {
+  function problemsOf(content: unknown): string[] {
     const file = writeFixture(content);
     try {
       loadQuestions(file);
@@ -79,18 +84,18 @@ describe('loadQuestions', () => {
     assert.fail('expected loadQuestions to throw');
   }
 
-  function problemsOfEntry(entry) {
+  function problemsOfEntry(entry: unknown): string[] {
     return problemsOf(bankWithEntry(5, entry));
   }
 
   describe('valid file', () => {
     test('loads every question', () => {
       const bank = makeBank(12);
-      delete bank[3].category;
+      delete bank[3]!.category;
       const loaded = loadQuestions(writeFixture(bank));
       assert.equal(loaded.length, 12);
       assert.deepEqual(loaded, bank);
-      assert.equal(Object.hasOwn(loaded[3], 'category'), false);
+      assert.equal(Object.hasOwn(loaded[3]!, 'category'), false);
     });
 
     test('accepts exactly 10 questions', () => {
@@ -99,16 +104,16 @@ describe('loadQuestions', () => {
 
     test('keeps only the D18 fields', () => {
       const bank = makeBank(10);
-      bank[0].note = 'not part of the format';
+      bank[0]!.note = 'not part of the format';
       const loaded = loadQuestions(writeFixture(bank));
-      assert.deepEqual(Object.keys(loaded[0]), ['text', 'options', 'correct', 'category']);
+      assert.deepEqual(Object.keys(loaded[0]!), ['text', 'options', 'correct', 'category']);
     });
 
     test('returns a bank that cannot be changed', () => {
       const loaded = loadQuestions(writeFixture(makeBank(10)));
       assert.ok(Object.isFrozen(loaded));
       assert.ok(Object.isFrozen(loaded[0]));
-      assert.ok(Object.isFrozen(loaded[0].options));
+      assert.ok(Object.isFrozen(loaded[0]!.options));
     });
   });
 
@@ -125,13 +130,13 @@ describe('loadQuestions', () => {
     test('invalid JSON', () => {
       const problems = problemsOf('[{"text": "Unclosed?"');
       assert.equal(problems.length, 1);
-      assert.match(problems[0], /is not valid JSON/);
+      assert.match(problems[0]!, /is not valid JSON/);
     });
 
     test('JSON that is not an array', () => {
       const problems = problemsOf({ questions: makeBank(12) });
       assert.equal(problems.length, 1);
-      assert.match(problems[0], /must contain a JSON array of questions \(got an object\)$/);
+      assert.match(problems[0]!, /must contain a JSON array of questions \(got an object\)$/);
     });
 
     test('too few questions (scenario: 8 questions)', () => {
@@ -144,7 +149,7 @@ describe('loadQuestions', () => {
 
     test('too few questions is reported together with invalid entries', () => {
       const bank = makeBank(8);
-      bank[1].correct = 9;
+      bank[1]!.correct = 9;
       assert.deepEqual(problemsOf(bank), [
         'at least 10 questions are required (found 8)',
         'entry 2: correct must be an integer from 0 to 3 (got 9)',
@@ -153,12 +158,13 @@ describe('loadQuestions', () => {
   });
 
   describe('entry not an object', () => {
-    for (const [label, entry, got] of [
+    const cases: Array<[string, unknown, string]> = [
       ['null', null, 'null'],
       ['array', ['Question?', 'A', 'B', 'C', 'D'], 'an array'],
       ['string', 'Question?', '"Question?"'],
       ['number', 42, '42'],
-    ]) {
+    ];
+    for (const [label, entry, got] of cases) {
       test(label, () => {
         assert.deepEqual(problemsOfEntry(entry), [
           `entry 5: must be an object with text, options and correct (got ${got})`,
@@ -190,8 +196,8 @@ describe('loadQuestions', () => {
   describe('options', () => {
     test('entry 17 has only 3 options (scenario)', () => {
       const bank = makeBank(20);
-      bank[16].options = ['A', 'B', 'C'];
-      bank[16].correct = 0;
+      bank[16]!.options = ['A', 'B', 'C'];
+      bank[16]!.correct = 0;
       assert.deepEqual(problemsOf(bank), ['entry 17: needs exactly 4 options (has 3)']);
     });
 
@@ -250,13 +256,14 @@ describe('loadQuestions', () => {
       assert.deepEqual(problemsOfEntry(questionWith({ correct: undefined })), ['entry 5: correct is missing']);
     });
 
-    for (const [label, value, got] of [
+    const cases: Array<[string, unknown, string]> = [
       ['negative', -1, '-1'],
       ['above 3', 4, '4'],
       ['not an integer', 1.5, '1.5'],
       ['a string', '1', '"1"'],
       ['null', null, 'null'],
-    ]) {
+    ];
+    for (const [label, value, got] of cases) {
       test(label, () => {
         assert.deepEqual(problemsOfEntry(questionWith({ correct: value })), [
           `entry 5: correct must be an integer from 0 to 3 (got ${got})`,
@@ -268,16 +275,17 @@ describe('loadQuestions', () => {
   describe('category', () => {
     test('absent is allowed', () => {
       const bank = makeBank(10);
-      delete bank[0].category;
+      delete bank[0]!.category;
       assert.equal(loadQuestions(writeFixture(bank)).length, 10);
     });
 
-    for (const [label, value, got] of [
+    const cases: Array<[string, unknown, string]> = [
       ['empty', '', '""'],
       ['blank', '  ', '"  "'],
       ['a number', 3, '3'],
       ['null', null, 'null'],
-    ]) {
+    ];
+    for (const [label, value, got] of cases) {
       test(`${label} is rejected`, () => {
         assert.deepEqual(problemsOfEntry(questionWith({ category: value })), [
           `entry 5: category must be a non-empty string when present (got ${got})`,
@@ -289,9 +297,9 @@ describe('loadQuestions', () => {
   describe('reporting', () => {
     test('reports every invalid entry, not just the first', () => {
       const bank = makeBank(12);
-      bank[1].text = '';
-      bank[6].options = ['A', 'B', 'C'];
-      bank[11].correct = 4;
+      bank[1]!.text = '';
+      bank[6]!.options = ['A', 'B', 'C'];
+      bank[11]!.correct = 4;
       assert.deepEqual(problemsOf(bank), [
         'entry 2: text is blank',
         'entry 7: needs exactly 4 options (has 3)',
@@ -310,10 +318,10 @@ describe('loadQuestions', () => {
 
     test('the error is a QuestionFileError whose message joins the problems', () => {
       const bank = makeBank(12);
-      bank[0].text = '';
-      bank[2].correct = -1;
+      bank[0]!.text = '';
+      bank[2]!.correct = -1;
       assert.throws(() => loadQuestions(writeFixture(bank)), (error) => {
-        assert.ok(error instanceof Error);
+        assert.ok(error instanceof QuestionFileError);
         assert.equal(error.name, 'QuestionFileError');
         assert.equal(error.problems.length, 2);
         assert.equal(error.message, error.problems.join('\n'));
@@ -330,7 +338,7 @@ describe('drawQuestions', () => {
     assert.equal(drawn.length, 10);
     for (const question of drawn) {
       assert.deepEqual(Object.keys(question), ['id', 'text', 'options', 'correct', 'category']);
-      assert.equal(question.text, bank[question.id].text);
+      assert.equal(question.text, bank[question.id]!.text);
       assert.equal(question.category, 'Test');
     }
   });
@@ -375,7 +383,7 @@ describe('drawQuestions', () => {
   test('repeated questions are not always placed at the end of the game', () => {
     const bank = makeBank(12);
     const exclude = new Set([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]);
-    const freshPositions = new Set();
+    const freshPositions = new Set<number>();
     for (let seed = 1; seed <= 50; seed++) {
       const drawn = ids(drawQuestions(bank, { count: 10, exclude, random: mulberry32(seed) }));
       freshPositions.add(drawn.indexOf(10));
@@ -391,6 +399,7 @@ describe('drawQuestions', () => {
   test('throws if count is not a non-negative integer', () => {
     assert.throws(() => drawQuestions(makeBank(10), { count: -1, exclude: new Set() }), RangeError);
     assert.throws(() => drawQuestions(makeBank(10), { count: 2.5, exclude: new Set() }), RangeError);
+    // @ts-expect-error a missing count is checked at runtime too
     assert.throws(() => drawQuestions(makeBank(10), { exclude: new Set() }), RangeError);
   });
 
@@ -398,7 +407,7 @@ describe('drawQuestions', () => {
     const bank = makeBank(12);
     for (let seed = 1; seed <= 50; seed++) {
       for (const question of drawQuestions(bank, { count: 12, exclude: new Set(), random: mulberry32(seed) })) {
-        const original = bank[question.id];
+        const original = bank[question.id]!;
         assert.deepEqual([...question.options].sort(), [...original.options].sort());
         assert.equal(question.options[question.correct], original.options[original.correct]);
       }
@@ -411,7 +420,7 @@ describe('drawQuestions', () => {
     const orders = new Set();
     const correctPositions = new Set();
     for (let game = 0; game < 500; game++) {
-      const question = drawQuestions(bank, { count: 10, exclude: new Set(), random }).find((q) => q.id === 0);
+      const question = drawQuestions(bank, { count: 10, exclude: new Set(), random }).find((q) => q.id === 0)!;
       orders.add(question.options.join('|'));
       correctPositions.add(question.correct);
     }
@@ -425,7 +434,8 @@ describe('drawQuestions', () => {
     const games = 4000;
     const counts = [0, 0, 0, 0];
     for (let game = 0; game < games; game++) {
-      counts[drawQuestions(bank, { count: 1, exclude: new Set(), random })[0].correct] += 1;
+      const position = drawQuestions(bank, { count: 1, exclude: new Set(), random })[0]!.correct;
+      counts[position] = (counts[position] ?? 0) + 1;
     }
     for (const count of counts) {
       assert.ok(count > games * 0.2 && count < games * 0.3, `positions of correct answer: ${counts}`);
@@ -462,7 +472,7 @@ describe('drawQuestions', () => {
   test('drawn options are new arrays, not the bank\'s', () => {
     const bank = makeBank(10);
     for (const question of drawQuestions(bank, { count: 10, exclude: new Set(), random: mulberry32(4) })) {
-      assert.notEqual(question.options, bank[question.id].options);
+      assert.notEqual(question.options, bank[question.id]!.options);
     }
   });
 

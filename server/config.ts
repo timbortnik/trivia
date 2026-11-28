@@ -1,5 +1,5 @@
 // Every tunable limit in one place (design D11).
-// Modules receive a config object as a parameter; tests build one with makeConfig().
+// Modules receive a Config as a parameter; tests build one with makeConfig().
 
 export const DEFAULTS = Object.freeze({
   MAX_ROOMS: 100,
@@ -13,7 +13,10 @@ export const DEFAULTS = Object.freeze({
   MAX_MESSAGE_BYTES: 4_096,
 });
 
-export function makeConfig(overrides = {}) {
+export type ConfigKey = keyof typeof DEFAULTS;
+export type Config = Readonly<Record<ConfigKey, number>>;
+
+export function makeConfig(overrides: Partial<Config> = {}): Config {
   for (const [key, value] of Object.entries(overrides)) {
     if (!Object.hasOwn(DEFAULTS, key)) throw new Error(`Unknown config key: ${key}`);
     if (!Number.isInteger(value) || value <= 0) {
