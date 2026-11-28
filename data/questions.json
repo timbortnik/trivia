@@ -4590,5 +4590,1545 @@
     "correct": 2,
     "category": "Arts & Literature",
     "difficulty": "hard"
+  },
+  {
+    "text": "Which city is the capital of Turkey?",
+    "options": ["Istanbul", "Izmir", "Ankara", "Bursa"],
+    "correct": 2,
+    "category": "Geography",
+    "difficulty": "easy"
+  },
+  {
+    "text": "What is the capital city of Kenya?",
+    "options": ["Mombasa", "Nairobi", "Kampala", "Addis Ababa"],
+    "correct": 1,
+    "category": "Geography",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which city is the capital of New Zealand?",
+    "options": ["Auckland", "Hamilton", "Dunedin", "Wellington"],
+    "correct": 3,
+    "category": "Geography",
+    "difficulty": "medium"
+  },
+  {
+    "text": "What is the capital city of Pakistan?",
+    "options": ["Karachi", "Islamabad", "Lahore", "Peshawar"],
+    "correct": 1,
+    "category": "Geography",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which city is the capital of Malta?",
+    "options": ["Valletta", "Mdina", "Sliema", "Birkirkara"],
+    "correct": 0,
+    "category": "Geography",
+    "difficulty": "medium"
+  },
+  {
+    "text": "What is the capital of Fiji?",
+    "options": ["Nadi", "Lautoka", "Suva", "Labasa"],
+    "correct": 2,
+    "category": "Geography",
+    "difficulty": "hard"
+  },
+  {
+    "text": "How many legs does an adult insect have?",
+    "options": ["6", "8", "4", "10"],
+    "correct": 0,
+    "category": "Nature",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which animals are the only mammals capable of true, sustained flight?",
+    "options": ["Flying squirrels", "Bats", "Sugar gliders", "Colugos"],
+    "correct": 1,
+    "category": "Nature",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Wild giant pandas feed almost entirely on which plant?",
+    "options": ["Eucalyptus", "Sugarcane", "Bamboo", "Acacia"],
+    "correct": 2,
+    "category": "Nature",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Whales and dolphins belong to which class of animals?",
+    "options": ["Fish", "Reptiles", "Amphibians", "Mammals"],
+    "correct": 3,
+    "category": "Nature",
+    "difficulty": "easy"
+  },
+  {
+    "text": "The Komodo dragon, the largest living lizard, is native to which country?",
+    "options": ["Philippines", "Indonesia", "Malaysia", "Sri Lanka"],
+    "correct": 1,
+    "category": "Nature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "The platypus and echidnas form which group, the only mammals that lay eggs?",
+    "options": ["Monotremes", "Marsupials", "Placentals", "Xenarthrans"],
+    "correct": 0,
+    "category": "Nature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "How many vertebrae are in a giraffe's neck?",
+    "options": ["7", "12", "18", "24"],
+    "correct": 0,
+    "category": "Nature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "An elephant's tusks are which type of teeth?",
+    "options": ["Canines", "Molars", "Incisors", "Premolars"],
+    "correct": 2,
+    "category": "Nature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which sense organ, made of pores along a fish's body, detects movement and vibration in the water?",
+    "options": ["Swim bladder", "Lateral line", "Gill rakers", "Barbels"],
+    "correct": 1,
+    "category": "Nature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In insects with complete metamorphosis, which stage comes between the larva and the adult?",
+    "options": ["Nymph", "Imago", "Naiad", "Pupa"],
+    "correct": 3,
+    "category": "Nature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In crocodiles and many turtles, what decides whether an egg hatches as a male or a female?",
+    "options": ["Nest humidity", "Egg size", "Nest temperature", "Mother's age"],
+    "correct": 2,
+    "category": "Nature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Baleen, which some whales use to filter food from seawater, is made of which protein?",
+    "options": ["Keratin", "Collagen", "Elastin", "Fibroin"],
+    "correct": 0,
+    "category": "Nature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Octopuses, squid and cuttlefish belong to which class of molluscs?",
+    "options": ["Gastropods", "Bivalves", "Scaphopods", "Cephalopods"],
+    "correct": 3,
+    "category": "Nature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "The axolotl, a salamander that usually keeps its gills as an adult, is native to lakes in and around which capital?",
+    "options": ["Guatemala City", "Bogotá", "Lima", "Mexico City"],
+    "correct": 3,
+    "category": "Nature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which muscular part of a bird's stomach grinds food, often with the help of swallowed grit?",
+    "options": ["Crop", "Cloaca", "Gizzard", "Caecum"],
+    "correct": 2,
+    "category": "Nature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Flamingos get their pink color from which type of pigment in their food?",
+    "options": ["Melanins", "Carotenoids", "Porphyrins", "Flavonoids"],
+    "correct": 1,
+    "category": "Nature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Birds sing using which vocal organ, located where the windpipe splits toward the lungs?",
+    "options": ["Syrinx", "Larynx", "Glottis", "Pharynx"],
+    "correct": 0,
+    "category": "Nature",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Beetles make up which order of insects?",
+    "options": ["Hymenoptera", "Lepidoptera", "Coleoptera", "Hemiptera"],
+    "correct": 2,
+    "category": "Nature",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Snakes flick their tongues to carry scent particles to which sensory structure in the roof of the mouth?",
+    "options": ["Pit organ", "Olfactory bulb", "Taste buds", "Jacobson's organ"],
+    "correct": 3,
+    "category": "Nature",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which group of living animals is most closely related to crocodiles and alligators?",
+    "options": ["Lizards", "Turtles", "Birds", "Snakes"],
+    "correct": 2,
+    "category": "Nature",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which hormone drives the metamorphosis of tadpoles into frogs?",
+    "options": ["Ecdysone", "Melatonin", "Adrenaline", "Thyroxine"],
+    "correct": 3,
+    "category": "Nature",
+    "difficulty": "hard"
+  },
+  {
+    "text": "In which order are electric eels classified?",
+    "options": ["True eels", "Catfishes", "Knifefishes", "Lungfishes"],
+    "correct": 2,
+    "category": "Nature",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which kingdom of living things includes mushrooms and yeasts?",
+    "options": ["Plants", "Protists", "Fungi", "Animals"],
+    "correct": 2,
+    "category": "Nature",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which cold, treeless biome has a layer of ground below the surface that stays frozen all year?",
+    "options": ["Tundra", "Taiga", "Steppe", "Savanna"],
+    "correct": 0,
+    "category": "Nature",
+    "difficulty": "easy"
+  },
+  {
+    "text": "What is the process called when a seed begins to sprout?",
+    "options": ["Pollination", "Fertilization", "Transpiration", "Germination"],
+    "correct": 3,
+    "category": "Nature",
+    "difficulty": "easy"
+  },
+  {
+    "text": "What word describes trees that shed all their leaves for part of each year?",
+    "options": ["Evergreen", "Deciduous", "Coniferous", "Perennial"],
+    "correct": 1,
+    "category": "Nature",
+    "difficulty": "easy"
+  },
+  {
+    "text": "In a food web, what are organisms such as fungi and bacteria that break down dead matter called?",
+    "options": ["Producers", "Herbivores", "Predators", "Decomposers"],
+    "correct": 3,
+    "category": "Nature",
+    "difficulty": "easy"
+  },
+  {
+    "text": "After fertilization, which part of a flower develops into the fruit?",
+    "options": ["Ovary", "Stigma", "Sepal", "Stamen"],
+    "correct": 0,
+    "category": "Nature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which of these fruits is a berry in the botanical sense?",
+    "options": ["Strawberry", "Raspberry", "Banana", "Blackberry"],
+    "correct": 2,
+    "category": "Nature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "A houseplant on a windowsill bends its stems toward the window. What is this growth response called?",
+    "options": ["Gravitropism", "Phototropism", "Thigmotropism", "Hydrotropism"],
+    "correct": 1,
+    "category": "Nature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Most lichens are partnerships between fungi and which other organisms?",
+    "options": ["Mosses", "Liverworts", "Ferns", "Algae"],
+    "correct": 3,
+    "category": "Nature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Fig trees rely on which tiny insects, which breed inside the figs, for pollination?",
+    "options": ["Beetles", "Moths", "Wasps", "Midges"],
+    "correct": 2,
+    "category": "Nature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "What is the cold biome of conifer forests that stretches across northern Russia and Canada called?",
+    "options": ["Taiga", "Tundra", "Steppe", "Pampas"],
+    "correct": 0,
+    "category": "Nature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which African tree, with a huge water-storing trunk, is nicknamed the upside-down tree?",
+    "options": ["Acacia", "Baobab", "Marula", "Mopane"],
+    "correct": 1,
+    "category": "Nature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "The Venus flytrap is native only to a small coastal region of which country?",
+    "options": ["Brazil", "Indonesia", "Australia", "United States"],
+    "correct": 3,
+    "category": "Nature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which plant family is best known for root nodules that house nitrogen-fixing bacteria?",
+    "options": ["Grasses", "Lilies", "Legumes", "Mints"],
+    "correct": 2,
+    "category": "Nature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In a rainforest, what is the zone of scattered giant trees that rise above the canopy called?",
+    "options": ["Emergent layer", "Understory", "Shrub layer", "Forest floor"],
+    "correct": 0,
+    "category": "Nature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Botanically, a potato is a swollen underground part of which plant organ?",
+    "options": ["Root", "Leaf", "Fruit", "Stem"],
+    "correct": 3,
+    "category": "Nature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which Namib Desert plant normally has just two leaves, which keep growing for its whole life?",
+    "options": ["Lithops", "Welwitschia", "Hoodia", "Euphorbia"],
+    "correct": 1,
+    "category": "Nature",
+    "difficulty": "hard"
+  },
+  {
+    "text": "The titan arum, famous for its giant foul-smelling bloom, grows wild only on which island?",
+    "options": ["Borneo", "Sumatra", "Madagascar", "New Guinea"],
+    "correct": 1,
+    "category": "Nature",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Pando, a huge clonal colony in Utah whose stems share one root system, is made of which tree?",
+    "options": ["Paper birch", "Lodgepole pine", "Sugar maple", "Quaking aspen"],
+    "correct": 3,
+    "category": "Nature",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which shrubland of South Africa's Western Cape is famous for its rich plant life, including proteas?",
+    "options": ["Fynbos", "Karoo", "Miombo", "Highveld"],
+    "correct": 0,
+    "category": "Nature",
+    "difficulty": "hard"
+  },
+  {
+    "text": "In 1862, Darwin predicted the pollinator of a Madagascar orchid with a very long nectar spur. What was it?",
+    "options": ["A butterfly", "A sunbird", "A moth", "A fruit bat"],
+    "correct": 2,
+    "category": "Nature",
+    "difficulty": "hard"
+  },
+  {
+    "text": "What is the partnership called in which soil fungi give plants minerals in return for sugars?",
+    "options": ["Mycorrhiza", "Mycelium", "Rhizobium", "Rhizome"],
+    "correct": 0,
+    "category": "Nature",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which tough bands of tissue attach muscles to bones?",
+    "options": ["Ligaments", "Tendons", "Cartilage", "Menisci"],
+    "correct": 1,
+    "category": "Nature",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which muscular tube carries swallowed food from the throat to the stomach?",
+    "options": ["Trachea", "Pharynx", "Duodenum", "Esophagus"],
+    "correct": 3,
+    "category": "Nature",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which metal in hemoglobin binds the oxygen that blood carries?",
+    "options": ["Iron", "Copper", "Zinc", "Magnesium"],
+    "correct": 0,
+    "category": "Nature",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which blood vessels carry blood back to the heart?",
+    "options": ["Arteries", "Capillaries", "Veins", "Arterioles"],
+    "correct": 2,
+    "category": "Nature",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which flap of cartilage stops food from entering the windpipe when we swallow?",
+    "options": ["Uvula", "Epiglottis", "Tonsil", "Adenoid"],
+    "correct": 1,
+    "category": "Nature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "How many lobes does the human right lung have?",
+    "options": ["2", "4", "5", "3"],
+    "correct": 3,
+    "category": "Nature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which muscle at the back of the upper arm straightens the elbow?",
+    "options": ["Biceps", "Deltoid", "Triceps", "Brachialis"],
+    "correct": 2,
+    "category": "Nature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which chamber of the heart pumps oxygen-rich blood out to the rest of the body?",
+    "options": ["Left ventricle", "Right ventricle", "Left atrium", "Right atrium"],
+    "correct": 0,
+    "category": "Nature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which part of the brain coordinates balance and smooth, precise movement?",
+    "options": ["Hippocampus", "Cerebellum", "Amygdala", "Thalamus"],
+    "correct": 1,
+    "category": "Nature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which lobe of the brain is the main center for processing vision?",
+    "options": ["Frontal", "Temporal", "Parietal", "Occipital"],
+    "correct": 3,
+    "category": "Nature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which enzyme in saliva starts the digestion of starch?",
+    "options": ["Pepsin", "Amylase", "Lipase", "Trypsin"],
+    "correct": 1,
+    "category": "Nature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "What are the tiny finger-like projections lining the small intestine called?",
+    "options": ["Cilia", "Papillae", "Villi", "Alveoli"],
+    "correct": 2,
+    "category": "Nature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which small gland at the base of the brain is often called the master gland?",
+    "options": ["Pituitary", "Pineal", "Thyroid", "Adrenal"],
+    "correct": 0,
+    "category": "Nature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which part of the inner ear turns sound vibrations into nerve signals?",
+    "options": ["Eardrum", "Ossicles", "Vestibule", "Cochlea"],
+    "correct": 3,
+    "category": "Nature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which division of the nervous system slows the heart rate and stimulates digestion?",
+    "options": ["Sympathetic", "Somatic", "Parasympathetic", "Enteric"],
+    "correct": 2,
+    "category": "Nature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which cells build new bone tissue?",
+    "options": ["Osteoclasts", "Osteocytes", "Chondrocytes", "Osteoblasts"],
+    "correct": 3,
+    "category": "Nature",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which type of white blood cell is the most common in adult human blood?",
+    "options": ["Neutrophils", "Lymphocytes", "Monocytes", "Eosinophils"],
+    "correct": 0,
+    "category": "Nature",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which hormone, made mainly in the stomach, signals hunger to the brain?",
+    "options": ["Leptin", "Gastrin", "Ghrelin", "Secretin"],
+    "correct": 2,
+    "category": "Nature",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which clusters of hormone-making cells are scattered through the pancreas?",
+    "options": ["Peyer's patches", "Islets of Langerhans", "Nodes of Ranvier", "Crypts of Lieberkühn"],
+    "correct": 1,
+    "category": "Nature",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which small pit in the retina gives the eye its sharpest vision?",
+    "options": ["Fovea", "Optic disc", "Ora serrata", "Choroid"],
+    "correct": 0,
+    "category": "Nature",
+    "difficulty": "hard"
+  },
+  {
+    "text": "How many pairs of spinal nerves does the human body have?",
+    "options": ["12", "24", "31", "33"],
+    "correct": 2,
+    "category": "Nature",
+    "difficulty": "hard"
+  },
+  {
+    "text": "In the film \"The Wizard of Oz\" (1939), what is the name of Dorothy's dog?",
+    "options": ["Benji", "Toto", "Lassie", "Snowy"],
+    "correct": 1,
+    "category": "Film & TV",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which silent-film comedian created the character known as the Tramp?",
+    "options": ["Buster Keaton", "Harold Lloyd", "Stan Laurel", "Charlie Chaplin"],
+    "correct": 3,
+    "category": "Film & TV",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Who directed \"Psycho\" (1960), the thriller famous for its shower scene?",
+    "options": ["Alfred Hitchcock", "Henri-Georges Clouzot", "Orson Welles", "Billy Wilder"],
+    "correct": 0,
+    "category": "Film & TV",
+    "difficulty": "easy"
+  },
+  {
+    "text": "In the 1933 film \"King Kong\", which New York skyscraper does Kong climb?",
+    "options": ["Chrysler Building", "Metropolitan Life Tower", "Empire State Building", "Woolworth Building"],
+    "correct": 2,
+    "category": "Film & TV",
+    "difficulty": "easy"
+  },
+  {
+    "text": "In \"The Godfather\" (1972), what is the surname of Don Vito, played by Marlon Brando?",
+    "options": ["Soprano", "Corleone", "Gambino", "Barzini"],
+    "correct": 1,
+    "category": "Film & TV",
+    "difficulty": "easy"
+  },
+  {
+    "text": "In \"Casablanca\" (1942), which song does Ilsa ask the pianist Sam to play?",
+    "options": ["As Time Goes By", "Night and Day", "Moonlight Serenade", "Stardust"],
+    "correct": 0,
+    "category": "Film & TV",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In which 1941 film does a newspaper tycoon's last word, \"Rosebud\", start a mystery?",
+    "options": ["The Maltese Falcon", "The Lady Eve", "Sullivan's Travels", "Citizen Kane"],
+    "correct": 3,
+    "category": "Film & TV",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In which 1959 film does a crop-dusting plane chase Cary Grant across a field?",
+    "options": ["To Catch a Thief", "Notorious", "North by Northwest", "Charade"],
+    "correct": 2,
+    "category": "Film & TV",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In Stanley Kubrick's \"The Shining\" (1980), what is the name of the hotel?",
+    "options": ["Majestic", "Overlook", "Excelsior", "Bellevue"],
+    "correct": 1,
+    "category": "Film & TV",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which 1952 musical is set during Hollywood's move from silent films to sound?",
+    "options": ["An American in Paris", "The Band Wagon", "Kiss Me Kate", "Singin' in the Rain"],
+    "correct": 3,
+    "category": "Film & TV",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In \"The Silence of the Lambs\" (1991), which FBI trainee interviews Hannibal Lecter?",
+    "options": ["Clarice Starling", "Dana Scully", "Ellen Ripley", "Marge Gunderson"],
+    "correct": 0,
+    "category": "Film & TV",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which 1976 film features Robert De Niro's famous line \"You talkin' to me?\"",
+    "options": ["Mean Streets", "Raging Bull", "Taxi Driver", "The Deer Hunter"],
+    "correct": 2,
+    "category": "Film & TV",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Coppola's \"Apocalypse Now\" (1979) was inspired by which book?",
+    "options": ["The Quiet American", "Heart of Darkness", "The Thin Red Line", "The Naked and the Dead"],
+    "correct": 1,
+    "category": "Film & TV",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In \"Blade Runner\" (1982), what are the artificial humans hunted by Deckard called?",
+    "options": ["Synthetics", "Cylons", "Hosts", "Replicants"],
+    "correct": 3,
+    "category": "Film & TV",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In \"Safety Last!\" (1923), which silent comedian hangs from the hands of a clock high above a street?",
+    "options": ["Harold Lloyd", "Buster Keaton", "Charlie Chaplin", "Harry Langdon"],
+    "correct": 0,
+    "category": "Film & TV",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which silent-film comedian was nicknamed \"The Great Stone Face\" for his deadpan expression?",
+    "options": ["Harold Lloyd", "Charlie Chaplin", "Buster Keaton", "Harry Langdon"],
+    "correct": 2,
+    "category": "Film & TV",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which instrument plays the famous theme of the 1949 film \"The Third Man\"?",
+    "options": ["Mandolin", "Accordion", "Balalaika", "Zither"],
+    "correct": 3,
+    "category": "Film & TV",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which director made the westerns \"Stagecoach\" (1939) and \"The Searchers\" (1956)?",
+    "options": ["Howard Hawks", "John Ford", "Fred Zinnemann", "Anthony Mann"],
+    "correct": 1,
+    "category": "Film & TV",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Who directed both \"Sunset Boulevard\" (1950) and \"Some Like It Hot\" (1959)?",
+    "options": ["Billy Wilder", "William Wyler", "George Cukor", "Joseph L. Mankiewicz"],
+    "correct": 0,
+    "category": "Film & TV",
+    "difficulty": "hard"
+  },
+  {
+    "text": "What is the top prize at the Cannes Film Festival called?",
+    "options": ["Golden Lion", "Palme d'Or", "Golden Bear", "Golden Shell"],
+    "correct": 1,
+    "category": "Film & TV",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Bollywood, the Hindi-language film industry, is based in which Indian city?",
+    "options": ["Delhi", "Kolkata", "Chennai", "Mumbai"],
+    "correct": 3,
+    "category": "Film & TV",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Ingmar Bergman, who directed \"The Seventh Seal\" (1957), came from which country?",
+    "options": ["Sweden", "Norway", "Denmark", "Germany"],
+    "correct": 0,
+    "category": "Film & TV",
+    "difficulty": "easy"
+  },
+  {
+    "text": "The 2002 film \"City of God\" is set in which Brazilian city?",
+    "options": ["São Paulo", "Salvador", "Rio de Janeiro", "Brasília"],
+    "correct": 2,
+    "category": "Film & TV",
+    "difficulty": "easy"
+  },
+  {
+    "text": "In the 2001 Indian film \"Lagaan\", villagers face British officers in a match of which sport?",
+    "options": ["Polo", "Cricket", "Field hockey", "Kabaddi"],
+    "correct": 1,
+    "category": "Film & TV",
+    "difficulty": "easy"
+  },
+  {
+    "text": "The Golden Lion is the top prize of the film festival held in which city?",
+    "options": ["Berlin", "Cannes", "Locarno", "Venice"],
+    "correct": 3,
+    "category": "Film & TV",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Akira Kurosawa's 1985 film \"Ran\" is adapted from which Shakespeare play?",
+    "options": ["King Lear", "Macbeth", "Hamlet", "Othello"],
+    "correct": 0,
+    "category": "Film & TV",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which New Wave director made the 1959 film \"The 400 Blows\"?",
+    "options": ["Jean-Luc Godard", "Claude Chabrol", "François Truffaut", "Éric Rohmer"],
+    "correct": 2,
+    "category": "Film & TV",
+    "difficulty": "medium"
+  },
+  {
+    "text": "The 1948 film \"Bicycle Thieves\" is a landmark of which film movement?",
+    "options": ["French New Wave", "Italian neorealism", "German Expressionism", "Soviet montage"],
+    "correct": 1,
+    "category": "Film & TV",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Guillermo del Toro's \"Pan's Labyrinth\" (2006) is set in which country?",
+    "options": ["Mexico", "Argentina", "Portugal", "Spain"],
+    "correct": 3,
+    "category": "Film & TV",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which painter co-wrote the 1929 surrealist film \"Un Chien Andalou\" with Luis Buñuel?",
+    "options": ["Salvador Dalí", "René Magritte", "Joan Miró", "Max Ernst"],
+    "correct": 0,
+    "category": "Film & TV",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which Spanish director made \"All About My Mother\" (1999) and \"Volver\" (2006)?",
+    "options": ["Luis Buñuel", "Carlos Saura", "Pedro Almodóvar", "Alejandro Amenábar"],
+    "correct": 2,
+    "category": "Film & TV",
+    "difficulty": "medium"
+  },
+  {
+    "text": "The 2004 film \"The Motorcycle Diaries\" follows a road trip by which young future revolutionary?",
+    "options": ["Fidel Castro", "Che Guevara", "Pancho Villa", "Emiliano Zapata"],
+    "correct": 1,
+    "category": "Film & TV",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which South Korean director made the 2019 film \"Parasite\"?",
+    "options": ["Park Chan-wook", "Kim Ki-duk", "Lee Chang-dong", "Bong Joon-ho"],
+    "correct": 3,
+    "category": "Film & TV",
+    "difficulty": "medium"
+  },
+  {
+    "text": "The 1964 Western \"A Fistful of Dollars\" is an unofficial remake of which Kurosawa film?",
+    "options": ["Rashomon", "Yojimbo", "Ikiru", "Sanjuro"],
+    "correct": 1,
+    "category": "Film & TV",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which Japanese director made the 1953 film \"Tokyo Story\"?",
+    "options": ["Akira Kurosawa", "Kenji Mizoguchi", "Masaki Kobayashi", "Yasujirō Ozu"],
+    "correct": 3,
+    "category": "Film & TV",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which director made \"Chungking Express\" (1994) and \"In the Mood for Love\" (2000)?",
+    "options": ["Wong Kar-wai", "Zhang Yimou", "John Woo", "Chen Kaige"],
+    "correct": 0,
+    "category": "Film & TV",
+    "difficulty": "hard"
+  },
+  {
+    "text": "In Kieślowski's \"Three Colours\" trilogy, which ideal is the film \"Blue\" about?",
+    "options": ["Equality", "Fraternity", "Liberty", "Justice"],
+    "correct": 2,
+    "category": "Film & TV",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Ousmane Sembène, often called the \"father of African film\", was from which country?",
+    "options": ["Mali", "Nigeria", "Ghana", "Senegal"],
+    "correct": 3,
+    "category": "Film & TV",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which Pixar film introduced the cowboy Woody and the space ranger Buzz Lightyear?",
+    "options": ["A Bug's Life", "Toy Story", "Monsters, Inc.", "Cars"],
+    "correct": 1,
+    "category": "Film & TV",
+    "difficulty": "easy"
+  },
+  {
+    "text": "In Pixar's \"Ratatouille\", in which city does Remy the rat dream of cooking at a famous restaurant?",
+    "options": ["Lyon", "Marseille", "Paris", "Rome"],
+    "correct": 2,
+    "category": "Film & TV",
+    "difficulty": "easy"
+  },
+  {
+    "text": "In \"The X-Files\", which agency employs Fox Mulder and Dana Scully?",
+    "options": ["CIA", "NSA", "DEA", "FBI"],
+    "correct": 3,
+    "category": "Film & TV",
+    "difficulty": "easy"
+  },
+  {
+    "text": "What kind of animal is Gromit in Aardman's \"Wallace & Gromit\" films?",
+    "options": ["Dog", "Cat", "Sheep", "Rabbit"],
+    "correct": 0,
+    "category": "Film & TV",
+    "difficulty": "easy"
+  },
+  {
+    "text": "In Disney's \"Cinderella\" (1950), what does the Fairy Godmother turn into a carriage?",
+    "options": ["Melon", "Pumpkin", "Turnip", "Potato"],
+    "correct": 1,
+    "category": "Film & TV",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Disney's \"The Lion King\" (1994) drew on which Shakespeare play for its story?",
+    "options": ["Macbeth", "King Lear", "Hamlet", "Othello"],
+    "correct": 2,
+    "category": "Film & TV",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In Disney's \"Beauty and the Beast\" (1991), what is the name of the enchanted candelabra?",
+    "options": ["Cogsworth", "Lumière", "Mrs. Potts", "Babette"],
+    "correct": 1,
+    "category": "Film & TV",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Who wrote and directed the Studio Ghibli film \"Princess Mononoke\" (1997)?",
+    "options": ["Isao Takahata", "Mamoru Oshii", "Satoshi Kon", "Hayao Miyazaki"],
+    "correct": 3,
+    "category": "Film & TV",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In Studio Ghibli's \"Spirited Away\", what are Chihiro's parents turned into?",
+    "options": ["Pigs", "Frogs", "Crows", "Dogs"],
+    "correct": 0,
+    "category": "Film & TV",
+    "difficulty": "medium"
+  },
+  {
+    "text": "The TV series \"Breaking Bad\", about chemistry teacher Walter White, is set in which US city?",
+    "options": ["Phoenix", "El Paso", "Tucson", "Albuquerque"],
+    "correct": 3,
+    "category": "Film & TV",
+    "difficulty": "medium"
+  },
+  {
+    "text": "The TV series \"Game of Thrones\" is based on which series of novels?",
+    "options": ["The Wheel of Time", "A Song of Ice and Fire", "The Earthsea Cycle", "The Dark Tower"],
+    "correct": 1,
+    "category": "Film & TV",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In \"Doctor Who\", what is the name of the Doctor's time machine, which looks like a police box?",
+    "options": ["TARDIS", "Serenity", "DeLorean", "Enterprise"],
+    "correct": 0,
+    "category": "Film & TV",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Who created the animated series \"The Simpsons\"?",
+    "options": ["Seth MacFarlane", "Mike Judge", "Matt Groening", "Trey Parker"],
+    "correct": 2,
+    "category": "Film & TV",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In the TV series \"Mr. Bean\", which car does the title character drive?",
+    "options": ["Fiat 500", "Volkswagen Beetle", "Mini", "Citroën 2CV"],
+    "correct": 2,
+    "category": "Film & TV",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which manga artist created \"Astro Boy\", first shown as a TV anime series in 1963?",
+    "options": ["Akira Toriyama", "Osamu Tezuka", "Leiji Matsumoto", "Go Nagai"],
+    "correct": 1,
+    "category": "Film & TV",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Pixar's logo features a desk lamp from which of the studio's 1986 short films?",
+    "options": ["Tin Toy", "Red's Dream", "Knick Knack", "Luxo Jr."],
+    "correct": 3,
+    "category": "Film & TV",
+    "difficulty": "hard"
+  },
+  {
+    "text": "In which Wallace & Gromit film did Shaun the Sheep first appear?",
+    "options": ["A Grand Day Out", "The Wrong Trousers", "A Close Shave", "A Matter of Loaf and Death"],
+    "correct": 2,
+    "category": "Film & TV",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Who created and presented the original TV series \"The Twilight Zone\" (1959)?",
+    "options": ["Rod Serling", "Gene Roddenberry", "Alfred Hitchcock", "Irwin Allen"],
+    "correct": 0,
+    "category": "Film & TV",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Who held a famous paid film screening at the Grand Café in Paris in December 1895?",
+    "options": ["Charles and Émile Pathé", "Harry and Jack Warner", "Auguste and Louis Lumière", "Max and Emil Skladanowsky"],
+    "correct": 2,
+    "category": "Film & TV",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which technique films actors in front of a plain green or blue backdrop that is replaced later?",
+    "options": ["Chroma key", "Rear projection", "Stop motion", "Motion capture"],
+    "correct": 0,
+    "category": "Film & TV",
+    "difficulty": "easy"
+  },
+  {
+    "text": "What do filmmakers call the wide view, often of a city or building, that opens a scene and shows where it is set?",
+    "options": ["Close-up shot", "Reaction shot", "Tracking shot", "Establishing shot"],
+    "correct": 3,
+    "category": "Film & TV",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which 1927 Al Jolson film, with synchronized speech, helped end the silent film era?",
+    "options": ["The Singing Fool", "The Jazz Singer", "Lights of New York", "The Broadway Melody"],
+    "correct": 1,
+    "category": "Film & TV",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which term, popularized by Hitchcock, names an object that drives a plot but matters little in itself?",
+    "options": ["Red herring", "Chekhov's gun", "MacGuffin", "Deus ex machina"],
+    "correct": 2,
+    "category": "Film & TV",
+    "difficulty": "medium"
+  },
+  {
+    "text": "What is the name for a shot in which the camera is tilted to one side, so the horizon looks slanted?",
+    "options": ["Dutch angle", "Bird's-eye view", "Low-angle shot", "Long shot"],
+    "correct": 0,
+    "category": "Film & TV",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which guideline says the camera should stay on one side of an imaginary line between two characters?",
+    "options": ["Rule of thirds", "180-degree rule", "30-degree rule", "Eyeline match"],
+    "correct": 1,
+    "category": "Film & TV",
+    "difficulty": "medium"
+  },
+  {
+    "text": "What is the craft of performing sound effects, such as footsteps and rustling clothes, in sync with a film's picture?",
+    "options": ["Walla", "Room tone", "Wild track", "Foley"],
+    "correct": 3,
+    "category": "Film & TV",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which French term covers everything placed in front of the camera, such as sets, props, lighting and actors?",
+    "options": ["Cinéma vérité", "Montage", "Mise-en-scène", "Film noir"],
+    "correct": 2,
+    "category": "Film & TV",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which device from Thomas Edison's lab let one person at a time watch a film through a peephole?",
+    "options": ["Zoetrope", "Kinetoscope", "Praxinoscope", "Magic lantern"],
+    "correct": 1,
+    "category": "Film & TV",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Whose 1878 photos of a galloping horse showed that all four hooves can be off the ground at once?",
+    "options": ["Eadweard Muybridge", "Étienne-Jules Marey", "Louis Le Prince", "William Friese-Greene"],
+    "correct": 0,
+    "category": "Film & TV",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which three-strip process gave \"The Wizard of Oz\" (1939) its vivid hues?",
+    "options": ["Agfacolor", "Cinecolor", "Trucolor", "Technicolor"],
+    "correct": 3,
+    "category": "Film & TV",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which widescreen process did 20th Century Fox launch in 1953 with the film \"The Robe\"?",
+    "options": ["Cinerama", "Superscope", "CinemaScope", "Todd-AO"],
+    "correct": 2,
+    "category": "Film & TV",
+    "difficulty": "medium"
+  },
+  {
+    "text": "The editing effect where one neutral face seems to show hunger, grief or desire is named after which filmmaker?",
+    "options": ["Sergei Eisenstein", "Dziga Vertov", "Alexander Dovzhenko", "Lev Kuleshov"],
+    "correct": 3,
+    "category": "Film & TV",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which disc-based audio system did Warner Bros. introduce in 1926 with the film \"Don Juan\"?",
+    "options": ["Vitaphone", "Movietone", "Photophone", "Phonofilm"],
+    "correct": 0,
+    "category": "Film & TV",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Who won Best Actor at the first Academy Awards, presented in 1929?",
+    "options": ["Lon Chaney", "Emil Jannings", "John Gilbert", "Harold Lloyd"],
+    "correct": 1,
+    "category": "Film & TV",
+    "difficulty": "hard"
+  },
+  {
+    "text": "What was the nickname of the film studio Thomas Edison's team completed in New Jersey in 1893?",
+    "options": ["Glass House", "Big Bertha", "Black Maria", "Dream Factory"],
+    "correct": 2,
+    "category": "Film & TV",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which composer wrote the serenade \"Eine kleine Nachtmusik\"?",
+    "options": ["Joseph Haydn", "Wolfgang Amadeus Mozart", "Franz Schubert", "Ludwig van Beethoven"],
+    "correct": 1,
+    "category": "Music",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which composer's Ninth Symphony ends with a choral setting of Schiller's \"Ode to Joy\"?",
+    "options": ["Johannes Brahms", "Franz Schubert", "Wolfgang Amadeus Mozart", "Ludwig van Beethoven"],
+    "correct": 3,
+    "category": "Music",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which instrument features in every one of Frédéric Chopin's compositions?",
+    "options": ["Violin", "Organ", "Piano", "Cello"],
+    "correct": 2,
+    "category": "Music",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which composer wrote the oratorio \"Messiah\", known for its \"Hallelujah\" chorus?",
+    "options": ["Johann Sebastian Bach", "George Frideric Handel", "Antonio Vivaldi", "Henry Purcell"],
+    "correct": 1,
+    "category": "Music",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Who composed the ballet \"The Rite of Spring\", first performed in Paris in 1913?",
+    "options": ["Sergei Prokofiev", "Dmitri Shostakovich", "Sergei Rachmaninoff", "Igor Stravinsky"],
+    "correct": 3,
+    "category": "Music",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which composer wrote the \"New World Symphony\", first performed in New York in 1893?",
+    "options": ["Antonín Dvořák", "Bedřich Smetana", "Gustav Mahler", "Edvard Grieg"],
+    "correct": 0,
+    "category": "Music",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which composer wrote \"In the Hall of the Mountain King\" for Ibsen's play \"Peer Gynt\"?",
+    "options": ["Jean Sibelius", "Carl Nielsen", "Edvard Grieg", "Edward Elgar"],
+    "correct": 2,
+    "category": "Music",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which French composer wrote \"Boléro\", first performed as a ballet in 1928?",
+    "options": ["Claude Debussy", "Maurice Ravel", "Erik Satie", "Georges Bizet"],
+    "correct": 1,
+    "category": "Music",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Who composed the six \"Brandenburg Concertos\", presented to a margrave in 1721?",
+    "options": ["Georg Philipp Telemann", "Antonio Vivaldi", "Johann Sebastian Bach", "George Frideric Handel"],
+    "correct": 2,
+    "category": "Music",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which composer wrote \"The Carnival of the Animals\", which includes \"The Swan\"?",
+    "options": ["Gabriel Fauré", "Georges Bizet", "Jules Massenet", "Camille Saint-Saëns"],
+    "correct": 3,
+    "category": "Music",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In which city was Ludwig van Beethoven born in 1770?",
+    "options": ["Bonn", "Vienna", "Salzburg", "Leipzig"],
+    "correct": 0,
+    "category": "Music",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which composer wrote the tone poem \"Also sprach Zarathustra\", used in the film \"2001: A Space Odyssey\"?",
+    "options": ["Gustav Mahler", "Richard Wagner", "Anton Bruckner", "Richard Strauss"],
+    "correct": 3,
+    "category": "Music",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which composer wrote the piano piece \"Clair de lune\", part of his \"Suite bergamasque\"?",
+    "options": ["Maurice Ravel", "Claude Debussy", "Erik Satie", "Francis Poulenc"],
+    "correct": 1,
+    "category": "Music",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Beethoven's \"Eroica\" Symphony was first meant to honor which leader?",
+    "options": ["Frederick the Great", "George Washington", "Napoleon Bonaparte", "Emperor Joseph II"],
+    "correct": 2,
+    "category": "Music",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which composer wrote the music for the 1841 Romantic ballet \"Giselle\"?",
+    "options": ["Léo Delibes", "Jules Massenet", "Charles Gounod", "Adolphe Adam"],
+    "correct": 3,
+    "category": "Music",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which English composer wrote \"The Lark Ascending\"?",
+    "options": ["Edward Elgar", "Benjamin Britten", "Ralph Vaughan Williams", "Frederick Delius"],
+    "correct": 2,
+    "category": "Music",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Who composed the ballet \"Romeo and Juliet\" that includes the \"Dance of the Knights\"?",
+    "options": ["Sergei Prokofiev", "Aram Khachaturian", "Igor Stravinsky", "Dmitri Shostakovich"],
+    "correct": 0,
+    "category": "Music",
+    "difficulty": "hard"
+  },
+  {
+    "text": "For which princely family did Joseph Haydn work as court musician from 1761?",
+    "options": ["Lobkowicz", "Esterházy", "Liechtenstein", "Schwarzenberg"],
+    "correct": 1,
+    "category": "Music",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which brass instrument changes pitch with a slide instead of valves?",
+    "options": ["Cornet", "Tuba", "Trombone", "French horn"],
+    "correct": 2,
+    "category": "Music",
+    "difficulty": "easy"
+  },
+  {
+    "text": "The didgeridoo is a traditional wind instrument of which country's Indigenous peoples?",
+    "options": ["New Zealand", "Australia", "South Africa", "Canada"],
+    "correct": 1,
+    "category": "Music",
+    "difficulty": "easy"
+  },
+  {
+    "text": "The sitar, a long-necked plucked lute, is central to the classical music of which country?",
+    "options": ["Japan", "Turkey", "Indonesia", "India"],
+    "correct": 3,
+    "category": "Music",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which Italian term in sheet music means that the music gradually gets louder?",
+    "options": ["Crescendo", "Diminuendo", "Accelerando", "Ritardando"],
+    "correct": 0,
+    "category": "Music",
+    "difficulty": "easy"
+  },
+  {
+    "text": "How many lines does a standard staff have in modern Western music notation?",
+    "options": ["Four", "Five", "Six", "Seven"],
+    "correct": 1,
+    "category": "Music",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which early electronic instrument is played without the performer touching it?",
+    "options": ["Ondes Martenot", "Theremin", "Trautonium", "Hammond organ"],
+    "correct": 1,
+    "category": "Music",
+    "difficulty": "medium"
+  },
+  {
+    "text": "The koto, a plucked zither with movable bridges, is a traditional instrument of which country?",
+    "options": ["China", "Korea", "Japan", "Vietnam"],
+    "correct": 2,
+    "category": "Music",
+    "difficulty": "medium"
+  },
+  {
+    "text": "The kora, a harp-lute that usually has 21 strings, is traditional in which region?",
+    "options": ["West Africa", "East Africa", "North Africa", "Southern Africa"],
+    "correct": 0,
+    "category": "Music",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In which Caribbean country was the steelpan, a tuned metal percussion instrument, developed?",
+    "options": ["Jamaica", "Barbados", "Dominican Republic", "Trinidad and Tobago"],
+    "correct": 3,
+    "category": "Music",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which Italian tempo marking means \"at a walking pace\"?",
+    "options": ["Vivace", "Presto", "Andante", "Largo"],
+    "correct": 2,
+    "category": "Music",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Playing only the black keys of a piano gives which kind of scale?",
+    "options": ["Pentatonic", "Chromatic", "Whole-tone", "Diatonic"],
+    "correct": 0,
+    "category": "Music",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which kind of triad do the notes C, E and G form?",
+    "options": ["Minor", "Diminished", "Augmented", "Major"],
+    "correct": 3,
+    "category": "Music",
+    "difficulty": "medium"
+  },
+  {
+    "text": "What does a fermata over a note tell the performer to do?",
+    "options": ["Play it short and detached", "Hold it longer than written", "Play it with an accent", "Play it an octave higher"],
+    "correct": 1,
+    "category": "Music",
+    "difficulty": "medium"
+  },
+  {
+    "text": "When a harpsichord key is pressed, how is the string made to sound?",
+    "options": ["Struck by felt hammers", "Hit by brass tangents", "Plucked by small plectra", "Bowed by a rosin wheel"],
+    "correct": 2,
+    "category": "Music",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In the Hornbostel–Sachs system, to which class do cymbals and bells belong?",
+    "options": ["Membranophones", "Chordophones", "Aerophones", "Idiophones"],
+    "correct": 3,
+    "category": "Music",
+    "difficulty": "hard"
+  },
+  {
+    "text": "The bandoneón, a concertina heard in tango, was first made in which country?",
+    "options": ["Germany", "Argentina", "Italy", "Austria"],
+    "correct": 0,
+    "category": "Music",
+    "difficulty": "hard"
+  },
+  {
+    "text": "How many semitones does a perfect fifth span?",
+    "options": ["5", "6", "7", "8"],
+    "correct": 2,
+    "category": "Music",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which key is the relative key of C major, sharing its key signature?",
+    "options": ["A minor", "E minor", "D minor", "C minor"],
+    "correct": 0,
+    "category": "Music",
+    "difficulty": "hard"
+  },
+  {
+    "text": "In which country did reggae music begin in the late 1960s?",
+    "options": ["Cuba", "Barbados", "Jamaica", "Trinidad and Tobago"],
+    "correct": 2,
+    "category": "Music",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which singer released the 1982 album \"Thriller\"?",
+    "options": ["Prince", "Stevie Wonder", "Lionel Richie", "Michael Jackson"],
+    "correct": 3,
+    "category": "Music",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which band recorded the 1975 song \"Bohemian Rhapsody\"?",
+    "options": ["Queen", "Genesis", "Wings", "Slade"],
+    "correct": 0,
+    "category": "Music",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which US city is often called the birthplace of jazz?",
+    "options": ["Chicago", "New Orleans", "Memphis", "Kansas City"],
+    "correct": 1,
+    "category": "Music",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which Swedish group won the Eurovision Song Contest in 1974 with \"Waterloo\"?",
+    "options": ["Roxette", "ABBA", "Ace of Base", "The Cardigans"],
+    "correct": 1,
+    "category": "Music",
+    "difficulty": "easy"
+  },
+  {
+    "text": "In which New York City borough did hip-hop music begin?",
+    "options": ["Brooklyn", "Queens", "Manhattan", "The Bronx"],
+    "correct": 3,
+    "category": "Music",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In which US city did house music begin in the early 1980s?",
+    "options": ["Chicago", "Detroit", "Miami", "Atlanta"],
+    "correct": 0,
+    "category": "Music",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In which US city did Berry Gordy found the Motown record label?",
+    "options": ["Memphis", "Philadelphia", "Detroit", "Cleveland"],
+    "correct": 2,
+    "category": "Music",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which German band released the 1974 album \"Autobahn\"?",
+    "options": ["Scorpions", "Kraftwerk", "Rammstein", "Tangerine Dream"],
+    "correct": 1,
+    "category": "Music",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which singer is widely known as the \"Queen of Soul\"?",
+    "options": ["Diana Ross", "Etta James", "Gladys Knight", "Aretha Franklin"],
+    "correct": 3,
+    "category": "Music",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which band released \"London Calling\" in 1979?",
+    "options": ["The Clash", "The Jam", "Sex Pistols", "The Police"],
+    "correct": 0,
+    "category": "Music",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In which US city did grunge music emerge in the mid-1980s?",
+    "options": ["Portland", "San Francisco", "Seattle", "Minneapolis"],
+    "correct": 2,
+    "category": "Music",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which pop artist designed the banana cover of \"The Velvet Underground & Nico\"?",
+    "options": ["Roy Lichtenstein", "Keith Haring", "David Hockney", "Andy Warhol"],
+    "correct": 3,
+    "category": "Music",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Scott Joplin, composer of \"The Entertainer\", is famous for which style of music?",
+    "options": ["Swing", "Ragtime", "Bebop", "Blues"],
+    "correct": 1,
+    "category": "Music",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which label released Elvis Presley's debut single, \"That's All Right\", in 1954?",
+    "options": ["Sun", "Stax", "Chess", "RCA Victor"],
+    "correct": 0,
+    "category": "Music",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which jazz style did Charlie Parker and Dizzy Gillespie develop in the 1940s?",
+    "options": ["Swing", "Cool jazz", "Bebop", "Free jazz"],
+    "correct": 2,
+    "category": "Music",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Trip hop is most closely linked with which English city?",
+    "options": ["Manchester", "Bristol", "Sheffield", "Liverpool"],
+    "correct": 1,
+    "category": "Music",
+    "difficulty": "hard"
+  },
+  {
+    "text": "In 1965, Bob Dylan caused controversy by playing an electric set at which event?",
+    "options": ["Monterey Pop Festival", "Woodstock Festival", "Isle of Wight Festival", "Newport Folk Festival"],
+    "correct": 3,
+    "category": "Music",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Fado is the traditional song style of which country?",
+    "options": ["Spain", "Italy", "Portugal", "Greece"],
+    "correct": 2,
+    "category": "Music",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Who composed the opera \"The Magic Flute\"?",
+    "options": ["Christoph Willibald Gluck", "Antonio Salieri", "Ludwig van Beethoven", "Wolfgang Amadeus Mozart"],
+    "correct": 3,
+    "category": "Music",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which musical sets the plot of Romeo and Juliet among rival New York gangs?",
+    "options": ["West Side Story", "Guys and Dolls", "Fiddler on the Roof", "Kiss Me, Kate"],
+    "correct": 0,
+    "category": "Music",
+    "difficulty": "easy"
+  },
+  {
+    "text": "The musical \"Mamma Mia!\" is built on the songs of which band?",
+    "options": ["Queen", "ABBA", "Bee Gees", "Boney M."],
+    "correct": 1,
+    "category": "Music",
+    "difficulty": "easy"
+  },
+  {
+    "text": "In which Puccini opera is the aria \"Nessun dorma\" sung?",
+    "options": ["Tosca", "La bohème", "Madama Butterfly", "Turandot"],
+    "correct": 3,
+    "category": "Music",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which French composer wrote the opera \"Carmen\"?",
+    "options": ["Georges Bizet", "Jules Massenet", "Charles Gounod", "Camille Saint-Saëns"],
+    "correct": 0,
+    "category": "Music",
+    "difficulty": "medium"
+  },
+  {
+    "text": "The musical \"Rent\" is loosely based on which opera?",
+    "options": ["Tosca", "La bohème", "Carmen", "Aida"],
+    "correct": 1,
+    "category": "Music",
+    "difficulty": "medium"
+  },
+  {
+    "text": "The musical \"Cabaret\" takes place in which city around 1930?",
+    "options": ["Vienna", "Paris", "Berlin", "Hamburg"],
+    "correct": 2,
+    "category": "Music",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Flamenco developed mainly in which region of Spain?",
+    "options": ["Catalonia", "Galicia", "Basque Country", "Andalusia"],
+    "correct": 3,
+    "category": "Music",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Gamelan, ensemble music built on gongs and metallophones, is a tradition of which country?",
+    "options": ["Indonesia", "Thailand", "Cambodia", "Philippines"],
+    "correct": 0,
+    "category": "Music",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which bandleader pioneered Afrobeat in the 1960s, mixing West African music with jazz and funk?",
+    "options": ["King Sunny Adé", "Fela Kuti", "Youssou N'Dour", "Hugh Masekela"],
+    "correct": 1,
+    "category": "Music",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which South Korean singer had the first YouTube video to pass one billion views, in 2012?",
+    "options": ["Rain", "BoA", "Psy", "G-Dragon"],
+    "correct": 2,
+    "category": "Music",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In Indian classical music, what is the name for the repeating rhythmic cycle?",
+    "options": ["Raga", "Gharana", "Alap", "Tala"],
+    "correct": 3,
+    "category": "Music",
+    "difficulty": "medium"
+  },
+  {
+    "text": "The \"Bridal Chorus\", often played as a bride walks in, comes from which Wagner opera?",
+    "options": ["Tannhäuser", "Lohengrin", "Parsifal", "Tristan und Isolde"],
+    "correct": 1,
+    "category": "Music",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Puccini's opera \"Madama Butterfly\" is set in which Japanese city?",
+    "options": ["Nagasaki", "Kyoto", "Osaka", "Kobe"],
+    "correct": 0,
+    "category": "Music",
+    "difficulty": "hard"
+  },
+  {
+    "text": "In which city was the musical \"Les Misérables\" first staged, in 1980?",
+    "options": ["London", "New York", "Paris", "Montreal"],
+    "correct": 2,
+    "category": "Music",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which Argentine composer created \"nuevo tango\", mixing tango with jazz and classical music?",
+    "options": ["Carlos Gardel", "Alberto Ginastera", "Osvaldo Pugliese", "Astor Piazzolla"],
+    "correct": 3,
+    "category": "Music",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Who composed the music of the bossa nova song \"The Girl from Ipanema\"?",
+    "options": ["Gilberto Gil", "João Gilberto", "Antônio Carlos Jobim", "Heitor Villa-Lobos"],
+    "correct": 2,
+    "category": "Music",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which art movement did the French writer André Breton launch with a manifesto in 1924?",
+    "options": ["Dada", "Surrealism", "Futurism", "Expressionism"],
+    "correct": 1,
+    "category": "Arts & Literature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which ancient marble sculpture in the Vatican Museums shows a Trojan priest and his two sons attacked by sea serpents?",
+    "options": ["Farnese Bull", "Dying Gaul", "Barberini Faun", "Laocoön Group"],
+    "correct": 3,
+    "category": "Arts & Literature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which sculptor made the \"Bird in Space\" series and the \"Endless Column\"?",
+    "options": ["Constantin Brâncuși", "Alberto Giacometti", "Barbara Hepworth", "Amedeo Modigliani"],
+    "correct": 0,
+    "category": "Arts & Literature",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which art movement did Kazimir Malevich found, known for works such as \"Black Square\"?",
+    "options": ["Constructivism", "Rayonism", "Suprematism", "Orphism"],
+    "correct": 2,
+    "category": "Arts & Literature",
+    "difficulty": "hard"
   }
 ]

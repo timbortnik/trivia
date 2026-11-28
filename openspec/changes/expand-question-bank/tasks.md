@@ -88,8 +88,10 @@
 
 - [x] 5.1 Wave 1: Computer Science and Science, up to their targets with the 25/50/25 split (D6). Append every verdict to the fact-check log, then commit and push the branch. Verify that the report shows both categories at or above target with no shipped question lacking a keep entry, and that `npm test` passes.
   Note (2026-11-28): 13 writers, each on one slice of a category, drafted 242 questions. One cross-writer duplicate (Königsberg) was removed before checking. 13 checkers kept 236 and dropped 5. Computer Science is at 157 of 150 and Science at 125 of 120. The longest-option rate across the bank went from 9% back to 23%. Cost: about 1.19M tokens for writing and 1.01M for checking, roughly 9.3k per accepted question.
-- [ ] 5.2 Wave 2: Geography, History, Arts & Literature. Same steps and checks as 5.1.
-- [ ] 5.3 Wave 3: Nature, Film & TV, Music. Same steps and checks as 5.1.
+- [x] 5.2 Wave 2: Geography, History, Arts & Literature. Same steps and checks as 5.1.
+- [x] 5.3 Wave 3: Nature, Film & TV, Music. Same steps and checks as 5.1.
+  Note on 5.2 (2026-11-28): 12 slice writers drafted 253 questions; 7 cross-writer duplicates were removed before checking. The checkers kept 239 and dropped 9. Six of the drops were capital questions dropped under a checker rule I worded badly ('capitals that moved', meaning recent moves). The same unchanged questions were then checked again with the rule as intended, and all 6 were kept; both verdicts are in the log. Arts & Literature ended 1 short, so a 4-question top-up was written and checked (4 kept). Totals: Geography 101, History 103, Arts & Literature 103.
+  Note on 5.3 (2026-11-28): 11 slice writers drafted 211 questions, plus one linked duplicate (Venice) removed before checking. 11 checkers kept 210 and dropped 0. Totals: Nature 83, Film & TV 83, Music 83.
 - [ ] 5.4 Wave 4: Sports, Design, Food & Drink. Same steps and checks as 5.1.
 - [ ] 5.5 Review the whole bank:
   - Settle every possible duplicate the report lists, keeping one of each real pair, and note the pairs judged distinct under this task.
