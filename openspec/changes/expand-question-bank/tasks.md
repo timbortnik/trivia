@@ -48,7 +48,7 @@
 
 ## 4. Pilot
 
-- [ ] 4.1 Re-check the existing 64 questions with checker agents (D6, D8):
+- [x] 4.1 Re-check the existing 64 questions with checker agents (D6, D8):
   - Rename "Technology" to "Computer Science", and give each question a difficulty.
   - Drop the ones that break the guidelines.
   - Write the result to `data/questions.json`, and append every verdict to `data/fact-checks.jsonl` (D7).
