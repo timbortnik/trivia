@@ -40,7 +40,7 @@
 
 ## 7. Integration
 
-- [ ] 7.1 Push to `main`. Verify that the CI run on GitHub passes every step (typecheck, tests, browser test) and that the log shows Chrome was found. Once Pages is enabled (`add-multiplayer-trivia` task 7.4), verify that the Pages workflow deploys `dist/client` and that Dependabot PRs #1–#4 are closed (by Dependabot, or by hand if it doesn't).
+- [x] 7.1 Push to `main`. Verify that the CI run on GitHub passes every step (typecheck, tests, browser test) and that the log shows Chrome was found. Once Pages is enabled (`add-multiplayer-trivia` task 7.4), verify that the Pages workflow deploys `dist/client` and that Dependabot PRs #1–#4 are closed (by Dependabot, or by hand if it doesn't).
 
 ## Workflow follow-up
 

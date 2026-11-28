@@ -56,16 +56,16 @@
 ## 7. Deployment
 
 - [ ] 7.1 Add `render.yaml`: web service, Node runtime, free plan, build `npm ci --include=dev && npm run build:server && npm prune --omit=dev`, start `node dist/server/index.js`, `healthCheckPath: /healthz`, auto-deploy on, and the build filter from `add-ci-and-typescript` D6. Verify Render accepts the Blueprint (task 7.5), and that a later push changing only `client/` doesn't trigger a Render deploy.
-- [ ] 7.2 Add `.github/workflows/pages.yml`: on pushes to `main` touching `client/**` or `shared/**` (plus manual runs), build the client and publish `dist/client/` with GitHub's official Pages actions (`add-ci-and-typescript` D7). Verify after the push in task 7.4 that the workflow run succeeds and the page loads.
+- [x] 7.2 Add `.github/workflows/pages.yml`: on pushes to `main` touching `client/**` or `shared/**` (plus manual runs), build the client and publish `dist/client/` with GitHub's official Pages actions (`add-ci-and-typescript` D7). Verify after the push in task 7.4 that the workflow run succeeds and the page loads.
 - [x] 7.3 Add `.github/dependabot.yml` with weekly updates for `npm` and `github-actions`. Verify GitHub lists Dependabot as enabled for the repository after the push.
-- [ ] 7.4 (You, in GitHub and DNS)
+- [x] 7.4 (You, in GitHub and DNS)
   - Add the `timbortnik` account to `gh` (`gh auth login`), and make sure git can push as that account.
   - Create the public repo `timbortnik/trivia` and push.
   - In the Pages settings, set the source to GitHub Actions and the custom domain to `trivia.bortnik.org`.
   - Add DNS `CNAME trivia → timbortnik.github.io`, then turn on Enforce HTTPS once it's offered.
 
   Verify that `https://trivia.bortnik.org` loads the page and shows the wake-up notice while the server isn't deployed yet.
-- [ ] 7.5 (You, in Render and DNS) Create the service from the Blueprint, add the custom domain `trivia-server.bortnik.org` and the DNS CNAME Render shows, and wait for TLS. Verify that `https://trivia-server.bortnik.org/healthz` returns `ok`, and that the build log shows a Node 24.x version (checks design D13).
+- [x] 7.5 (You, in Render and DNS) Create the service from the Blueprint, add the custom domain `trivia-server.bortnik.org` and the DNS CNAME Render shows, and wait for TLS. Verify that `https://trivia-server.bortnik.org/healthz` returns `ok`, and that the build log shows a Node 24.x version (checks design D13).
 - [ ] 7.6 Smoke test across networks:
   - One player on home Wi-Fi and one on mobile data play a full game at `https://trivia.bortnik.org`. Toggle Wi-Fi mid-question.
   - Repeat once after the server has been idle for more than 15 minutes.
