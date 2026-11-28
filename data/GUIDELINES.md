@@ -76,7 +76,7 @@ The targets add up to 1,000 questions: 251 easy, 500 medium and 249 hard.
 - **Length.** Question text is at most 120 characters, and each option at most 40 characters. Tests enforce both limits.
 - **One right answer.** Exactly one option is correct, and an expert wouldn't argue about it.
 - **Wrong options of the same kind.** All three wrong options are the same kind of thing as the answer: all cities, all years, or all composers. They should be plausible to a non-expert and clearly wrong to an expert.
-- **No giveaway option.** Keep options similar in length and detail, so the right one isn't the longest, most specific or most precise.
+- **No giveaway option.** Keep options similar in length and detail, so the right one isn't the longest, most specific or most precise. That cuts both ways: don't keep the right answer short on purpose either. Across many questions, the right answer should be the longest option about a quarter of the time.
 - **Options work in any order.** The game shuffles them. Never write "All of the above", "None of these", "Both A and B", or anything that refers to another option or a position. Tests enforce this.
 - **No negative questions.** The words "not" and "except" never appear in the question text. Tests enforce this.
 - **One thing at a time.** Ask one thing, with no trick wording, and don't put the answer, or a word from it, in the question.

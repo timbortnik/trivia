@@ -21,7 +21,8 @@ const QUESTIONS_FILE =
 const FACT_CHECKS_FILE =
   process.env.FACT_CHECKS_FILE ?? fileURLToPath(new URL('../../data/fact-checks.jsonl', import.meta.url));
 
-const LONGEST_OPTION_FLAG = 0.35;
+// The correct option should be the unique longest one about 25% of the time; flag either side.
+const LONGEST_OPTION_RANGE: readonly [number, number] = [0.15, 0.35];
 const SIMILARITY_FLAG = 0.5;
 const TOP = 10;
 const LIST_LIMIT = 30;
@@ -141,14 +142,22 @@ function printCounts(questions: Question[]): void {
 
 function printLongestOption(questions: Question[]): void {
   heading('Correct option is the longest');
-  const longest = questions.filter((q) => {
-    const answer = q.options[q.correct];
-    if (answer === undefined) return false;
-    return q.options.every((option, index) => index === q.correct || option.length < answer.length);
+  // Only questions with one option strictly longer than the rest say anything about bias.
+  const withLongest = questions.filter((q) => {
+    const max = Math.max(...q.options.map((option) => option.length));
+    return q.options.filter((option) => option.length === max).length === 1;
   });
-  const rate = questions.length === 0 ? 0 : longest.length / questions.length;
-  const flag = rate > LONGEST_OPTION_FLAG ? `  <- above ${percent(LONGEST_OPTION_FLAG)}` : '';
-  console.log(`${longest.length} of ${questions.length} (${percent(rate)}); random order gives about 25%${flag}\n`);
+  const correct = withLongest.filter((q) => {
+    const answer = q.options[q.correct];
+    return answer !== undefined && answer.length === Math.max(...q.options.map((option) => option.length));
+  });
+  const rate = withLongest.length === 0 ? 0 : correct.length / withLongest.length;
+  const [min, max] = LONGEST_OPTION_RANGE;
+  const flag = withLongest.length > 0 && (rate < min || rate > max) ? `  <- outside ${percent(min)}-${percent(max)}` : '';
+  console.log(
+    `${correct.length} of the ${withLongest.length} questions with a unique longest option (${percent(rate)}); ` +
+      `random order gives about 25%${flag}\n`,
+  );
 }
 
 function printDuplicates(questions: Question[]): void {

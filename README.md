@@ -88,7 +88,7 @@ The server checks the whole file at startup. If anything is wrong, it refuses to
 
 `npm run questions:report` prints a review report on the bank and the log. Its findings are for review only; the test suite does the pass/fail checks. It covers:
 - counts by category and difficulty against the targets, and the difficulty mix;
-- how often the correct option is the longest (random order gives about 25%);
+- how often the correct option is the longest one, among questions with a unique longest option (random order gives about 25%; below 15% or above 35% is flagged);
 - possible duplicates: questions with the same correct answer, or very similar wording;
 - the longest question texts and options, to check on a phone;
 - fact-check results per category, every dropped question with its reason, and any question in the bank without a passed check.

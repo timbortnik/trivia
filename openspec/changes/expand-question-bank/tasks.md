@@ -67,13 +67,22 @@
   - `npm run questions:report` lists no possible duplicate that hasn't been reviewed.
 
   Note (2026-11-28): 128 drafts from 11 writers, plus the skeleton question (now Nature) and the Vivaldi question (now Music) checked again as new questions. 126 kept, 4 dropped. The possible duplicates the report lists were reviewed and are all distinct facts: the capitals of Australia, Canada and Morocco; guacamole and hummus; 5 Olympic rings and 5 basketball players; 8 spider legs and 8 bits.
-- [ ] 4.4 Pilot review with you. Show:
+- [x] 4.4 Pilot review with you. Show:
   - The report.
   - The drop list.
   - The drop rate and measured cost.
   - 30 randomly sampled kept questions, with the random seed noted.
 
   Verify that you've decided to continue, adjust or stop, and that a note under this task records the decision and any changes to the guidelines, prompts or batch size. Update the design's Open Questions with the chosen batch size.
+
+  Decision (2026-11-28): **continue**, with these adjustments:
+  - **Longest option.** Writers are told the right answer should be the longest option about a quarter of the time. The report now flags a rate outside 15–35%, measured over questions with a unique longest option. The pilot came out at 3%, because writers overcorrected. The pilot questions stay, since each one is correct.
+  - **Difficulty.** Writer counts follow each category's remaining easy/medium/hard targets, so the overall mix lands on 25/50/25.
+  - **Batch sizes.** Checkers take batches of about 15. Writers each take one slice of a category's scope.
+  - **Audit.** Before scaling, a stricter auditor re-checks 30 kept pilot questions (seed 7).
+  - **Spot check.** No question was flagged in the 30-question sample (seed 20261128).
+
+  Measured cost per run: about 6.3k tokens per draft and about 6.1k per checked question; about 2.0M tokens for the pilot in total.
 
 ## 5. Scale to the targets (only if 4.4 says continue)
 
@@ -83,9 +92,9 @@
 - [ ] 5.4 Wave 4: Sports, Design, Food & Drink. Same steps and checks as 5.1.
 - [ ] 5.5 Review the whole bank:
   - Settle every possible duplicate the report lists, keeping one of each real pair, and note the pairs judged distinct under this task.
-  - If the longest-option rate is above 35%, send the worst offenders back to writers as new questions, which then get a new check.
+  - If the longest-option rate is outside 15–35%, send questions from the over-represented side back to writers as new questions, which then get a new check.
 
-  Verify that the report's longest-option rate is at most 35%, and that every listed pair was either removed or noted as distinct under this task.
+  Verify that the report's longest-option rate is within 15–35%, and that every listed pair was either removed or noted as distinct under this task.
 - [ ] 5.6 Add the target tests: at least 1,000 questions, the category targets and the difficulty mix (spec "Starter question set"). Replace the "at least 50" test. Verify that `npm test` passes, and that a fixture one question short of a category target fails.
 
 ## 6. Final checks and ship

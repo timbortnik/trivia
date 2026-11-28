@@ -71,7 +71,7 @@ The negative-wording test matches the whole words `not` and `except`, ignoring c
 ### D5. A report script for the judgement calls
 `tools/question-report.ts` builds to `dist/tools/` and runs with `npm run questions:report`. It adds `tools` to the root `tsconfig.json` `include`. It prints:
 - **Counts:** a category × difficulty table, against the targets.
-- **Longest-option giveaway:** how often the correct option is strictly the longest. Random order gives about 25%, and the report flags anything above 35%.
+- **Longest-option giveaway:** among questions with one option strictly longer than the rest, how often that option is the correct one. Random order gives about 25%. The report flags anything below 15% or above 35%, because either side teaches players a rule (changed after the pilot, which came out at 3%: writers had overcorrected).
 - **Possible duplicates:**
   - Pairs with the same correct answer text.
   - Pairs whose question texts overlap by 50% or more of their meaningful words (Jaccard similarity, after common words are removed).
@@ -173,4 +173,4 @@ The work happens on the branch `expand-question-bank`, pushed to `origin` as a b
 
 ## Open Questions
 
-- Batch size and wave parallelism: set after the pilot from measured cost (D8). This doesn't change the approach.
+- Batch size and wave parallelism: set after the pilot (D8). Checkers take batches of about 15 questions, which cost about 5.1k tokens per question against about 6.6k in batches of 8. Writers take one slice of a category's scope each, so parallel writers in the same category don't overlap.
