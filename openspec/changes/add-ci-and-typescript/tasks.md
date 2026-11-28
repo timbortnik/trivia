@@ -32,9 +32,9 @@
 
 ## 6. Deployment, CI and docs
 
-- [ ] 6.1 Update `render.yaml` as in D6. Verify by acting out the Render build in a fresh clone (`npm ci --include=dev && npm run build:server && npm prune --omit=dev`): `npm ls --all` then lists only `ws`, and `node dist/server/index.js` answers `ok` on `/healthz`.
-- [ ] 6.2 Rewrite `.github/workflows/pages.yml` as in D7. Verify that the YAML parses and that the steps match D7. The deploy itself is checked in 7.1.
-- [ ] 6.3 Add `.github/workflows/ci.yml` as in D8. Verify that the YAML parses and that the steps match D8. The first real run is checked in 7.1.
+- [x] 6.1 Update `render.yaml` as in D6. Verify by acting out the Render build in a fresh clone (`npm ci --include=dev && npm run build:server && npm prune --omit=dev`): `npm ls --all` then lists only `ws`, and `node dist/server/index.js` answers `ok` on `/healthz`.
+- [x] 6.2 Rewrite `.github/workflows/pages.yml` as in D7. Verify that the YAML parses and that the steps match D7. The deploy itself is checked in 7.1.
+- [x] 6.3 Add `.github/workflows/ci.yml` as in D8. Verify that the YAML parses and that the steps match D8. The first real run is checked in 7.1.
 - [ ] 6.4 Update `README.md`: layout, build-before-start, the scripts, the browser test with `CHROME_PATH`, and CI. Verify every command in it runs as written from a fresh clone.
 - [ ] 6.5 Bring `add-multiplayer-trivia` into line. In its `design.md`, note that the "no build step" goal and D12, D15 and D16 are replaced by this change. Update its tasks 7.1 and 7.2 to the new build and start commands. Verify with `openspec validate add-multiplayer-trivia --strict` and a search of that change for `node server/index.js` and `npm ci --omit=dev`, which should find nothing outside the notes.
 

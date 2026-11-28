@@ -6,10 +6,19 @@ Play at **https://trivia.bortnik.org**.
 
 ## How it works
 
-- **Page**: plain HTML, CSS and JavaScript in `public/`, served by GitHub Pages at `trivia.bortnik.org`.
-- **Game server**: one Node process in `server/` on Render's free plan at `trivia-server.bortnik.org`. It holds every room in memory and decides everything: phases, timers, scores.
+- **Page**: the browser client, served by GitHub Pages at `trivia.bortnik.org`.
+- **Game server**: one Node process on Render's free plan at `trivia-server.bortnik.org`. It holds every room in memory and decides everything: phases, timers, scores.
 - **Connection**: each browser opens one outgoing secure WebSocket to the server. That works from behind home routers and firewalls without any setup.
-- **Dependencies**: Node's standard library plus [`ws`](https://github.com/websockets/ws). No frameworks and no build step.
+- **Code**: TypeScript compiled with plain `tsc`, with no bundler and no frameworks. The only runtime dependency is [`ws`](https://github.com/websockets/ws).
+- **One shared contract**: client and server share the message types in `shared/protocol.ts`, so if they disagree about a message, the build fails.
+
+```
+server/    game server (Node)          → dist/server/
+client/    browser page (HTML, CSS, TS) → dist/client/   (what Pages serves)
+shared/    message types used by both (types only)
+test/      unit, network and end-to-end tests; test/browser/ has the Chrome test
+data/      questions.json
+```
 
 The full plan (requirements, design decisions, tasks) is in `openspec/`.
 
@@ -19,19 +28,32 @@ You need Node.js 22 or newer and Python 3 (used only to serve the page locally).
 
 ```sh
 npm install
+npm run build      # compile everything into dist/
 npm start          # game server on http://localhost:3000 (health check: /healthz)
-npm run client     # in a second terminal: the page on http://localhost:8080
+npm run client     # in a second terminal: builds the page and serves it on http://localhost:8080
 ```
+
+`npm start` runs whatever is in `dist/`, so run `npm run build` again after changing server code.
 
 Open http://localhost:8080 in two browser windows and play against yourself. When the page is opened from `localhost`, it connects to `ws://localhost:3000/ws`; otherwise it connects to the production server.
 
 ## Tests
 
 ```sh
-npm test
+npm run typecheck      # type-check server, client and tests
+npm test               # build, then run the unit, network and end-to-end tests
+npm run test:browser   # build, then play a game in headless Chrome
 ```
 
-The tests use Node's built-in test runner and cover the game rules with a fake clock, the network protocol, the question file checks, and an end-to-end game over real WebSockets.
+- `npm test` runs on Node's built-in test runner. It covers the game rules with a fake clock, the network protocol, the question file checks, and a whole game over real WebSockets.
+- `npm run test:browser` runs two players in headless Google Chrome against the real server. It checks the wake-up notice, joining by link, a full game, refreshing mid-question, a second tab, and a server restart.
+  - It needs `google-chrome` on your `PATH`, or set `CHROME_PATH=/path/to/chrome`.
+  - It uses port 3000, so stop `npm start` first.
+  - If it fails, it saves a screenshot of each page to `test-results/`.
+
+## Continuous integration
+
+`.github/workflows/ci.yml` runs on every push to `main` and every pull request: type check, `npm test`, then `npm run test:browser`. GitHub's Ubuntu runners include Chrome. If the browser test fails, its screenshots are attached to the run as the `test-results` artifact.
 
 ## Questions
 
@@ -51,30 +73,30 @@ Questions live in `data/questions.json`, an array of entries like this:
 - `category` is optional.
 - The file needs at least 10 questions; each game uses 10.
 
-The server checks the whole file at startup. If anything is wrong, it refuses to start and lists every problem by entry number. To test a different file, set `QUESTIONS_FILE=/path/to/file.json npm start`.
+The server checks the whole file at startup. If anything is wrong, it refuses to start and lists every problem by entry number. To try a different file, run `npm run build` and then `QUESTIONS_FILE=/path/to/file.json npm start`.
 
 ## Configuration
 
-- Limits and timings are in `server/config.js`: players per room, seconds per question, and so on.
+- Limits and timings are in `server/config.ts`: players per room, seconds per question, and so on.
 - The server listens on `PORT`, default 3000.
 
 ## Deployment
 
-Pushes to `main` deploy automatically: changes under `public/` go to Pages, and server changes go to Render.
+Pushes to `main` deploy automatically: client changes go to Pages, and server changes go to Render. Each side builds its own part.
 
 **Page (GitHub Pages)**, set up once:
 1. In the repository's Settings → Pages, set the source to **GitHub Actions** and the custom domain to `trivia.bortnik.org`.
 2. In DNS, add `CNAME trivia → timbortnik.github.io`.
 3. Once GitHub offers it, turn on **Enforce HTTPS**.
 
-`.github/workflows/pages.yml` publishes `public/` whenever it changes, or when run by hand from the Actions tab.
+`.github/workflows/pages.yml` runs `npm run build:client` and publishes `dist/client/`. It runs whenever `client/` or `shared/` changes, or by hand from the Actions tab.
 
 **Game server (Render)**, set up once:
 1. In Render, create a new Blueprint from this repository. It reads `render.yaml`: free plan, Node, health check on `/healthz`.
 2. In DNS, add the CNAME Render shows for `trivia-server.bortnik.org`, then wait for the TLS certificate.
 
-The build filter in `render.yaml` means a push that only changes the page doesn't restart the server, so games in progress aren't interrupted.
+Render installs the dev dependencies, runs `npm run build:server`, removes the dev dependencies again, and starts `node dist/server/index.js`. The build filter in `render.yaml` means a push that only changes the page doesn't restart the server, so games in progress aren't interrupted.
 
 **Cold starts:** Render's free plan puts the server to sleep after 15 minutes without players, and waking it takes about a minute. The page shows a "game server is starting" message meanwhile, so open the link a minute before you want to play.
 
-**Dependency updates:** Dependabot opens weekly pull requests for `ws` and the GitHub Actions used. Merging one redeploys automatically.
+**Dependency updates:** Dependabot opens weekly pull requests for npm packages and GitHub Actions. CI tests each one, and merging redeploys automatically.
