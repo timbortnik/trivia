@@ -383,5 +383,887 @@
     "correct": 0,
     "category": "Computer Science",
     "difficulty": "easy"
+  },
+  {
+    "text": "Who proposed the \"imitation game\" in a 1950 paper as a test of machine intelligence?",
+    "options": ["John von Neumann", "Alan Turing", "Claude Shannon", "Norbert Wiener"],
+    "correct": 1,
+    "category": "Computer Science",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which attack uses fake emails to trick people into giving away their passwords?",
+    "options": ["Spamming", "Sniffing", "Phishing", "Keylogging"],
+    "correct": 2,
+    "category": "Computer Science",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which standard language is used to query and manage data in relational databases?",
+    "options": ["SQL", "CSS", "XML", "UML"],
+    "correct": 0,
+    "category": "Computer Science",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which data structure removes items in \"last in, first out\" order?",
+    "options": ["Stack", "Queue", "Heap", "Hash table"],
+    "correct": 0,
+    "category": "Computer Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which algorithm finds the shortest paths from one node in a graph with non-negative edge weights?",
+    "options": ["Prim's algorithm", "Kruskal's algorithm", "Dijkstra's algorithm", "Kosaraju's algorithm"],
+    "correct": 2,
+    "category": "Computer Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which famous problem asks whether every problem whose answer is quick to check is also quick to solve?",
+    "options": ["Halting problem", "P versus NP", "Riemann hypothesis", "Travelling salesman"],
+    "correct": 1,
+    "category": "Computer Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which port number does HTTPS use by default?",
+    "options": ["80", "8080", "22", "443"],
+    "correct": 3,
+    "category": "Computer Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "What is it called when two processes each wait for a resource the other holds, so neither can continue?",
+    "options": ["Deadlock", "Race condition", "Starvation", "Thrashing"],
+    "correct": 0,
+    "category": "Computer Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which programming language did Brendan Eich create at Netscape in 1995?",
+    "options": ["TypeScript", "CoffeeScript", "ActionScript", "JavaScript"],
+    "correct": 3,
+    "category": "Computer Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In database transactions, what does the \"A\" in ACID stand for?",
+    "options": ["Availability", "Atomicity", "Accuracy", "Authorization"],
+    "correct": 1,
+    "category": "Computer Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which type of cryptography uses a pair of keys, one public and one private?",
+    "options": ["Symmetric", "Substitution", "Asymmetric", "Transposition"],
+    "correct": 2,
+    "category": "Computer Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Moore's law describes the doubling, about every two years, of what?",
+    "options": ["Processor clock speed", "Hard disk capacity", "Transistors on a chip", "Network bandwidth"],
+    "correct": 2,
+    "category": "Computer Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Who developed the quicksort algorithm in 1959?",
+    "options": ["Donald Knuth", "Tony Hoare", "John von Neumann", "Edsger Dijkstra"],
+    "correct": 1,
+    "category": "Computer Science",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which self-balancing binary search tree, published in 1962, is named after its two Soviet inventors?",
+    "options": ["Red-black tree", "Splay tree", "B-tree", "AVL tree"],
+    "correct": 3,
+    "category": "Computer Science",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which logician introduced the lambda calculus in the 1930s?",
+    "options": ["Alonzo Church", "Haskell Curry", "Kurt Gödel", "Stephen Kleene"],
+    "correct": 0,
+    "category": "Computer Science",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which programming language was developed at IBM in the 1950s by a team led by John Backus?",
+    "options": ["COBOL", "Lisp", "Fortran", "Smalltalk"],
+    "correct": 2,
+    "category": "Computer Science",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which routing protocol exchanges routes between the autonomous systems that make up the internet?",
+    "options": ["OSPF", "BGP", "RIP", "IS-IS"],
+    "correct": 1,
+    "category": "Computer Science",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which computer scientist invented the relational model for databases while working at IBM?",
+    "options": ["Charles Bachman", "Peter Chen", "Donald Chamberlin", "Edgar F. Codd"],
+    "correct": 3,
+    "category": "Computer Science",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Who developed the general theory of relativity?",
+    "options": ["Isaac Newton", "Albert Einstein", "Stephen Hawking", "Galileo Galilei"],
+    "correct": 1,
+    "category": "Science",
+    "difficulty": "easy"
+  },
+  {
+    "text": "In flat (Euclidean) geometry, the interior angles of a triangle add up to how many degrees?",
+    "options": ["90", "360", "180", "270"],
+    "correct": 2,
+    "category": "Science",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which gas makes up most of Earth's atmosphere?",
+    "options": ["Oxygen", "Argon", "Hydrogen", "Nitrogen"],
+    "correct": 3,
+    "category": "Science",
+    "difficulty": "easy"
+  },
+  {
+    "text": "In DNA, which base pairs with adenine?",
+    "options": ["Thymine", "Guanine", "Cytosine", "Uracil"],
+    "correct": 0,
+    "category": "Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "What was the name of the first artificial satellite, launched into orbit in 1957?",
+    "options": ["Explorer 1", "Vostok 1", "Sputnik 1", "Luna 1"],
+    "correct": 2,
+    "category": "Science",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which chemist published a periodic table in 1869 that left gaps for undiscovered elements?",
+    "options": ["John Dalton", "Robert Bunsen", "Antoine Lavoisier", "Dmitri Mendeleev"],
+    "correct": 3,
+    "category": "Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "To three decimal places, what is the value of the mathematical constant e?",
+    "options": ["3.142", "2.718", "1.618", "1.414"],
+    "correct": 1,
+    "category": "Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which scientist formalized the two-part Latin naming system for species, as in Homo sapiens?",
+    "options": ["Carl Linnaeus", "Charles Darwin", "Gregor Mendel", "Georges Cuvier"],
+    "correct": 0,
+    "category": "Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "What is the boundary around a black hole called, inside which even light can never escape?",
+    "options": ["Photon sphere", "Ergosphere", "Accretion disk", "Event horizon"],
+    "correct": 3,
+    "category": "Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "What type of galaxy is the Milky Way?",
+    "options": ["Giant elliptical", "Barred spiral", "Dwarf irregular", "Lenticular"],
+    "correct": 1,
+    "category": "Science",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which mathematician proved Fermat's Last Theorem in the 1990s?",
+    "options": ["Grigori Perelman", "Terence Tao", "Andrew Wiles", "Paul Erdős"],
+    "correct": 2,
+    "category": "Science",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which physicist first proposed the neutrino, in 1930, to explain beta decay?",
+    "options": ["Wolfgang Pauli", "Enrico Fermi", "Werner Heisenberg", "Paul Dirac"],
+    "correct": 0,
+    "category": "Science",
+    "difficulty": "hard"
+  },
+  {
+    "text": "On the Pauling scale, which element has the highest electronegativity?",
+    "options": ["Fluorine", "Oxygen", "Chlorine", "Nitrogen"],
+    "correct": 0,
+    "category": "Science",
+    "difficulty": "hard"
+  },
+  {
+    "text": "What is the maximum mass of a stable white dwarf star, known as the Chandrasekhar limit?",
+    "options": ["About 0.6 solar masses", "About 1.4 solar masses", "About 3.0 solar masses", "About 8.0 solar masses"],
+    "correct": 1,
+    "category": "Science",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which line on a map marks 0° latitude?",
+    "options": ["Prime Meridian", "Equator", "Tropic of Cancer", "Arctic Circle"],
+    "correct": 1,
+    "category": "Geography",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which mountain range runs along the western side of South America?",
+    "options": ["Rockies", "Alps", "Urals", "Andes"],
+    "correct": 3,
+    "category": "Geography",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which artificial waterway links the Mediterranean Sea and the Red Sea?",
+    "options": ["Suez Canal", "Panama Canal", "Kiel Canal", "Corinth Canal"],
+    "correct": 0,
+    "category": "Geography",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which map projection, published in 1569, shows lines of constant compass bearing as straight lines?",
+    "options": ["Robinson", "Gall–Peters", "Mercator", "Winkel tripel"],
+    "correct": 2,
+    "category": "Geography",
+    "difficulty": "medium"
+  },
+  {
+    "text": "The Matterhorn sits on the border between Switzerland and which other country?",
+    "options": ["France", "Italy", "Austria", "Germany"],
+    "correct": 1,
+    "category": "Geography",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Most of the Atacama Desert lies in which country?",
+    "options": ["Chile", "Peru", "Argentina", "Bolivia"],
+    "correct": 0,
+    "category": "Geography",
+    "difficulty": "medium"
+  },
+  {
+    "text": "What name is given to the periodic warming of surface waters in the central and eastern tropical Pacific?",
+    "options": ["La Niña", "Monsoon", "Jet stream", "El Niño"],
+    "correct": 3,
+    "category": "Geography",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which Caribbean island is shared by Haiti and the Dominican Republic?",
+    "options": ["Puerto Rico", "Trinidad", "Hispaniola", "Martinique"],
+    "correct": 2,
+    "category": "Geography",
+    "difficulty": "medium"
+  },
+  {
+    "text": "What is the capital city of Morocco?",
+    "options": ["Casablanca", "Rabat", "Marrakesh", "Fez"],
+    "correct": 1,
+    "category": "Geography",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Who devised the climate classification that labels zones with codes such as Af and BWh?",
+    "options": ["Alexander von Humboldt", "Francis Beaufort", "Charles Thornthwaite", "Wladimir Köppen"],
+    "correct": 3,
+    "category": "Geography",
+    "difficulty": "hard"
+  },
+  {
+    "text": "What is the capital city of Burkina Faso?",
+    "options": ["Ouagadougou", "Bobo-Dioulasso", "Bamako", "Niamey"],
+    "correct": 0,
+    "category": "Geography",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which North Atlantic body of water is bounded entirely by ocean currents rather than by land?",
+    "options": ["Labrador Sea", "Norwegian Sea", "Sargasso Sea", "Caribbean Sea"],
+    "correct": 2,
+    "category": "Geography",
+    "difficulty": "hard"
+  },
+  {
+    "text": "In which country is the Okavango Delta?",
+    "options": ["Botswana", "Namibia", "Zimbabwe", "Angola"],
+    "correct": 0,
+    "category": "Geography",
+    "difficulty": "hard"
+  },
+  {
+    "text": "In which year did Christopher Columbus first reach the Americas?",
+    "options": ["1488", "1498", "1492", "1502"],
+    "correct": 2,
+    "category": "History",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Who invented a printing press with movable type in Europe around 1440?",
+    "options": ["William Caxton", "Aldus Manutius", "Christophe Plantin", "Johannes Gutenberg"],
+    "correct": 3,
+    "category": "History",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Who became the first human to travel into space, in April 1961?",
+    "options": ["Alan Shepard", "Yuri Gagarin", "John Glenn", "Gherman Titov"],
+    "correct": 1,
+    "category": "History",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which ancient people developed cuneiform, one of the earliest writing systems?",
+    "options": ["Egyptians", "Phoenicians", "Minoans", "Sumerians"],
+    "correct": 3,
+    "category": "History",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Who became the first emperor of a unified China in 221 BC?",
+    "options": ["Liu Bang", "Qin Shi Huang", "Kublai Khan", "Emperor Wu of Han"],
+    "correct": 1,
+    "category": "History",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which empire captured Constantinople in 1453?",
+    "options": ["Seljuk Empire", "Mongol Empire", "Ottoman Empire", "Safavid Empire"],
+    "correct": 2,
+    "category": "History",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Who led the first expedition to reach the South Pole, in December 1911?",
+    "options": ["Roald Amundsen", "Robert Falcon Scott", "Ernest Shackleton", "Fridtjof Nansen"],
+    "correct": 0,
+    "category": "History",
+    "difficulty": "medium"
+  },
+  {
+    "text": "On which ship did Charles Darwin sail around the world from 1831 to 1836?",
+    "options": ["HMS Endeavour", "HMS Bounty", "HMS Challenger", "HMS Beagle"],
+    "correct": 3,
+    "category": "History",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In which city was the Charter of the United Nations signed in June 1945?",
+    "options": ["Geneva", "San Francisco", "New York City", "Washington, D.C."],
+    "correct": 1,
+    "category": "History",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which Mauryan emperor had his edicts carved on rocks and pillars across the Indian subcontinent?",
+    "options": ["Chandragupta", "Bindusara", "Ashoka", "Kanishka"],
+    "correct": 2,
+    "category": "History",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which ruler of the Mali Empire made a famous pilgrimage to Mecca in 1324?",
+    "options": ["Mansa Musa", "Sundiata Keita", "Sonni Ali", "Askia Muhammad"],
+    "correct": 0,
+    "category": "History",
+    "difficulty": "hard"
+  },
+  {
+    "text": "In which year did the Suez Canal open to shipping?",
+    "options": ["1859", "1879", "1889", "1869"],
+    "correct": 3,
+    "category": "History",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Who wrote the novel \"Don Quixote\"?",
+    "options": ["Gabriel García Márquez", "Federico García Lorca", "Miguel de Cervantes", "Jorge Luis Borges"],
+    "correct": 2,
+    "category": "Arts & Literature",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Who painted \"The Persistence of Memory\", known for its melting clocks?",
+    "options": ["Salvador Dalí", "René Magritte", "Max Ernst", "Joan Miró"],
+    "correct": 0,
+    "category": "Arts & Literature",
+    "difficulty": "easy"
+  },
+  {
+    "text": "In Norse mythology, which god wields the hammer Mjölnir?",
+    "options": ["Odin", "Loki", "Tyr", "Thor"],
+    "correct": 3,
+    "category": "Arts & Literature",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Who sculpted \"The Thinker\"?",
+    "options": ["Antonio Canova", "Auguste Rodin", "Edgar Degas", "Aristide Maillol"],
+    "correct": 1,
+    "category": "Arts & Literature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In Dante's \"Inferno\", which ancient poet guides Dante through Hell?",
+    "options": ["Homer", "Ovid", "Horace", "Virgil"],
+    "correct": 3,
+    "category": "Arts & Literature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Who wrote the play \"Waiting for Godot\"?",
+    "options": ["Samuel Beckett", "Eugène Ionesco", "Harold Pinter", "Jean-Paul Sartre"],
+    "correct": 0,
+    "category": "Arts & Literature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which art movement did Pablo Picasso and Georges Braque pioneer together in Paris?",
+    "options": ["Fauvism", "Futurism", "Cubism", "Surrealism"],
+    "correct": 2,
+    "category": "Arts & Literature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which Dutch painter created \"The Night Watch\"?",
+    "options": ["Vermeer", "Rembrandt", "Frans Hals", "Jan Steen"],
+    "correct": 1,
+    "category": "Arts & Literature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which ancient Greek playwright wrote the tragedy \"Oedipus Rex\"?",
+    "options": ["Euripides", "Aeschylus", "Aristophanes", "Sophocles"],
+    "correct": 3,
+    "category": "Arts & Literature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Who wrote \"The Tale of Genji\", the Japanese classic from the early 11th century?",
+    "options": ["Murasaki Shikibu", "Sei Shōnagon", "Matsuo Bashō", "Yasunari Kawabata"],
+    "correct": 0,
+    "category": "Arts & Literature",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which painter completed the Ghent Altarpiece in 1432?",
+    "options": ["Hans Memling", "Hieronymus Bosch", "Jan van Eyck", "Pieter Bruegel"],
+    "correct": 2,
+    "category": "Arts & Literature",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which sculptor created \"The Ecstasy of Saint Teresa\" for a church in Rome?",
+    "options": ["Antonio Canova", "Gian Lorenzo Bernini", "Benvenuto Cellini", "Michelangelo Buonarroti"],
+    "correct": 1,
+    "category": "Arts & Literature",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Who was the mother of Zeus in Greek mythology?",
+    "options": ["Gaia", "Hera", "Rhea", "Leto"],
+    "correct": 2,
+    "category": "Arts & Literature",
+    "difficulty": "hard"
+  },
+  {
+    "text": "What is the longest bone in the human body?",
+    "options": ["Tibia", "Humerus", "Femur", "Fibula"],
+    "correct": 2,
+    "category": "Nature",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Honeybees make honey mainly from which substance that they collect from flowers?",
+    "options": ["Nectar", "Pollen", "Sap", "Resin"],
+    "correct": 0,
+    "category": "Nature",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which part of a flower produces pollen?",
+    "options": ["Stigma", "Anther", "Ovary", "Sepal"],
+    "correct": 1,
+    "category": "Nature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which organ of the human body produces bile?",
+    "options": ["Gallbladder", "Pancreas", "Stomach", "Liver"],
+    "correct": 3,
+    "category": "Nature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Sea otters protect kelp forests by eating large numbers of which animal?",
+    "options": ["Sea urchins", "Jellyfish", "Sardines", "Sea anemones"],
+    "correct": 0,
+    "category": "Nature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "How many compartments does the stomach of a cow have?",
+    "options": ["2", "3", "4", "6"],
+    "correct": 2,
+    "category": "Nature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "What color is the skin under a polar bear's fur?",
+    "options": ["White", "Black", "Pink", "Gray"],
+    "correct": 1,
+    "category": "Nature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which horseshoe-shaped bone in the neck supports the tongue and touches no other bone?",
+    "options": ["Atlas", "Axis", "Vomer", "Hyoid"],
+    "correct": 3,
+    "category": "Nature",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which plant hormone is a gas that triggers fruit to ripen?",
+    "options": ["Ethylene", "Auxin", "Gibberellin", "Cytokinin"],
+    "correct": 0,
+    "category": "Nature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Sea cucumbers and starfish belong to which animal phylum?",
+    "options": ["Mollusks", "Cnidarians", "Echinoderms", "Arthropods"],
+    "correct": 2,
+    "category": "Nature",
+    "difficulty": "hard"
+  },
+  {
+    "text": "How many bones are in a typical adult human skeleton?",
+    "options": ["206", "186", "226", "246"],
+    "correct": 0,
+    "category": "Nature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Who directed the 1975 thriller \"Jaws\"?",
+    "options": ["Martin Scorsese", "Steven Spielberg", "George Lucas", "James Cameron"],
+    "correct": 1,
+    "category": "Film & TV",
+    "difficulty": "easy"
+  },
+  {
+    "text": "In which fictional town does the family in the animated series \"The Simpsons\" live?",
+    "options": ["Shelbyville", "Quahog", "Hill Valley", "Springfield"],
+    "correct": 3,
+    "category": "Film & TV",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which Japanese animation studio made \"My Neighbor Totoro\" and \"Spirited Away\"?",
+    "options": ["Studio Ghibli", "Toei Animation", "Kyoto Animation", "Production I.G"],
+    "correct": 0,
+    "category": "Film & TV",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In the film \"2001: A Space Odyssey\", what is the name of the spaceship's computer?",
+    "options": ["Skynet", "Colossus", "HAL 9000", "Mother"],
+    "correct": 2,
+    "category": "Film & TV",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which animation technique involves tracing over live-action film footage, frame by frame?",
+    "options": ["Stop motion", "Rotoscoping", "Pixilation", "Cel shading"],
+    "correct": 1,
+    "category": "Film & TV",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which 1960 Federico Fellini film has a famous scene in Rome's Trevi Fountain?",
+    "options": ["La Strada", "Amarcord", "Nights of Cabiria", "La Dolce Vita"],
+    "correct": 3,
+    "category": "Film & TV",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In the sitcom \"Friends\", what is the name of the coffee shop where the six main characters often meet?",
+    "options": ["Central Perk", "Café Nervosa", "Monk's Café", "MacLaren's"],
+    "correct": 0,
+    "category": "Film & TV",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which Indian director made the \"Apu Trilogy\", which begins with \"Pather Panchali\" (1955)?",
+    "options": ["Ritwik Ghatak", "Mrinal Sen", "Satyajit Ray", "Guru Dutt"],
+    "correct": 2,
+    "category": "Film & TV",
+    "difficulty": "hard"
+  },
+  {
+    "text": "The dolly zoom camera effect is also named after which Alfred Hitchcock film?",
+    "options": ["Psycho", "Vertigo", "The Birds", "Notorious"],
+    "correct": 1,
+    "category": "Film & TV",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Who directed the 1925 Soviet silent film \"Battleship Potemkin\"?",
+    "options": ["Vsevolod Pudovkin", "Dziga Vertov", "Andrei Tarkovsky", "Sergei Eisenstein"],
+    "correct": 3,
+    "category": "Film & TV",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which band released the album \"Abbey Road\" in 1969?",
+    "options": ["The Rolling Stones", "The Who", "The Beatles", "The Kinks"],
+    "correct": 2,
+    "category": "Music",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which composer wrote the piano sonata nicknamed \"Moonlight\"?",
+    "options": ["Frédéric Chopin", "Ludwig van Beethoven", "Claude Debussy", "Wolfgang Amadeus Mozart"],
+    "correct": 1,
+    "category": "Music",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Who composed the music for the ballet \"Swan Lake\"?",
+    "options": ["Sergei Prokofiev", "Igor Stravinsky", "Sergei Rachmaninoff", "Pyotr Tchaikovsky"],
+    "correct": 3,
+    "category": "Music",
+    "difficulty": "medium"
+  },
+  {
+    "text": "To which family of instruments does the saxophone belong?",
+    "options": ["Woodwind", "Brass", "Percussion", "Strings"],
+    "correct": 0,
+    "category": "Music",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In Western music, how many semitones make up one octave?",
+    "options": ["7", "8", "12", "10"],
+    "correct": 2,
+    "category": "Music",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In Western art music, which era came between the Baroque and the Romantic eras?",
+    "options": ["Renaissance", "Classical", "Medieval", "Impressionist"],
+    "correct": 1,
+    "category": "Music",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which band released the album \"The Dark Side of the Moon\" in 1973?",
+    "options": ["Led Zeppelin", "Deep Purple", "Black Sabbath", "Pink Floyd"],
+    "correct": 3,
+    "category": "Music",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which English composer wrote the orchestral suite \"The Planets\"?",
+    "options": ["Gustav Holst", "Edward Elgar", "Benjamin Britten", "Frederick Delius"],
+    "correct": 0,
+    "category": "Music",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which jazz trumpeter released the 1959 album \"Kind of Blue\"?",
+    "options": ["Louis Armstrong", "Dizzy Gillespie", "Miles Davis", "Chet Baker"],
+    "correct": 2,
+    "category": "Music",
+    "difficulty": "hard"
+  },
+  {
+    "text": "How many sharps are in the key signature of D major?",
+    "options": ["1", "2", "3", "4"],
+    "correct": 1,
+    "category": "Music",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which composer wrote the set of violin concertos known as \"The Four Seasons\"?",
+    "options": ["Antonio Vivaldi", "Johann Sebastian Bach", "Wolfgang Amadeus Mozart", "George Frideric Handel"],
+    "correct": 0,
+    "category": "Music",
+    "difficulty": "easy"
+  },
+  {
+    "text": "In chess, which piece moves in an L shape?",
+    "options": ["Bishop", "Knight", "Rook", "King"],
+    "correct": 1,
+    "category": "Sports",
+    "difficulty": "easy"
+  },
+  {
+    "text": "In basketball, how many players from each team are on the court at one time?",
+    "options": ["6", "4", "7", "5"],
+    "correct": 3,
+    "category": "Sports",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which country hosted the first FIFA World Cup, in 1930?",
+    "options": ["Brazil", "Italy", "Uruguay", "Argentina"],
+    "correct": 2,
+    "category": "Sports",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In an individual medley swimming race, which stroke is swum first?",
+    "options": ["Butterfly", "Backstroke", "Breaststroke", "Freestyle"],
+    "correct": 0,
+    "category": "Sports",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which gymnast was the first to score a perfect 10 at the Olympic Games, in 1976?",
+    "options": ["Olga Korbut", "Věra Čáslavská", "Nellie Kim", "Nadia Comăneci"],
+    "correct": 3,
+    "category": "Sports",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which tennis Grand Slam tournament was first held in 1877?",
+    "options": ["Wimbledon", "US Open", "French Open", "Australian Open"],
+    "correct": 0,
+    "category": "Sports",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Who set a long jump world record of 8.90 m at the 1968 Olympics in Mexico City?",
+    "options": ["Carl Lewis", "Jesse Owens", "Bob Beamon", "Mike Powell"],
+    "correct": 2,
+    "category": "Sports",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Where were the first Winter Olympic Games held, in 1924?",
+    "options": ["St. Moritz", "Chamonix", "Lake Placid", "Innsbruck"],
+    "correct": 1,
+    "category": "Sports",
+    "difficulty": "hard"
+  },
+  {
+    "text": "In which year was the first Tour de France held?",
+    "options": ["1891", "1919", "1927", "1903"],
+    "correct": 3,
+    "category": "Sports",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which architect is famous for designing the Sagrada Família basilica in Barcelona?",
+    "options": ["Santiago Calatrava", "Antoni Gaudí", "Le Corbusier", "Frank Gehry"],
+    "correct": 1,
+    "category": "Design",
+    "difficulty": "easy"
+  },
+  {
+    "text": "What is the name for the small strokes attached to the ends of letters in typefaces like Times New Roman?",
+    "options": ["Ascenders", "Ligatures", "Serifs", "Counters"],
+    "correct": 2,
+    "category": "Design",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which UX law says that the time it takes to make a decision rises with the number of choices?",
+    "options": ["Fitts's law", "Miller's law", "Jakob's law", "Hick's law"],
+    "correct": 3,
+    "category": "Design",
+    "difficulty": "medium"
+  },
+  {
+    "text": "The industrial designer Dieter Rams is best known for his decades of work at which German company?",
+    "options": ["Braun", "Siemens", "Bosch", "Miele"],
+    "correct": 0,
+    "category": "Design",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which architect designed the glass pyramid at the entrance of the Louvre in Paris?",
+    "options": ["Norman Foster", "Renzo Piano", "I. M. Pei", "Jean Nouvel"],
+    "correct": 2,
+    "category": "Design",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In additive color mixing, what color do red and green light make when mixed at full intensity?",
+    "options": ["Brown", "Yellow", "Magenta", "Cyan"],
+    "correct": 1,
+    "category": "Design",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which graphic designer created the famous \"I Love New York\" logo?",
+    "options": ["Milton Glaser", "Paul Rand", "Saul Bass", "Massimo Vignelli"],
+    "correct": 0,
+    "category": "Design",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which typeface did the German designer Paul Renner release in 1927?",
+    "options": ["Helvetica", "Gill Sans", "Avenir", "Futura"],
+    "correct": 3,
+    "category": "Design",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Kimchi, a side dish of salted and fermented vegetables, is traditional in which cuisine?",
+    "options": ["Japanese", "Korean", "Chinese", "Vietnamese"],
+    "correct": 1,
+    "category": "Food & Drink",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Tofu is made by pressing the curds of which kind of milk?",
+    "options": ["Coconut milk", "Rice milk", "Almond milk", "Soy milk"],
+    "correct": 3,
+    "category": "Food & Drink",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Earl Grey tea is flavored with oil from the peel of which citrus fruit?",
+    "options": ["Yuzu", "Grapefruit", "Bergamot", "Kumquat"],
+    "correct": 2,
+    "category": "Food & Drink",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which coffee drink is made by diluting a shot of espresso with hot water?",
+    "options": ["Ristretto", "Cortado", "Macchiato", "Americano"],
+    "correct": 3,
+    "category": "Food & Drink",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which French mother sauce is made by thickening milk with a white roux?",
+    "options": ["Velouté", "Béchamel", "Hollandaise", "Espagnole"],
+    "correct": 1,
+    "category": "Food & Drink",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which Japanese scientist named the taste umami in 1908, after tracing it to glutamate in kombu seaweed?",
+    "options": ["Jokichi Takamine", "Hideyo Noguchi", "Kikunae Ikeda", "Hantaro Nagaoka"],
+    "correct": 2,
+    "category": "Food & Drink",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which spice is made from the lacy red covering that surrounds the nutmeg seed?",
+    "options": ["Mace", "Sumac", "Clove", "Anise"],
+    "correct": 0,
+    "category": "Food & Drink",
+    "difficulty": "hard"
   }
 ]

@@ -61,10 +61,12 @@
   - No negative wording.
 
   Verify that `npm test` passes on the real file, and that each fixture fails its rule.
-- [ ] 4.3 Write the 100 pilot questions in the D8 split with writer agents, check them with checker agents, and merge the kept ones (D6). Append every verdict to the fact-check log. Verify:
+- [x] 4.3 Write the 100 pilot questions in the D8 split with writer agents, check them with checker agents, and merge the kept ones (D6). Append every verdict to the fact-check log. Verify:
   - The report shows kept and dropped per category with reasons, and no shipped question without a keep entry.
   - `npm test` passes.
   - `npm run questions:report` lists no possible duplicate that hasn't been reviewed.
+
+  Note (2026-11-28): 128 drafts from 11 writers, plus the skeleton question (now Nature) and the Vivaldi question (now Music) checked again as new questions. 126 kept, 4 dropped. The possible duplicates the report lists were reviewed and are all distinct facts: the capitals of Australia, Canada and Morocco; guacamole and hummus; 5 Olympic rings and 5 basketball players; 8 spider legs and 8 bits.
 - [ ] 4.4 Pilot review with you. Show:
   - The report.
   - The drop list.
