@@ -57,7 +57,7 @@
 
 - [ ] 7.1 Add `render.yaml`: web service, Node runtime, free plan, build `npm ci --omit=dev`, start `node server/index.js`, `healthCheckPath: /healthz`, auto-deploy on, and the build filter from design D16. Verify Render accepts the Blueprint (task 7.5), and that a later push changing only `public/` doesn't trigger a Render deploy.
 - [ ] 7.2 Add `.github/workflows/pages.yml`: on pushes to `main` touching `public/**` (plus manual runs), publish `public/` with GitHub's official Pages actions. Verify after the push in task 7.4 that the workflow run succeeds and the page loads.
-- [ ] 7.3 Add `.github/dependabot.yml` with weekly updates for `npm` and `github-actions`. Verify GitHub lists Dependabot as enabled for the repository after the push.
+- [x] 7.3 Add `.github/dependabot.yml` with weekly updates for `npm` and `github-actions`. Verify GitHub lists Dependabot as enabled for the repository after the push.
 - [ ] 7.4 (You, in GitHub and DNS)
   - Add the `timbortnik` account to `gh` (`gh auth login`), and make sure git can push as that account.
   - Create the public repo `timbortnik/trivia` and push.
