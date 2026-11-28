@@ -3,7 +3,7 @@
 ## 1. Branch and guidelines
 
 - [x] 1.1 Create the branch `expand-question-bank` from `main`, push it to `origin`, and add `data/staging/` to `.gitignore` (design D6, D9). Verify that `git check-ignore data/staging/x.json` prints the path and that `git status` is clean after committing.
-- [ ] 1.2 Write `data/GUIDELINES.md` (D1). It covers:
+- [x] 1.2 Write `data/GUIDELINES.md` (D1). It covers:
   - **Audience:** international graduates; plain English with no idioms or wordplay.
   - **Difficulty:** definitions with one example each.
   - **Categories:** the 11 categories with their scope, targets and 25/50/25 split.
