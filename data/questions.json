@@ -1,0 +1,386 @@
+[
+  {
+    "text": "What is the chemical symbol for gold?",
+    "options": ["Ag", "Au", "Pt", "Gd"],
+    "correct": 1,
+    "category": "Science"
+  },
+  {
+    "text": "Which gas do plants take in from the air for photosynthesis?",
+    "options": ["Oxygen", "Nitrogen", "Hydrogen", "Carbon dioxide"],
+    "correct": 3,
+    "category": "Science"
+  },
+  {
+    "text": "How many bones are in a typical adult human skeleton?",
+    "options": ["206", "186", "226", "246"],
+    "correct": 0,
+    "category": "Science"
+  },
+  {
+    "text": "Which planet is known as the Red Planet?",
+    "options": ["Venus", "Jupiter", "Mars", "Mercury"],
+    "correct": 2,
+    "category": "Science"
+  },
+  {
+    "text": "Which chemical element has the atomic number 1?",
+    "options": ["Helium", "Oxygen", "Hydrogen", "Carbon"],
+    "correct": 2,
+    "category": "Science"
+  },
+  {
+    "text": "Which is the largest planet in our Solar System?",
+    "options": ["Jupiter", "Saturn", "Neptune", "Uranus"],
+    "correct": 0,
+    "category": "Science"
+  },
+  {
+    "text": "Approximately how fast does light travel in a vacuum?",
+    "options": ["3,000 km per second", "30,000 km per second", "3,000,000 km per second", "300,000 km per second"],
+    "correct": 3,
+    "category": "Science"
+  },
+  {
+    "text": "Which of these particles has a negative electric charge?",
+    "options": ["Proton", "Electron", "Neutron", "Alpha particle"],
+    "correct": 1,
+    "category": "Science"
+  },
+  {
+    "text": "What is the capital city of Australia?",
+    "options": ["Sydney", "Melbourne", "Canberra", "Perth"],
+    "correct": 2,
+    "category": "Geography"
+  },
+  {
+    "text": "Which river flows through Cairo, the capital of Egypt?",
+    "options": ["Nile", "Tigris", "Euphrates", "Jordan"],
+    "correct": 0,
+    "category": "Geography"
+  },
+  {
+    "text": "Which is the largest ocean on Earth?",
+    "options": ["Atlantic Ocean", "Indian Ocean", "Arctic Ocean", "Pacific Ocean"],
+    "correct": 3,
+    "category": "Geography"
+  },
+  {
+    "text": "What is the highest mountain on Earth, measured above sea level?",
+    "options": ["K2", "Mount Everest", "Kangchenjunga", "Lhotse"],
+    "correct": 1,
+    "category": "Geography"
+  },
+  {
+    "text": "What is the capital city of Canada?",
+    "options": ["Toronto", "Ottawa", "Montreal", "Vancouver"],
+    "correct": 1,
+    "category": "Geography"
+  },
+  {
+    "text": "In which country is Mount Kilimanjaro?",
+    "options": ["Kenya", "Uganda", "Ethiopia", "Tanzania"],
+    "correct": 3,
+    "category": "Geography"
+  },
+  {
+    "text": "Which strait separates Spain from Morocco and links the Atlantic Ocean to the Mediterranean Sea?",
+    "options": ["Strait of Gibraltar", "Bosphorus", "Strait of Hormuz", "Strait of Messina"],
+    "correct": 0,
+    "category": "Geography"
+  },
+  {
+    "text": "Which country has the largest area in the world?",
+    "options": ["Canada", "China", "Russia", "United States"],
+    "correct": 2,
+    "category": "Geography"
+  },
+  {
+    "text": "In which year did the Second World War end?",
+    "options": ["1945", "1943", "1944", "1946"],
+    "correct": 0,
+    "category": "History"
+  },
+  {
+    "text": "Who was the first person to walk on the Moon?",
+    "options": ["Buzz Aldrin", "Yuri Gagarin", "Neil Armstrong", "Michael Collins"],
+    "correct": 2,
+    "category": "History"
+  },
+  {
+    "text": "Which civilization built the mountain citadel of Machu Picchu?",
+    "options": ["Aztec", "Inca", "Maya", "Olmec"],
+    "correct": 1,
+    "category": "History"
+  },
+  {
+    "text": "In which year did the Berlin Wall fall?",
+    "options": ["1985", "1987", "1991", "1989"],
+    "correct": 3,
+    "category": "History"
+  },
+  {
+    "text": "Who was the first President of the United States?",
+    "options": ["John Adams", "Thomas Jefferson", "Benjamin Franklin", "George Washington"],
+    "correct": 3,
+    "category": "History"
+  },
+  {
+    "text": "Which passenger liner sank on its maiden voyage in April 1912 after striking an iceberg?",
+    "options": ["Lusitania", "Titanic", "Britannic", "Olympic"],
+    "correct": 1,
+    "category": "History"
+  },
+  {
+    "text": "Which empire was founded by Genghis Khan?",
+    "options": ["Ottoman Empire", "Byzantine Empire", "Mongol Empire", "Roman Empire"],
+    "correct": 2,
+    "category": "History"
+  },
+  {
+    "text": "In which city was US President John F. Kennedy assassinated in 1963?",
+    "options": ["Dallas", "Houston", "Chicago", "Washington, D.C."],
+    "correct": 0,
+    "category": "History"
+  },
+  {
+    "text": "Who wrote the play \"Romeo and Juliet\"?",
+    "options": ["Christopher Marlowe", "Charles Dickens", "Geoffrey Chaucer", "William Shakespeare"],
+    "correct": 3,
+    "category": "Arts & Literature"
+  },
+  {
+    "text": "Who painted the \"Mona Lisa\"?",
+    "options": ["Michelangelo", "Leonardo da Vinci", "Raphael", "Sandro Botticelli"],
+    "correct": 1,
+    "category": "Arts & Literature"
+  },
+  {
+    "text": "Who wrote the novel \"Pride and Prejudice\"?",
+    "options": ["Charlotte Brontë", "Emily Brontë", "Jane Austen", "George Eliot"],
+    "correct": 2,
+    "category": "Arts & Literature"
+  },
+  {
+    "text": "Which novel opens with the line \"Call me Ishmael\"?",
+    "options": ["Moby-Dick", "Treasure Island", "Robinson Crusoe", "The Old Man and the Sea"],
+    "correct": 0,
+    "category": "Arts & Literature"
+  },
+  {
+    "text": "Which composer wrote the set of violin concertos known as \"The Four Seasons\"?",
+    "options": ["Antonio Vivaldi", "Johann Sebastian Bach", "Wolfgang Amadeus Mozart", "George Frideric Handel"],
+    "correct": 0,
+    "category": "Arts & Literature"
+  },
+  {
+    "text": "Who painted \"The Starry Night\"?",
+    "options": ["Claude Monet", "Paul Cézanne", "Vincent van Gogh", "Edvard Munch"],
+    "correct": 2,
+    "category": "Arts & Literature"
+  },
+  {
+    "text": "Who wrote the novel \"Nineteen Eighty-Four\"?",
+    "options": ["Aldous Huxley", "George Orwell", "Ray Bradbury", "H. G. Wells"],
+    "correct": 1,
+    "category": "Arts & Literature"
+  },
+  {
+    "text": "In which Shakespeare play does the moneylender Shylock appear?",
+    "options": ["Othello", "Hamlet", "King Lear", "The Merchant of Venice"],
+    "correct": 3,
+    "category": "Arts & Literature"
+  },
+  {
+    "text": "How many players does each team have on the field at the start of a soccer match?",
+    "options": ["10", "11", "12", "9"],
+    "correct": 1,
+    "category": "Sports"
+  },
+  {
+    "text": "How many points is a touchdown worth in American football?",
+    "options": ["6", "3", "7", "2"],
+    "correct": 0,
+    "category": "Sports"
+  },
+  {
+    "text": "In tennis, what is a score of zero called?",
+    "options": ["Nil", "Duck", "Love", "Nought"],
+    "correct": 2,
+    "category": "Sports"
+  },
+  {
+    "text": "Which city hosted the first modern Olympic Games, in 1896?",
+    "options": ["Paris", "London", "Rome", "Athens"],
+    "correct": 3,
+    "category": "Sports"
+  },
+  {
+    "text": "How many holes are played in a standard full round of golf?",
+    "options": ["18", "9", "12", "24"],
+    "correct": 0,
+    "category": "Sports"
+  },
+  {
+    "text": "In which sport is the Stanley Cup awarded?",
+    "options": ["Basketball", "Baseball", "American football", "Ice hockey"],
+    "correct": 3,
+    "category": "Sports"
+  },
+  {
+    "text": "How many interlocking rings make up the Olympic symbol?",
+    "options": ["4", "5", "6", "7"],
+    "correct": 1,
+    "category": "Sports"
+  },
+  {
+    "text": "What is the official distance of a marathon, to the nearest tenth of a kilometer?",
+    "options": ["21.1 km", "40.0 km", "42.2 km", "50.0 km"],
+    "correct": 2,
+    "category": "Sports"
+  },
+  {
+    "text": "What is the largest animal alive today?",
+    "options": ["African elephant", "Sperm whale", "Blue whale", "Whale shark"],
+    "correct": 2,
+    "category": "Nature"
+  },
+  {
+    "text": "How many legs does a spider have?",
+    "options": ["6", "10", "12", "8"],
+    "correct": 3,
+    "category": "Nature"
+  },
+  {
+    "text": "What is the fastest land animal?",
+    "options": ["Cheetah", "Pronghorn", "Lion", "Greyhound"],
+    "correct": 0,
+    "category": "Nature"
+  },
+  {
+    "text": "What is the heaviest living bird?",
+    "options": ["Emu", "Ostrich", "Southern cassowary", "Andean condor"],
+    "correct": 1,
+    "category": "Nature"
+  },
+  {
+    "text": "Which pigment gives plants their green color?",
+    "options": ["Carotene", "Chlorophyll", "Melanin", "Hemoglobin"],
+    "correct": 1,
+    "category": "Nature"
+  },
+  {
+    "text": "Koalas feed almost entirely on the leaves of which tree?",
+    "options": ["Eucalyptus", "Bamboo", "Acacia", "Oak"],
+    "correct": 0,
+    "category": "Nature"
+  },
+  {
+    "text": "How many hearts does an octopus have?",
+    "options": ["1", "2", "4", "3"],
+    "correct": 3,
+    "category": "Nature"
+  },
+  {
+    "text": "What is a group of lions called?",
+    "options": ["Pack", "Herd", "Pride", "Pod"],
+    "correct": 2,
+    "category": "Nature"
+  },
+  {
+    "text": "What is the main ingredient of guacamole?",
+    "options": ["Avocado", "Lime", "Tomato", "Mango"],
+    "correct": 0,
+    "category": "Food & Drink"
+  },
+  {
+    "text": "What is the main ingredient of hummus?",
+    "options": ["Lentils", "Chickpeas", "Fava beans", "Green peas"],
+    "correct": 1,
+    "category": "Food & Drink"
+  },
+  {
+    "text": "Which type of pastry is used to make éclairs?",
+    "options": ["Puff pastry", "Filo pastry", "Shortcrust pastry", "Choux pastry"],
+    "correct": 3,
+    "category": "Food & Drink"
+  },
+  {
+    "text": "Marzipan is made mainly from sugar and which nut?",
+    "options": ["Hazelnuts", "Walnuts", "Almonds", "Cashews"],
+    "correct": 2,
+    "category": "Food & Drink"
+  },
+  {
+    "text": "From which grain is Japanese sake brewed?",
+    "options": ["Barley", "Wheat", "Rice", "Corn"],
+    "correct": 2,
+    "category": "Food & Drink"
+  },
+  {
+    "text": "Tequila is made from which plant?",
+    "options": ["Sugar cane", "Corn", "Prickly pear cactus", "Blue agave"],
+    "correct": 3,
+    "category": "Food & Drink"
+  },
+  {
+    "text": "The spice saffron comes from which part of the crocus flower?",
+    "options": ["Stigmas", "Petals", "Seeds", "Roots"],
+    "correct": 0,
+    "category": "Food & Drink"
+  },
+  {
+    "text": "Paella is a rice dish that originated in which country?",
+    "options": ["Italy", "Spain", "Portugal", "Mexico"],
+    "correct": 1,
+    "category": "Food & Drink"
+  },
+  {
+    "text": "What does \"CPU\" stand for?",
+    "options": ["Computer Personal Unit", "Central Program Utility", "Core Processing Unit", "Central Processing Unit"],
+    "correct": 3,
+    "category": "Technology"
+  },
+  {
+    "text": "What does \"HTML\" stand for?",
+    "options": ["HyperTransfer Markup Language", "High-level Text Machine Language", "HyperText Markup Language", "Home Tool Markup Language"],
+    "correct": 2,
+    "category": "Technology"
+  },
+  {
+    "text": "Who invented the World Wide Web?",
+    "options": ["Vint Cerf", "Tim Berners-Lee", "Marc Andreessen", "Steve Wozniak"],
+    "correct": 1,
+    "category": "Technology"
+  },
+  {
+    "text": "In modern computing, how many bits make up one byte?",
+    "options": ["8", "4", "16", "32"],
+    "correct": 0,
+    "category": "Technology"
+  },
+  {
+    "text": "What does \"USB\" stand for?",
+    "options": ["Unified System Bus", "Universal Signal Bridge", "United Serial Board", "Universal Serial Bus"],
+    "correct": 3,
+    "category": "Technology"
+  },
+  {
+    "text": "Who created the Python programming language?",
+    "options": ["Linus Torvalds", "Dennis Ritchie", "Guido van Rossum", "James Gosling"],
+    "correct": 2,
+    "category": "Technology"
+  },
+  {
+    "text": "Which number system uses only the digits 0 and 1?",
+    "options": ["Decimal", "Binary", "Hexadecimal", "Octal"],
+    "correct": 1,
+    "category": "Technology"
+  },
+  {
+    "text": "What does \"RAM\" stand for?",
+    "options": ["Random Access Memory", "Read Access Memory", "Rapid Allocation Memory", "Runtime Access Module"],
+    "correct": 0,
+    "category": "Technology"
+  }
+]
