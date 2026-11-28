@@ -2,6 +2,8 @@
 
 ## Context
 
+> **Update 2026-11-28:** the change `add-ci-and-typescript` converted the code to TypeScript compiled with `tsc`. File names below ending in `.js` are now `.ts`, and `public/` is now `client/`, built into `dist/client/`. That change's design (D1–D9) replaces the "no build step" goal and the build, path and deploy details of D8, D12, D15 and D16. Behaviour and the wire contract (D17) are unchanged.
+
 This is a new, empty repository. Motivation and scope are in `proposal.md`; required behaviour is in `specs/`. The hosting and dependency constraints are in `openspec/config.yaml`. The ones that shape this design:
 
 - **Two hosts**: the static client is on GitHub Pages (`trivia.bortnik.org`), and the game server is on Render (`trivia-server.bortnik.org`).
@@ -14,7 +16,7 @@ This is a new, empty repository. Motivation and scope are in `proposal.md`; requ
 **Goals:**
 - One Node process holds all rooms in memory and is the only authority on game state.
 - Game rules are plain functions that take the current time as a parameter, so they can be tested with no network and no real timers.
-- No build step: the files in the repository are exactly what runs, on the server and in the browser.
+- ~~No build step: the files in the repository are exactly what runs, on the server and in the browser.~~ Replaced by `add-ci-and-typescript` (TypeScript, built with `tsc`).
 
 **Non-Goals:**
 - Running more than one instance, or sharing state between instances.
@@ -122,6 +124,8 @@ Phases advance on server timers, and the host's only controls are `start` and `p
 | `MAX_MESSAGE_BYTES` | 4 096 |
 
 ### D12. Tests with `node:test`, no dev dependencies
+*Updated by `add-ci-and-typescript` D4 and D9: tests are TypeScript, compiled first; `typescript` and `@types/*` are dev dependencies; a headless-Chrome browser test runs as `npm run test:browser`.*
+
 - **Unit tests** cover `game.js` and question-file validation with a fake clock.
 - **One end-to-end test** starts the server on a random port and plays a short game using Node's built-in `WebSocket` client (available since Node 22).
 - `npm test` runs `node --test`.
@@ -137,6 +141,8 @@ Render's Node docs (checked 2026-11-28) show Node 24 is supported; it is Render'
 - So patching means merging a Dependabot pull request.
 
 ### D15. How the client finds the server
+*Updated by `add-ci-and-typescript` D1 and D4: the client source is `client/app.ts`, and `npm run client` builds it and serves `dist/client/`. The server addresses are unchanged.*
+
 - `public/app.js` holds the server address as a constant: `ws://localhost:3000/ws` when the page itself is opened from `localhost` or `127.0.0.1`, and `wss://trivia-server.bortnik.org/ws` otherwise.
 - WebSockets aren't subject to CORS, so no server headers are needed.
 - For local development, `npm run client` serves `public/` on port 8080 with `python3 -m http.server`. That is a tool on the developer's machine, not a dependency of the app.
@@ -144,6 +150,8 @@ Render's Node docs (checked 2026-11-28) show Node 24 is supported; it is Render'
 Alternative rejected: having the Node server also serve `public/` in development. That's a development-only branch in server code, and it would bring back the path-traversal concern.
 
 ### D16. Two deploys
+*Updated by `add-ci-and-typescript` D6 and D7: Render and the Pages workflow each build their part first; Pages publishes `dist/client/`.*
+
 - **Pages**: `.github/workflows/pages.yml` publishes `public/` with GitHub's official Pages actions on pushes to `main` that touch `public/**`. The custom domain is set in the repository's Pages settings.
 - **Render**: auto-deploys from `render.yaml`, with a build filter limited to the server's files (`server/**`, `data/**`, `package*.json`, `.node-version`, `render.yaml`). A push that only changes the page then doesn't restart the server and end games in progress.
 
