@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Trivia</title>
+  <!-- Empty icon, so the browser does not request /favicon.ico. -->
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Trivia</h1>
+
+    <div id="notice" class="notice" role="status" hidden>
+      <span id="notice-text"></span>
+      <button id="reload-btn" type="button" hidden>Play in this tab</button>
+    </div>
+    <p id="error" class="error" role="alert" hidden></p>
+
+    <section id="screen-home" hidden>
+      <h2 tabindex="-1">Play trivia with friends</h2>
+      <form id="home-form" novalidate>
+        <label for="nickname">Your nickname</label>
+        <input id="nickname" type="text" maxlength="20" autocomplete="nickname">
+
+        <label for="code">Room code</label>
+        <input id="code" class="code-input" type="text" maxlength="4"
+               autocomplete="off" autocapitalize="characters" spellcheck="false">
+        <button id="join-btn" class="primary" type="submit" value="join">Join room</button>
+
+        <p class="or">or</p>
+        <button id="create-btn" type="submit" value="create">Create a new room</button>
+      </form>
+      <p id="home-status" class="status" role="status"></p>
+    </section>
+
+    <section id="screen-rejoin" hidden>
+      <h2 tabindex="-1">Rejoining room <span id="rejoin-code" class="room-code"></span>…</h2>
+    </section>
+
+    <section id="screen-lobby" hidden>
+      <h2 tabindex="-1">Room <span id="lobby-code" class="room-code"></span></h2>
+      <label for="share-link">Invite friends with this link</label>
+      <div class="share">
+        <input id="share-link" type="text" readonly>
+        <button id="copy-btn" type="button">Copy link</button>
+      </div>
+      <p id="copy-status" class="status" role="status"></p>
+
+      <h3>Players</h3>
+      <ul id="lobby-players" class="players"></ul>
+
+      <button id="start-btn" class="primary wide" type="button" hidden>Start game</button>
+      <p id="lobby-wait" class="status" hidden>Waiting for the host to start the game.</p>
+    </section>
+
+    <section id="screen-question" hidden>
+      <div class="bar">
+        <h2 id="q-heading" tabindex="-1"></h2>
+        <p class="timer" role="timer"><span class="seconds"></span> s left</p>
+      </div>
+      <p id="q-category" class="category"></p>
+      <p id="q-text" class="question-text"></p>
+      <div id="q-options" class="options">
+        <button class="option" type="button"><span class="letter">A</span><span class="text"></span></button>
+        <button class="option" type="button"><span class="letter">B</span><span class="text"></span></button>
+        <button class="option" type="button"><span class="letter">C</span><span class="text"></span></button>
+        <button class="option" type="button"><span class="letter">D</span><span class="text"></span></button>
+      </div>
+      <p id="q-status" class="status" role="status"></p>
+
+      <h3>Who has answered</h3>
+      <ul id="q-players" class="players"></ul>
+    </section>
+
+    <section id="screen-reveal" hidden>
+      <div class="bar">
+        <h2 id="r-heading" tabindex="-1"></h2>
+        <p class="timer" role="timer"><span id="r-next"></span> in <span class="seconds"></span> s</p>
+      </div>
+      <p id="r-text" class="question-text"></p>
+      <ol id="r-options" class="options"></ol>
+      <p id="r-you" class="result"></p>
+
+      <h3>Standings</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th class="num">#</th><th>Player</th><th>Answer</th><th class="num">Gained</th><th class="num">Score</th></tr>
+          </thead>
+          <tbody id="r-standings"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="screen-final" hidden>
+      <h2 tabindex="-1">Final results</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th class="num">#</th><th>Player</th><th class="num">Score</th></tr>
+          </thead>
+          <tbody id="final-standings"></tbody>
+        </table>
+      </div>
+      <button id="again-btn" class="primary wide" type="button" hidden>Play again</button>
+      <p id="final-wait" class="status" hidden>Waiting for the host to start a new game.</p>
+    </section>
+  </main>
+</body>
+</html>
