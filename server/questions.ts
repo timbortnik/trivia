@@ -1,5 +1,6 @@
 // Question bank: load and check the question file, and draw questions for a game.
-// The API and file format are binding (design D18); behaviour is in the question-bank spec.
+// The API and file format are binding (design D18, extended by expand-question-bank D2);
+// behaviour is in the question-bank spec.
 
 import { readFileSync } from 'node:fs';
 import { DEFAULTS } from './config.js';
@@ -7,6 +8,9 @@ import { DEFAULTS } from './config.js';
 const OPTION_COUNT = 4;
 // The bank must hold at least one full game's worth of questions.
 const MIN_QUESTIONS = DEFAULTS.QUESTIONS_PER_GAME;
+const DIFFICULTIES: readonly string[] = ['easy', 'medium', 'hard'];
+// Every field an entry may have. `difficulty` is checked here but not used at runtime.
+const FIELDS: readonly string[] = ['text', 'options', 'correct', 'category', 'difficulty'];
 
 /** A question as stored in the bank (frozen; options in file order). */
 export interface Question {
@@ -128,6 +132,8 @@ function checkEntry(entry: unknown): string[] {
     ...checkOptions(fields.options),
     ...checkCorrect(fields.correct),
     ...checkCategory(fields),
+    ...checkDifficulty(fields),
+    ...checkUnknownFields(fields),
   ];
 }
 
@@ -184,6 +190,21 @@ function checkCategory(entry: Entry): string[] {
   return [];
 }
 
+function checkDifficulty(entry: Entry): string[] {
+  if (!Object.hasOwn(entry, 'difficulty')) return [];
+  const { difficulty } = entry;
+  if (typeof difficulty === 'string' && DIFFICULTIES.includes(difficulty)) return [];
+  const allowed = DIFFICULTIES.map((name) => JSON.stringify(name)).join(', ');
+  return [`difficulty must be one of ${allowed} when present (got ${describe(difficulty)})`];
+}
+
+function checkUnknownFields(entry: Entry): string[] {
+  const unknown = Object.keys(entry).filter((field) => !FIELDS.includes(field));
+  if (unknown.length === 0) return [];
+  const names = unknown.map((field) => JSON.stringify(field)).join(', ');
+  return [`unknown field${unknown.length > 1 ? 's' : ''} ${names} (allowed: ${FIELDS.join(', ')})`];
+}
+
 function describe(value: unknown): string {
   if (value === null) return 'null';
   if (Array.isArray(value)) return 'an array';
@@ -192,7 +213,8 @@ function describe(value: unknown): string {
   return String(value);
 }
 
-// Keeps only the D18 fields, frozen so that no caller can change the shared bank.
+// Keeps only the D18 runtime fields (so `difficulty` is dropped), frozen so that no caller
+// can change the shared bank.
 function toQuestion(entry: ValidEntry): Question {
   const question: { -readonly [K in keyof Question]: Question[K] } = {
     text: entry.text,

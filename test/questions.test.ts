@@ -102,11 +102,23 @@ describe('loadQuestions', () => {
       assert.equal(loadQuestions(writeFixture(makeBank(10))).length, 10);
     });
 
-    test('keeps only the D18 fields', () => {
+    test('loads difficulty but keeps only the D18 runtime fields', () => {
       const bank = makeBank(10);
-      bank[0]!.note = 'not part of the format';
+      bank[0]!.difficulty = 'hard';
       const loaded = loadQuestions(writeFixture(bank));
       assert.deepEqual(Object.keys(loaded[0]!), ['text', 'options', 'correct', 'category']);
+    });
+
+    test('entries with difficulty load, and drawn questions carry no difficulty (scenario)', () => {
+      const bank = makeBank(12).map((question, index) => ({
+        ...question,
+        difficulty: ['easy', 'medium', 'hard'][index % 3],
+      }));
+      const loaded = loadQuestions(writeFixture(bank));
+      assert.equal(loaded.length, 12);
+      for (const drawn of drawQuestions(loaded, { count: 12, random: mulberry32(7) })) {
+        assert.deepEqual(Object.keys(drawn).sort(), ['category', 'correct', 'id', 'options', 'text']);
+      }
     });
 
     test('returns a bank that cannot be changed', () => {
@@ -292,6 +304,55 @@ describe('loadQuestions', () => {
         ]);
       });
     }
+  });
+
+  describe('difficulty', () => {
+    test('absent is allowed', () => {
+      assert.equal(loadQuestions(writeFixture(makeBank(10))).length, 10);
+    });
+
+    test('easy, medium and hard are accepted', () => {
+      const bank = makeBank(10);
+      bank[0]!.difficulty = 'easy';
+      bank[1]!.difficulty = 'medium';
+      bank[2]!.difficulty = 'hard';
+      assert.equal(loadQuestions(writeFixture(bank)).length, 10);
+    });
+
+    test('unknown difficulty (scenario: entry 4 has "tricky")', () => {
+      assert.deepEqual(problemsOf(bankWithEntry(4, questionWith({ difficulty: 'tricky' }))), [
+        'entry 4: difficulty must be one of "easy", "medium", "hard" when present (got "tricky")',
+      ]);
+    });
+
+    const cases: Array<[string, unknown, string]> = [
+      ['capitalized', 'Hard', '"Hard"'],
+      ['empty', '', '""'],
+      ['a number', 2, '2'],
+      ['null', null, 'null'],
+    ];
+    for (const [label, value, got] of cases) {
+      test(`${label} is rejected`, () => {
+        assert.deepEqual(problemsOfEntry(questionWith({ difficulty: value })), [
+          `entry 5: difficulty must be one of "easy", "medium", "hard" when present (got ${got})`,
+        ]);
+      });
+    }
+  });
+
+  describe('unknown fields', () => {
+    const allowed = '(allowed: text, options, correct, category, difficulty)';
+
+    test('misspelled field (scenario: entry 9 has "dificulty")', () => {
+      assert.deepEqual(problemsOf(bankWithEntry(9, questionWith({ dificulty: 'hard' }))), [
+        `entry 9: unknown field "dificulty" ${allowed}`,
+      ]);
+    });
+
+    test('note and source are rejected, named together', () => {
+      const entry = questionWith({ note: 'checked', source: 'https://example.org/' });
+      assert.deepEqual(problemsOfEntry(entry), [`entry 5: unknown fields "note", "source" ${allowed}`]);
+    });
   });
 
   describe('reporting', () => {

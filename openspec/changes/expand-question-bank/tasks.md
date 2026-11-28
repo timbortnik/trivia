@@ -16,7 +16,7 @@
 
 ## 2. Stricter question file check
 
-- [ ] 2.1 In `server/questions.ts`:
+- [x] 2.1 In `server/questions.ts`:
   - Validate the optional `difficulty` field, and reject unknown fields by name (D2). Loading still keeps only the 4 runtime fields.
   - In `test/questions.test.ts`, add tests for the spec scenarios "Unknown difficulty", "Misspelled field" and "Entries with difficulty". The last one checks that a drawn question carries no difficulty.
   - Replace "keeps only the D18 fields" with a test that loads `difficulty` and drops it, plus a test that rejects `note` and `source` fields.
