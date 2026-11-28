@@ -55,7 +55,7 @@
 
 ## 7. Deployment
 
-- [ ] 7.1 Add `render.yaml`: web service, Node runtime, free plan, build `npm ci --include=dev && npm run build:server && npm prune --omit=dev`, start `node dist/server/index.js`, `healthCheckPath: /healthz`, auto-deploy on, and the build filter from `add-ci-and-typescript` D6. Verify Render accepts the Blueprint (task 7.5), and that a later push changing only `client/` doesn't trigger a Render deploy.
+- [x] 7.1 Add `render.yaml`: web service, Node runtime, free plan, build `npm ci --include=dev && npm run build:server && npm prune --omit=dev`, start `node dist/server/index.js`, `healthCheckPath: /healthz`, auto-deploy on, and the build filter from `add-ci-and-typescript` D6. Verify Render accepts the Blueprint (task 7.5), and that a later push changing only `client/` doesn't trigger a Render deploy.
 - [x] 7.2 Add `.github/workflows/pages.yml`: on pushes to `main` touching `client/**` or `shared/**` (plus manual runs), build the client and publish `dist/client/` with GitHub's official Pages actions (`add-ci-and-typescript` D7). Verify after the push in task 7.4 that the workflow run succeeds and the page loads.
 - [x] 7.3 Add `.github/dependabot.yml` with weekly updates for `npm` and `github-actions`. Verify GitHub lists Dependabot as enabled for the repository after the push.
 - [x] 7.4 (You, in GitHub and DNS)
