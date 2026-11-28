@@ -1,0 +1,103 @@
+# Tasks
+
+## 1. Branch and guidelines
+
+- [x] 1.1 Create the branch `expand-question-bank` from `main`, push it to `origin`, and add `data/staging/` to `.gitignore` (design D6, D9). Verify that `git check-ignore data/staging/x.json` prints the path and that `git status` is clean after committing.
+- [ ] 1.2 Write `data/GUIDELINES.md` (D1). It covers:
+  - **Audience:** international graduates; plain English with no idioms or wordplay.
+  - **Difficulty:** definitions with one example each.
+  - **Categories:** the 11 categories with their scope, targets and 25/50/25 split.
+  - **Exclusions:** stale facts, questions without a single answer, recent politics, ongoing conflicts and disputed territories, religion as belief, death tolls and disasters, sexuality, health, appearance and private lives, and the players' own workplace and industry.
+  - **Grey zone:** pre-1990 wars and politics as facts only; mythology and religious art allowed; few alcohol questions; tech companies as history only.
+  - **Writing rules:** 120/40 characters, options that work in any order, no "not" or "except", one defensible answer, wrong options of the same kind, similar option lengths.
+  - **Sources:** reliable public references preferred; they're logged, not shipped.
+
+  Verify that every rule above appears, and that a search of the file for the industry terms given in the agents' prompts finds nothing. The terms stay out of the repository (D1).
+
+## 2. Stricter question file check
+
+- [ ] 2.1 In `server/questions.ts`:
+  - Validate the optional `difficulty` field, and reject unknown fields by name (D2). Loading still keeps only the 4 runtime fields.
+  - In `test/questions.test.ts`, add tests for the spec scenarios "Unknown difficulty", "Misspelled field" and "Entries with difficulty". The last one checks that a drawn question carries no difficulty.
+  - Replace "keeps only the D18 fields" with a test that loads `difficulty` and drops it, plus a test that rejects `note` and `source` fields.
+
+  Verify that `npm test` passes, including the real-file test.
+- [ ] 2.2 Reject duplicate question texts after normalization (D3), reporting the later entry as a duplicate of the earlier one. Add tests:
+  - The spec scenario "Same question twice", entries 30 and 412.
+  - Case, surrounding whitespace and repeated spaces are ignored.
+  - A duplicate is reported together with other problems in the same file.
+
+  Verify that `npm test` passes.
+- [ ] 2.3 Update the README's Questions section:
+  - The `difficulty` field, with the example entry showing it.
+  - The fact-check log `data/fact-checks.jsonl` and its line format (D7).
+  - Unknown fields and duplicate texts are rejected.
+  - A link to `data/GUIDELINES.md`.
+
+  Verify that the README's example entry, repeated with different texts to make 10 entries, passes `loadQuestions`.
+
+## 3. Report script
+
+- [ ] 3.1 Write `tools/question-report.ts` (D5), add `tools` to the root `tsconfig.json` `include`, and add the npm script `questions:report`. Document the script in the README. Verify:
+  - On the current file it prints the category × difficulty table, the longest-option rate and the 10 longest texts and options, then exits 0.
+  - With no log yet, it lists all 64 questions as having no keep entry.
+  - On a scratch copy with an added reworded duplicate and a same-answer pair, it lists both pairs.
+  - On a scratch log with one keep line and one drop line, it counts both and lists the drop reason.
+  - With `QUESTIONS_FILE=/nonexistent` it exits 1.
+  - `npm run typecheck` passes.
+
+## 4. Pilot
+
+- [ ] 4.1 Re-check the existing 64 questions with checker agents (D6, D8):
+  - Rename "Technology" to "Computer Science", and give each question a difficulty.
+  - Drop the ones that break the guidelines.
+  - Write the result to `data/questions.json`, and append every verdict to `data/fact-checks.jsonl` (D7).
+
+  Verify that every remaining entry has a category from the 11 and a difficulty, that `npm test` passes, and that the report shows a keep entry for every remaining question and a reason for each dropped one.
+- [ ] 4.2 Add shipped-file tests that hold from now on (D4, D9). Each rule is a function on a bank, run against the real file and against a fixture that breaks the rule:
+  - Required fields (category and difficulty) and a category from the list.
+  - Length limits.
+  - Options that work in any order.
+  - No negative wording.
+
+  Verify that `npm test` passes on the real file, and that each fixture fails its rule.
+- [ ] 4.3 Write the 100 pilot questions in the D8 split with writer agents, check them with checker agents, and merge the kept ones (D6). Append every verdict to the fact-check log. Verify:
+  - The report shows kept and dropped per category with reasons, and no shipped question without a keep entry.
+  - `npm test` passes.
+  - `npm run questions:report` lists no possible duplicate that hasn't been reviewed.
+- [ ] 4.4 Pilot review with you. Show:
+  - The report.
+  - The drop list.
+  - The drop rate and measured cost.
+  - 30 randomly sampled kept questions, with the random seed noted.
+
+  Verify that you've decided to continue, adjust or stop, and that a note under this task records the decision and any changes to the guidelines, prompts or batch size. Update the design's Open Questions with the chosen batch size.
+
+## 5. Scale to the targets (only if 4.4 says continue)
+
+- [ ] 5.1 Wave 1: Computer Science and Science, up to their targets with the 25/50/25 split (D6). Append every verdict to the fact-check log, then commit and push the branch. Verify that the report shows both categories at or above target with no shipped question lacking a keep entry, and that `npm test` passes.
+- [ ] 5.2 Wave 2: Geography, History, Arts & Literature. Same steps and checks as 5.1.
+- [ ] 5.3 Wave 3: Nature, Film & TV, Music. Same steps and checks as 5.1.
+- [ ] 5.4 Wave 4: Sports, Design, Food & Drink. Same steps and checks as 5.1.
+- [ ] 5.5 Review the whole bank:
+  - Settle every possible duplicate the report lists, keeping one of each real pair, and note the pairs judged distinct under this task.
+  - If the longest-option rate is above 35%, send the worst offenders back to writers as new questions, which then get a new check.
+
+  Verify that the report's longest-option rate is at most 35%, and that every listed pair was either removed or noted as distinct under this task.
+- [ ] 5.6 Add the target tests: at least 1,000 questions, the category targets and the difficulty mix (spec "Starter question set"). Replace the "at least 50" test. Verify that `npm test` passes, and that a fixture one question short of a category target fails.
+
+## 6. Final checks and ship
+
+- [ ] 6.1 Render the 10 longest questions and options from the report in headless Chrome at 400 px width, and save screenshots to the scratchpad. If any text overflows, add `overflow-wrap: anywhere` to `.option .text`. Verify from the screenshots that nothing overflows.
+- [ ] 6.2 Your final spot check: 30 randomly sampled questions from the whole bank, with the seed noted under this task. Verify that you approve, or that the questions you flag are dropped and the counts still meet the targets.
+- [ ] 6.3 Run the full suite locally on the branch: `npm run typecheck && npm test && npm run test:browser`. CI runs only on `main` and on pull requests. Verify that all three pass.
+- [ ] 6.4 Ship when nobody is playing: fast-forward `main` to the branch and push (D9). Verify:
+  - CI on `main` passes.
+  - A Render deployment for the new commit appears in `gh api repos/timbortnik/trivia/deployments`.
+  - `https://trivia-server.bortnik.org/healthz` returns `ok`.
+  - A game started over WebSocket draws a question that wasn't in the old 64.
+
+## Workflow follow-up
+
+- Archive `add-multiplayer-trivia` first, after its smoke test with colleagues. This change's `question-bank` delta needs that spec to exist (`openspec validate` reports that archive would refuse the delta otherwise).
+- Then archive `expand-question-bank`.
