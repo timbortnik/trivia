@@ -2,7 +2,7 @@
 
 ## 1. Build the page as one file
 
-- [ ] 1.1 Add `tools/build-page.ts`, with an exported `inlinePage(html, script, css)` and a main block that runs only when the file is executed (D1, D2). Add `tools/build-page.tsconfig.json` (D3), and change `build:client` in `package.json` to compile and run the build step. In a new `test/build-page.test.ts`, test that `inlinePage`:
+- [x] 1.1 Add `tools/build-page.ts`, with an exported `inlinePage(html, script, css)` and a main block that runs only when the file is executed (D1, D2). Add `tools/build-page.tsconfig.json` (D3), and change `build:client` in `package.json` to compile and run the build step. In a new `test/build-page.test.ts`, test that `inlinePage`:
   - inlines both the stylesheet and the script;
   - escapes `</script` inside the script;
   - inserts `$&` and `$'` from the script literally;

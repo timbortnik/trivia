@@ -10,7 +10,7 @@
   "scripts": {
     "build": "rm -rf dist && npm run build:server && npm run build:client",
     "build:server": "tsc -p tsconfig.json",
-    "build:client": "tsc -p client/tsconfig.json && cp client/index.html client/style.css dist/client/",
+    "build:client": "tsc -p client/tsconfig.json && tsc -p tools/build-page.tsconfig.json && node dist/tools/build-page.js",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p client/tsconfig.json --noEmit",
     "start": "node dist/server/index.js",
     "pretest": "npm run build",

@@ -1,0 +1,7 @@
+{
+  // Compiles only the page build step (single-file-page D3), so `npm run build:client`, which the
+  // Pages workflow runs on its own, doesn't need the whole server project. Output: dist/tools/.
+  "extends": "../tsconfig.json",
+  "include": [],
+  "files": ["build-page.ts"]
+}
