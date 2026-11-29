@@ -38,10 +38,12 @@
   - Keep a test that generated codes contain no I or O.
 
   Update the README sentence about room codes. Verify that `npm run typecheck`, `npm test` and `npm run test:browser` pass.
-- [ ] 4.2 Push to `main` when nobody is playing, which restarts the Render server. Verify:
+- [x] 4.2 Push to `main` when nobody is playing, which restarts the Render server. Verify:
   - CI passes.
   - The Render deployment reaches success, and `/healthz` returns `ok`.
   - On the live server, `join` with `CORE` opens room CORE (or joins it if it exists) with a `state`, and `join` with `AB1D` gets `room_not_found` with the new message.
+
+  Note on 4.1–4.2 (2026-11-29): locally, the type check passes, 144 of 144 unit tests pass, and the browser test passed 10 of 10 twice. 5a07dde was pushed to `main`. CI passed, Render deployment 8142669745 reached success, and `/healthz` returns `ok`. On the live server, `join` with `core` got `joined` for room CORE, in the lobby with the joiner as host. `join` with `AB1D` got `room_not_found`: "Room AB1D does not exist. Room codes are 4 letters."
 
 ## Workflow follow-up
 
