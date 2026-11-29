@@ -45,6 +45,7 @@ See proposal.md (Why) for the stuck run. In `test/browser/game.browser.ts` today
   - If Chrome never got a process ID (spawn failed), there's nothing to stop. Node may not send `'exit'` after a spawn error, so the helper doesn't wait for it.
   - If Chrome has already exited, there's nothing to do.
   - Otherwise it kills the process group, as `killChrome` does today, and waits for `'exit'`.
+  - In every case, it then closes the test's end of Chrome's stderr pipe (D3). A pipe stays open while any process holds it, so a Chrome helper outside the process group could otherwise keep Node alive through it.
 
   Waiting for the exit matters, because the profile folder is deleted afterwards (see the `killChrome` comment about ENOTEMPTY).
 
@@ -82,7 +83,7 @@ See proposal.md (Why) for the stuck run. In `test/browser/game.browser.ts` today
 - **[A step or job limit stops a run that's only slow]** → Both are many times a normal run, and the step limit is above the test's own limit.
 - **[It's unverified whether the `test-results` upload (`if: failure()`) runs after a step hits its time limit]** → Only the failure screenshots would be lost; the job still fails visibly.
 - **[Why Chrome was slow in run 46248254505 stays unknown]** → D3 makes the next occurrence explain itself. Raising the 15 s limit before knowing the cause would be a guess.
-- **[A pipe on a detached process could keep Node alive]** → The pipe closes when Chrome exits, and cleanup always stops Chrome (D1, D2).
+- **[A pipe on a detached process could keep Node alive]** → Cleanup always stops Chrome and closes the test's end of the pipe (D1, D2).
 
 ## Migration Plan
 

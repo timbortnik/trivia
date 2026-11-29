@@ -140,29 +140,61 @@ function killChrome(chrome: ChildProcess): void {
   chrome.kill('SIGKILL');
 }
 
+// Stops Chrome and waits until it has exited, so its profile can be deleted afterwards
+// (harden-browser-test-startup D2). A Chrome that never got a process (spawn failed) or has
+// already exited needs no kill; Node may not even send 'exit' after a spawn error.
+async function stopChrome(chrome: ChildProcess): Promise<void> {
+  if (chrome.pid !== undefined && chrome.exitCode === null && chrome.signalCode === null) {
+    const exited = new Promise<void>((resolve) => chrome.once('exit', () => resolve()));
+    killChrome(chrome);
+    await exited;
+  }
+  // Close our end of Chrome's stderr pipe too: a helper process that left Chrome's process group
+  // would keep the pipe, and with it Node, alive.
+  chrome.stderr?.destroy();
+}
+
+// How much of Chrome's stderr a start-up error quotes (D3).
+const CHROME_OUTPUT_CHARS = 2000;
+
 async function launchChrome(profile: string): Promise<{ chrome: ChildProcess; port: number }> {
   const chrome = spawn(CHROME, [
     '--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`,
     '--no-first-run', '--no-default-browser-check', '--disable-gpu', 'about:blank',
     // Its own process group, so cleanup can kill Chrome's helper processes too (see killChrome).
-  ], { stdio: 'ignore', detached: process.platform !== 'win32' });
-  const failed = new Promise<never>((_, reject) => {
-    chrome.once('error', (err) => reject(new Error(
-      `Chrome not found at "${CHROME}". Install Google Chrome or set CHROME_PATH. (${err.message})`)));
-    chrome.once('exit', (code) => reject(new Error(`Chrome exited during startup (code ${code})`)));
+  ], { stdio: ['ignore', 'ignore', 'pipe'], detached: process.platform !== 'win32' });
+  // Keep the end of Chrome's stderr for start-up errors. Read it for Chrome's whole life: a pipe
+  // that nobody reads fills up, and Chrome would then block on its next write (D3).
+  let output = '';
+  chrome.stderr?.setEncoding('utf8');
+  chrome.stderr?.on('data', (chunk: string) => {
+    output = (output + chunk).slice(-CHROME_OUTPUT_CHARS);
   });
+  let spawnError = null as Error | null; // set by the 'error' event, e.g. when Chrome isn't installed
+  chrome.once('error', (err) => {
+    spawnError = err;
+  });
+  const fail = async (problem: string): Promise<never> => {
+    await stopChrome(chrome); // the caller never gets this Chrome, so it can't stop it (D2)
+    const printed = output.trim();
+    throw new Error(`${problem} ${printed ? `Chrome's output:\n${printed}` : 'Chrome printed nothing.'}`);
+  };
+  // One loop checks every way start-up can end, so nothing keeps polling once it has (D2).
   const portFile = path.join(profile, 'DevToolsActivePort');
-  const started = (async () => {
-    for (let i = 0; i < 150; i++) {
-      if (existsSync(portFile)) {
-        const port = Number(readFileSync(portFile, 'utf8').split('\n')[0]);
-        if (port > 0) return port;
-      }
-      await sleep(100);
+  for (let i = 0; i < 150; i++) {
+    if (spawnError) {
+      return fail(`Chrome not found at "${CHROME}". Install Google Chrome or set CHROME_PATH. (${spawnError.message})`);
     }
-    throw new Error('Chrome did not open its debugging port within 15 s');
-  })();
-  return { chrome, port: await Promise.race([started, failed]) };
+    if (chrome.exitCode !== null || chrome.signalCode !== null) {
+      return fail(`Chrome exited during startup (${chrome.exitCode !== null ? `code ${chrome.exitCode}` : chrome.signalCode}).`);
+    }
+    if (existsSync(portFile)) {
+      const port = Number(readFileSync(portFile, 'utf8').split('\n')[0]);
+      if (port > 0) return { chrome, port };
+    }
+    await sleep(100);
+  }
+  return fail('Chrome did not open its debugging port within 15 s.');
 }
 
 interface Page {
@@ -271,23 +303,26 @@ async function openPage(browser: Cdp, debugPort: number, name: string, contextId
 // ---------- the test ----------
 
 test('two players play a game in headless Chrome', { timeout: 180_000 }, async (t) => {
-  await assertGamePortFree();
-  const site = await startStaticServer();
-  const profile = mkdtempSync(path.join(tmpdir(), 'trivia-chrome-'));
-  const { chrome, port } = await launchChrome(profile);
+  // Cleanup is registered before anything starts and stops only what has, so a failure anywhere
+  // in setup can't leave a server or Chrome running and keep Node alive (harden-browser-test-startup D1).
+  let site: { server: Server; url: string } | null = null;
+  let profile: string | null = null;
+  let chrome: ChildProcess | null = null;
   let game: GameServer | null = null;
   t.after(async () => {
-    // Wait for Chrome to exit before deleting its profile, which it writes to until then.
-    const exited = new Promise<void>((resolve) => {
-      if (chrome.exitCode !== null || chrome.signalCode !== null) resolve();
-      else chrome.once('exit', () => resolve());
-    });
-    killChrome(chrome);
-    await exited;
+    // Chrome first: it writes to its profile until it has exited.
+    if (chrome) await stopChrome(chrome);
     await game?.close();
-    await new Promise<void>((resolve) => site.server.close(() => resolve()));
-    rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
+    const server = site?.server;
+    if (server) await new Promise<void>((resolve) => server.close(() => resolve()));
+    if (profile) rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
   });
+  await assertGamePortFree();
+  site = await startStaticServer();
+  profile = mkdtempSync(path.join(tmpdir(), 'trivia-chrome-'));
+  const launched = await launchChrome(profile);
+  chrome = launched.chrome;
+  const { port } = launched;
   const { webSocketDebuggerUrl } = (await (await fetch(`http://127.0.0.1:${port}/json/version`)).json()) as {
     webSocketDebuggerUrl: string;
   };
