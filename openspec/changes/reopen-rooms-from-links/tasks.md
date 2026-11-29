@@ -9,7 +9,7 @@
   - **Room limit reached when opening by code:** an unused code at 100 rooms gets `server_full`, and no room is created.
 
   Also test that a blank nickname with an unused code gets `nickname_invalid` and creates no room. Verify that `npm test` passes.
-- [ ] 1.2 In `test/net.test.ts`, change the refused-requests test so its `room_not_found` case uses an invalid code. Add a network test: a `join` with an unused code over a real WebSocket gets `joined` with that code, and then a `state` where `you` is host in the lobby. Verify that `npm test` passes.
+- [x] 1.2 In `test/net.test.ts`, change the refused-requests test so its `room_not_found` case uses an invalid code. Add a network test: a `join` with an unused code over a real WebSocket gets `joined` with that code, and then a `state` where `you` is host in the lobby. Verify that `npm test` passes.
 
 ## 2. Client, browser test and docs
 

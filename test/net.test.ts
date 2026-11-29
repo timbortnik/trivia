@@ -41,6 +41,21 @@ test('a message over 4 KB closes the connection with 1009', async (t) => {
   assert.equal((await client.closed).code, 1009);
 });
 
+test('joining an unused code opens that room, with the visitor as host in the lobby', async (t) => {
+  const server = await startServer();
+  t.after(() => server.close());
+  const { client, joined, state } = await enter(server.url, { type: 'join', code: 'qrst', nickname: 'Bob' });
+  assert.equal(joined.code, 'QRST');
+  assert.equal(state.phase, 'lobby');
+  assert.equal(state.you.isHost, true);
+  assert.deepEqual(state.players.map((p) => p.nickname), ['Bob']);
+  const second = await enter(server.url, { type: 'join', code: 'QRST', nickname: 'Cara' });
+  assert.equal(second.state.you.isHost, false);
+  assert.equal(second.state.players.length, 2);
+  client.close();
+  second.client.close();
+});
+
 test('refused requests get readable errors: not_in_room, already_in_room, room_not_found', async (t) => {
   const server = await startServer();
   t.after(() => server.close());
@@ -48,10 +63,10 @@ test('refused requests get readable errors: not_in_room, already_in_room, room_n
   await lone.opened;
   lone.send({ type: 'start' });
   assert.equal((await lone.next('error')).code, 'not_in_room');
-  lone.send({ type: 'join', code: 'QQQQ', nickname: 'Bob' });
+  lone.send({ type: 'join', code: 'QQ1Q', nickname: 'Bob' });
   const missing = await lone.next('error');
   assert.equal(missing.code, 'room_not_found');
-  assert.match(missing.message, /QQQQ/);
+  assert.match(missing.message, /QQ1Q/);
 
   const { client } = await enter(server.url, { type: 'create', nickname: 'Host' });
   client.send({ type: 'create', nickname: 'Again' });
