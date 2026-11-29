@@ -59,9 +59,10 @@ A small main block runs only when the file is executed directly. It does the fil
   - A browser holding the old cached `index.html` requests `app.js`, which now returns 404, until its cache expires or the page is reloaded.
   - It's one-time and short. Keeping the old files around wouldn't help, because they'd contain the new build and mismatch the old HTML anyway.
 - **[A page deploy can take up to 10 minutes to reach a browser that has the page cached]** → That's unchanged, and now consistent: the browser shows either the whole old page or the whole new one.
+- **[Shipping restarts the server]** → `package.json` is in Render's build filter, and this change edits its `build:client` script, so Render redeploys. Rooms in memory are lost, but their codes and links reopen them. Ship when nobody is playing.
 - **[Debugging a single file in the browser]** → The script is inlined unminified, so it stays readable in developer tools.
 
 ## Migration Plan
 
-1. Ship by pushing to `main`. The Pages workflow redeploys, and Render doesn't restart.
+1. Ship by pushing to `main` when nobody is playing. The Pages workflow redeploys the page, and Render redeploys the server (see Risks).
 2. To roll back, revert the commit, and Pages serves three files again.

@@ -16,8 +16,10 @@
 
 ## 2. Ship
 
-- [ ] 2.1 Push to `main`. The Pages workflow redeploys, and Render doesn't restart. Verify:
+- [x] 2.1 Push to `main`. The Pages workflow redeploys the page. Render redeploys too, which restarts the server, because `package.json` is in its build filter. Verify:
   - CI passes.
-  - The Pages deploy succeeds, and the only deployment for the commit is `github-pages`.
+  - The Pages deploy succeeds.
   - The live `https://trivia.bortnik.org/` has an inline `<script type="module">` and doesn't reference `app.js` or `style.css`.
   - A 400 px screenshot of `https://trivia.bortnik.org/?room=COW` shows the form with "Join room COW".
+
+  Shipped on 2026-11-29 as e05c5c4, and all four checks passed. This task first said Render wouldn't restart and that `github-pages` would be the commit's only deployment. In fact Render deployed too (`main - trivia-server`, finished 09:17 UTC) and restarted the server, because this change edits the `build:client` script in `package.json`.

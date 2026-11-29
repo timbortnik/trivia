@@ -33,6 +33,8 @@ None. This changes how the page is built and delivered, not how the game behaves
   - `build:client` in `package.json` runs it after compiling the client;
   - `npm run client` still serves `dist/client/` for local play.
 - **Tests:** a new `test/build-page.test.ts`. The browser test's static server and allowed-request list keep only the page and the WebSocket.
-- **CI and deployment:** the Pages workflow also runs when the build step changes. Render isn't affected: `tools/` isn't in its build filter, and the server doesn't serve the page.
+- **CI and deployment:**
+  - The Pages workflow also runs when the build step changes.
+  - Render redeploys too, which restarts the server. `tools/` isn't in Render's build filter, but `package.json` is, and this change edits its `build:client` script. The server's code doesn't change, and it doesn't serve the page.
 - **Docs:** the README describes the single file.
 - **A one-time transition:** for up to 10 minutes after this deploy, a browser still holding the old cached `index.html` asks for `app.js`, which no longer exists. A reload fixes it. After that, the problem is gone for good.
