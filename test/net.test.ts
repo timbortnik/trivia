@@ -159,3 +159,31 @@ test('heartbeat: a connection that stops answering pings is closed and the playe
   assert.equal(lively.client.ws.readyState, WebSocket.OPEN);
   lively.client.close();
 });
+
+test('takeover: joining with an away player\'s nickname returns that player with a new token (returning-players)', async (t) => {
+  const server = await startServer({ PLAYER_AWAY_MS: 300, QUESTION_MS: 60_000 });
+  t.after(() => server.close());
+  const host = await enter(server.url, { type: 'create', nickname: 'Host' });
+  const bob = await enter(server.url, { type: 'join', code: host.joined.code, nickname: 'Bob' });
+  host.client.send({ type: 'start' }); // during a game, so Bob isn't removed from the lobby meanwhile
+  await host.client.nextState((s) => s.phase === 'question');
+  bob.client.close();
+  await bob.client.closed;
+  await host.client.nextState((s) => s.players.some((p) => p.id === bob.joined.playerId && !p.connected));
+  await sleep(400); // longer than PLAYER_AWAY_MS
+
+  const back = await enter(server.url, { type: 'join', code: host.joined.code, nickname: 'bob' });
+  assert.equal(back.joined.playerId, bob.joined.playerId, 'the same player');
+  assert.notEqual(back.joined.token, bob.joined.token, 'a new token');
+  assert.equal(back.state.phase, 'question');
+  const seen = await host.client.nextState((s) => s.players.some((p) => p.id === bob.joined.playerId && p.connected));
+  assert.equal(seen.players.filter((p) => p.nickname === 'Bob').length, 1, 'one Bob, not two');
+
+  const old = connect(server.url);
+  await old.opened;
+  old.send({ type: 'rejoin', code: host.joined.code, token: bob.joined.token });
+  assert.equal((await old.next('error')).code, 'room_not_found', 'the old token no longer works');
+  old.close();
+  back.client.close();
+  host.client.close();
+});

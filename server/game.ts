@@ -185,12 +185,18 @@ export function joinRoom(lobby: Lobby, code: string, nickname: string, now: numb
   }
   const name = normalizeNickname(nickname);
   if (!name) return fail('nickname_invalid', `Please enter a nickname of 1–${NICKNAME_MAX} characters.`);
+  // The nickname comes before the room limit: taking over an away player adds no one (returning-players D3).
+  const lower = name.toLowerCase();
+  const namesake = [...room.players.values()].find((p) => p.nickname.toLowerCase() === lower);
+  if (namesake) {
+    if (!isAway(lobby, namesake, now)) return fail('nickname_taken', `The nickname ${name} is taken in this room.`);
+    // The visitor becomes that player. A new token makes it final: the old one stops working.
+    namesake.token = randomUUID();
+    bringBack(lobby, room, namesake, now);
+    return { room, player: namesake };
+  }
   if (room.players.size >= lobby.config.MAX_PLAYERS) {
     return fail('room_full', `Room ${room.code} is full (${lobby.config.MAX_PLAYERS} players).`);
-  }
-  const lower = name.toLowerCase();
-  for (const p of room.players.values()) {
-    if (p.nickname.toLowerCase() === lower) return fail('nickname_taken', `The nickname ${name} is taken in this room.`);
   }
   const player = addPlayer(room, name, now);
   playerConnected(lobby, room, now);

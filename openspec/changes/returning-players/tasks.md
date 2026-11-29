@@ -18,7 +18,7 @@
   - in the lobby, `nextWake` returns the earliest away time.
 
   Verify that `npm test` passes.
-- [ ] 1.3 Takeover (D3): in `joinRoom`, check for a player with the same nickname before checking that the room isn't full. Refuse with `nickname_taken` if that player is connected or not yet away; take them over through `bringBack` with a new token if they are away. In `test/rooms.test.ts`, test:
+- [x] 1.3 Takeover (D3): in `joinRoom`, check for a player with the same nickname before checking that the room isn't full. Refuse with `nickname_taken` if that player is connected or not yet away; take them over through `bringBack` with a new token if they are away. In `test/rooms.test.ts`, test:
   - a takeover keeps the player's id, nickname (in its original capitalisation), score and host role, connects them, and changes the token;
   - the old token's rejoin is refused with `room_not_found`;
   - a takeover works in a room with 20 players, and the room still has 20;

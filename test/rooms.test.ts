@@ -305,3 +305,69 @@ test('back to the lobby: Play again removes players away for 60 s or more and ke
   tick(lobby, room, finalAt + 50_000 + AWAY_MS);
   assert.equal(room.players.has(carol.id), false);
 });
+
+// ---------- taking over an away player (returning-players) ----------
+
+test('back on another device: joining with an away player\'s nickname takes them over (scenario)', () => {
+  const { lobby } = makeLobby({ QUESTION_MS: 600_000 });
+  const { room, host, players: [bob] } = makeRoom(lobby, 'Bob');
+  ok(startGame(lobby, room, host.id, T0));
+  bob.score = 1500;
+  const oldToken = bob.token;
+  disconnect(lobby, room, bob.id, T0);
+  const version = room.version;
+  const { player } = ok(joinRoom(lobby, room.code, 'bOB', T0 + 2 * 60_000));
+  assert.equal(player, bob, 'the same player, not a second Bob');
+  assert.equal(bob.nickname, 'Bob', 'keeps the original capitalisation');
+  assert.equal(bob.score, 1500);
+  assert.equal(bob.connected, true);
+  assert.equal(bob.disconnectedAt, null);
+  assert.notEqual(bob.token, oldToken, 'a new token');
+  assert.equal(room.players.size, 2);
+  assert.ok(room.version > version, 'the others see Bob connected again');
+});
+
+test('the old device comes back after a takeover: its token is refused (scenario)', () => {
+  const { lobby } = makeLobby({ QUESTION_MS: 600_000 });
+  const { room, host, players: [bob] } = makeRoom(lobby, 'Bob');
+  ok(startGame(lobby, room, host.id, T0));
+  const oldToken = bob.token;
+  disconnect(lobby, room, bob.id, T0);
+  ok(joinRoom(lobby, room.code, 'Bob', T0 + AWAY_MS));
+  assert.equal(failure(rejoinRoom(lobby, room.code, oldToken, T0 + AWAY_MS + 1)).code, 'room_not_found');
+  assert.equal(ok(rejoinRoom(lobby, room.code, bob.token, T0 + AWAY_MS + 2)).player, bob, 'the new token works');
+});
+
+test('taking over an away host keeps the host role', () => {
+  const { lobby } = makeLobby();
+  const { room, host } = makeRoom(lobby);
+  disconnect(lobby, room, host.id, T0);
+  const { player } = ok(joinRoom(lobby, room.code, 'host', T0 + 2 * 60_000));
+  assert.equal(player, host);
+  assert.equal(room.hostId, host.id);
+  assert.equal(room.hostLostAt, null);
+});
+
+test('full room: taking over an away player works, and the room still has 20 players (scenario)', () => {
+  const { lobby } = makeLobby({ QUESTION_MS: 600_000 });
+  const { room, host, players } = makeRoom(lobby, ...Array.from({ length: 19 }, (_, i) => `P${i}`));
+  ok(startGame(lobby, room, host.id, T0));
+  const p5 = players[5]!;
+  disconnect(lobby, room, p5.id, T0);
+  assert.equal(failure(joinRoom(lobby, room.code, 'Extra', T0 + AWAY_MS)).code, 'room_full');
+  assert.equal(ok(joinRoom(lobby, room.code, 'p5', T0 + AWAY_MS)).player, p5);
+  assert.equal(room.players.size, 20);
+});
+
+test('nickname of a player who only just dropped is still taken (scenario)', () => {
+  const { lobby } = makeLobby({ QUESTION_MS: 600_000 });
+  const { room, host, players: [bob] } = makeRoom(lobby, 'Bob');
+  ok(startGame(lobby, room, host.id, T0));
+  const token = bob.token;
+  disconnect(lobby, room, bob.id, T0);
+  assert.equal(failure(joinRoom(lobby, room.code, 'Bob', T0 + 30_000)).code, 'nickname_taken');
+  assert.equal(failure(joinRoom(lobby, room.code, 'Bob', T0 + AWAY_MS - 1)).code, 'nickname_taken');
+  assert.equal(bob.connected, false, 'Bob is unchanged');
+  assert.equal(bob.token, token);
+  assert.equal(failure(joinRoom(lobby, room.code, 'HOST', T0 + AWAY_MS)).code, 'nickname_taken', 'a connected player');
+});
