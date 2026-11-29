@@ -15,10 +15,10 @@ Play at **https://trivia.bortnik.org**.
 
 ```
 server/    game server (Node)          → dist/server/
-client/    browser page (HTML, CSS, TS) → dist/client/   (what Pages serves)
+client/    browser page (HTML, CSS, TS) → dist/client/index.html   (one file; what Pages serves)
 shared/    message types used by both (types only)
 test/      unit, network and end-to-end tests; test/browser/ has the Chrome test
-tools/     question report and the rules for the shipped question bank
+tools/     page build step, question report, rules for the shipped question bank
 data/      questions.json, GUIDELINES.md (rules for questions), fact-checks.jsonl (check log)
 ```
 
@@ -119,7 +119,8 @@ Pushes to `main` deploy automatically: client changes go to Pages, and server ch
 2. In DNS, add `CNAME trivia → timbortnik.github.io`.
 3. Once GitHub offers it, turn on **Enforce HTTPS**.
 
-`.github/workflows/pages.yml` builds the page and publishes `dist/client/`. It runs whenever `client/`, `shared/`, `package*.json` or the workflow itself changes, or by hand from the Actions tab.
+`.github/workflows/pages.yml` builds the page and publishes `dist/client/`. It runs whenever `client/`, `shared/`, the page build step (`tools/build-page.*`), `package*.json` or the workflow itself changes, or by hand from the Actions tab.
+- **One file.** `npm run build:client` compiles `client/app.ts`, then `tools/build-page.ts` inlines the script and `client/style.css` into `dist/client/index.html`, which is the only file published. Pages lets browsers cache each file for 10 minutes, so a page made of several files could mix a new `index.html` with an old cached script after a deploy. One file can't.
 - **Two jobs.** One job builds and uploads, and a second deploys. Deploying straight after uploading in the same job fails now and then, because GitHub's artifact list can take a moment to show the upload (actions/deploy-pages#451).
 - **One retry.** If the deploy still can't find the upload, it waits 60 seconds and tries once more.
 

@@ -8,6 +8,8 @@ on:
     paths:
       - 'client/**'
       - 'shared/**'
+      - 'tools/build-page.ts'
+      - 'tools/build-page.tsconfig.json'
       - 'package.json'
       - 'package-lock.json'
       - '.github/workflows/pages.yml'

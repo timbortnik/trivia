@@ -30,11 +30,10 @@ const EXPECTED_LOG = /WebSocket connection to 'ws:\/\/localhost:3000\/ws' failed
 
 // ---------- servers ----------
 
+// The page is one file with its script and styles inlined (single-file-page D4), so nothing else is served.
 const STATIC_FILES: Record<string, [file: string, type: string]> = {
   '/': ['index.html', 'text/html'],
   '/index.html': ['index.html', 'text/html'],
-  '/style.css': ['style.css', 'text/css'],
-  '/app.js': ['app.js', 'text/javascript'],
 };
 
 function listen(server: Server, port: number): Promise<void> {
@@ -451,7 +450,8 @@ test('two players play a game in headless Chrome', { timeout: 180_000 }, async (
 
   await step('no page errors and no unexpected requests', async () => {
     assert.deepEqual(pages.flatMap((page) => page.problems), []);
-    const allowed = new RegExp(`^${site.url}/(\\?room=[A-Z]{4})?$|^${site.url}/(style\\.css|app\\.js)$|^ws://localhost:3000/ws$`);
+    // Only the page and the game WebSocket: a request for app.js or style.css means the page isn't one file.
+    const allowed = new RegExp(`^${site.url}/(\\?room=[A-Z]{4})?$|^ws://localhost:3000/ws$`);
     const unexpected = [...new Set(pages.flatMap((page) => page.requests))].filter((url) => !allowed.test(url));
     assert.deepEqual(unexpected, []);
   });
