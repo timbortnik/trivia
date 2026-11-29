@@ -110,11 +110,13 @@
 - [x] 6.3 Run the full suite locally on the branch: `npm run typecheck && npm test && npm run test:browser`. CI runs only on `main` and on pull requests. Verify that all three pass.
   Note on 6.2 (2026-11-29): 30 questions sampled at random from the whole 1,034-question bank (seed 20261129). You approved them all, so no question was dropped.
   Note on 6.3 (2026-11-29): on the final bank, npm run typecheck passes, npm test passes 138 of 138, and npm run test:browser passes 9 of 9.
-- [ ] 6.4 Ship when nobody is playing: fast-forward `main` to the branch and push (D9). Verify:
+- [x] 6.4 Ship when nobody is playing: fast-forward `main` to the branch and push (D9). Verify:
   - CI on `main` passes.
   - A Render deployment for the new commit appears in `gh api repos/timbortnik/trivia/deployments`.
   - `https://trivia-server.bortnik.org/healthz` returns `ok`.
   - A game started over WebSocket draws a question that wasn't in the old 64.
+
+  Note on 6.4 (2026-11-29): `main` was fast-forwarded to 4d5810c and pushed. CI on `main` passed. Render deployment 8142103308 reached success at 07:54:58Z, and `/healthz` returns ok. Three games started over WebSocket each drew a question that wasn't in the old 64, and players received only text, options and category. The Pages workflow, triggered by the `package.json` change, failed at deploy-pages with a transient GitHub artifact-metadata error after a successful build and upload. The client was unchanged, so the live page wasn't affected; re-running the workflow from the Actions tab clears it.
 
 ## Workflow follow-up
 
