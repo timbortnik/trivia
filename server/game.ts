@@ -236,6 +236,20 @@ function connectedPlayers(room: Room): Player[] {
   return [...room.players.values()].filter((p) => p.connected);
 }
 
+// The one rule for "away": disconnected for PLAYER_AWAY_MS or longer (returning-players D1).
+function isAway(lobby: Lobby, player: Player, now: number): boolean {
+  return player.disconnectedAt !== null && now - player.disconnectedAt >= lobby.config.PLAYER_AWAY_MS;
+}
+
+// In the lobby, away players leave the room. The host stays: once someone else is connected, the
+// role moves on after HOST_GRACE_MS, and the former host is then removed like anyone else (D2).
+function removeAwayPlayers(lobby: Lobby, room: Room, now: number): void {
+  if (room.phase !== 'lobby') return;
+  const away = [...room.players.values()].filter((p) => p.id !== room.hostId && isAway(lobby, p, now));
+  for (const p of away) room.players.delete(p.id);
+  if (away.length > 0) room.version++;
+}
+
 function handOverHostIfDue(lobby: Lobby, room: Room, now: number): void {
   if (room.hostLostAt === null || now - room.hostLostAt < lobby.config.HOST_GRACE_MS) return;
   const successor = connectedPlayers(room)[0]; // Map order = join order
@@ -348,6 +362,7 @@ export function playAgain(lobby: Lobby, room: Room, playerId: string, now: numbe
     p.correctMs = 0;
   }
   room.version++;
+  removeAwayPlayers(lobby, room, now); // back in the lobby, so players away for a while leave (D2)
   return {};
 }
 
@@ -363,6 +378,11 @@ export function nextWake(lobby: Lobby, room: Room): number | null {
     times.push(room.hostLostAt + lobby.config.HOST_GRACE_MS);
   }
   if (room.emptySince !== null) times.push(room.emptySince + lobby.config.ROOM_IDLE_MS);
+  if (room.phase === 'lobby') {
+    for (const p of room.players.values()) {
+      if (p.disconnectedAt !== null && p.id !== room.hostId) times.push(p.disconnectedAt + lobby.config.PLAYER_AWAY_MS);
+    }
+  }
   return times.length ? Math.min(...times) : null;
 }
 
@@ -373,6 +393,7 @@ export function tick(lobby: Lobby, room: Room, now: number): { deleted?: true } 
     return { deleted: true };
   }
   handOverHostIfDue(lobby, room, now);
+  removeAwayPlayers(lobby, room, now); // after the handover, so a replaced host can leave too
   if (room.deadline !== null && now >= room.deadline) {
     if (room.phase === 'question') closeQuestion(lobby, room, now);
     else if (room.phase === 'reveal') endReveal(lobby, room, now);

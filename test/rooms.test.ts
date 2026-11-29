@@ -1,7 +1,8 @@
 // game-rooms spec scenarios.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { createRoom, joinRoom, rejoinRoom, disconnect, tick, findRoom, nextWake } from '../server/game.js';
+import { createRoom, joinRoom, rejoinRoom, disconnect, tick, findRoom, nextWake, startGame, playAgain } from '../server/game.js';
+import type { Lobby, Room } from '../server/game.js';
 import { T0, failure, makeLobby, makeRoom, ok } from './helpers.js';
 
 test('visitor creates a room: 4-letter code without I/O, host role, lobby phase', () => {
@@ -191,6 +192,8 @@ test('abandoned room is deleted after 10 minutes and its code can be reused', ()
   const { room, host, players: [bob] } = makeRoom(lobby, 'Bob');
   disconnect(lobby, room, host.id, T0);
   disconnect(lobby, room, bob.id, T0 + 1000);
+  assert.equal(nextWake(lobby, room), T0 + 61_000, 'first Bob leaves the lobby (returning-players D2)');
+  tick(lobby, room, T0 + 61_000);
   assert.equal(nextWake(lobby, room), T0 + 601_000);
   assert.deepEqual(tick(lobby, room, T0 + 600_999), {});
   assert.ok(findRoom(lobby, room.code));
@@ -206,4 +209,99 @@ test('rejoining a deleted room says it no longer exists', () => {
   const result = rejoinRoom(lobby, room.code, host.token, T0 + 600_001);
   assert.equal(failure(result).code, 'room_not_found');
   assert.match(failure(result).message, /no longer exists/);
+});
+
+// ---------- away players (returning-players) ----------
+
+const AWAY_MS = 60_000; // PLAYER_AWAY_MS default
+
+/** Starts a game and runs its timers until the final results; nobody answers. Returns the time then. */
+function playToFinal(lobby: Lobby, room: Room, hostId: string): number {
+  ok(startGame(lobby, room, hostId, T0));
+  let now = T0;
+  while (room.phase !== 'final') {
+    now = room.deadline ?? now;
+    tick(lobby, room, now);
+  }
+  return now;
+}
+
+test('away player leaves the lobby at 60 s, not before (scenario)', () => {
+  const { lobby } = makeLobby();
+  const { room, players: [bob] } = makeRoom(lobby, 'Bob');
+  disconnect(lobby, room, bob.id, T0);
+  assert.equal(nextWake(lobby, room), T0 + AWAY_MS);
+  tick(lobby, room, T0 + AWAY_MS - 1);
+  assert.ok(room.players.has(bob.id), 'still there at 59 999 ms');
+  const version = room.version;
+  tick(lobby, room, T0 + AWAY_MS);
+  assert.equal(room.players.has(bob.id), false, 'removed at 60 s');
+  assert.ok(room.version > version, 'a new version, so the others see the change');
+  assert.equal(nextWake(lobby, room), null);
+});
+
+test('short drop in the lobby: back within 60 s, still the same player (scenario)', () => {
+  const { lobby } = makeLobby();
+  const { room, players: [bob] } = makeRoom(lobby, 'Bob');
+  disconnect(lobby, room, bob.id, T0);
+  ok(rejoinRoom(lobby, room.code, bob.token, T0 + 30_000));
+  assert.equal(bob.disconnectedAt, null);
+  tick(lobby, room, T0 + AWAY_MS);
+  assert.equal(room.players.get(bob.id), bob);
+});
+
+test('host with nobody to take over stays in the lobby with the host role (scenario)', () => {
+  const { lobby } = makeLobby();
+  const { room, host } = makeRoom(lobby);
+  disconnect(lobby, room, host.id, T0);
+  tick(lobby, room, T0 + 5 * AWAY_MS);
+  assert.equal(room.players.get(host.id), host);
+  assert.equal(room.hostId, host.id);
+});
+
+test('a host who was replaced leaves the lobby at their 60 s mark', () => {
+  const { lobby } = makeLobby();
+  const { room, host, players: [bob] } = makeRoom(lobby, 'Bob');
+  disconnect(lobby, room, host.id, T0);
+  tick(lobby, room, T0 + 15_000);
+  assert.equal(room.hostId, bob.id, 'the role moved after the grace period');
+  assert.equal(nextWake(lobby, room), T0 + AWAY_MS, 'the former host is now an ordinary away player');
+  tick(lobby, room, T0 + AWAY_MS);
+  assert.equal(room.players.has(host.id), false);
+});
+
+test('away during a game: still in the room with the score, during a question and the final results (scenario)', () => {
+  const { lobby } = makeLobby({ QUESTION_MS: 600_000 });
+  const { room, host, players: [bob] } = makeRoom(lobby, 'Bob');
+  ok(startGame(lobby, room, host.id, T0));
+  bob.score = 750;
+  disconnect(lobby, room, bob.id, T0 + 1000);
+  tick(lobby, room, T0 + 5 * 60_000);
+  assert.equal(room.phase, 'question');
+  assert.equal(room.players.get(bob.id), bob, 'kept during a question after 5 minutes');
+  assert.equal(bob.score, 750);
+
+  const { lobby: lobby2 } = makeLobby({ QUESTIONS_PER_GAME: 1 });
+  const { room: room2, host: host2, players: [carol] } = makeRoom(lobby2, 'Carol');
+  const finalAt = playToFinal(lobby2, room2, host2.id);
+  disconnect(lobby2, room2, carol.id, finalAt);
+  tick(lobby2, room2, finalAt + 5 * 60_000);
+  assert.equal(room2.phase, 'final');
+  assert.equal(room2.players.get(carol.id), carol, 'kept during the final results after 5 minutes');
+});
+
+test('back to the lobby: Play again removes players away for 60 s or more and keeps the rest (scenario)', () => {
+  const { lobby } = makeLobby({ QUESTIONS_PER_GAME: 1 });
+  const { room, host, players: [bob, carol, dave] } = makeRoom(lobby, 'Bob', 'Carol', 'Dave');
+  const finalAt = playToFinal(lobby, room, host.id);
+  disconnect(lobby, room, bob.id, finalAt);
+  disconnect(lobby, room, carol.id, finalAt + 50_000);
+  ok(playAgain(lobby, room, host.id, finalAt + AWAY_MS));
+  assert.equal(room.phase, 'lobby');
+  assert.equal(room.players.has(bob.id), false, 'away for 60 s: removed');
+  assert.ok(room.players.has(carol.id), 'away for 10 s: kept for now');
+  assert.ok(room.players.has(dave.id), 'connected: kept');
+  assert.equal(nextWake(lobby, room), finalAt + 50_000 + AWAY_MS, 'Carol leaves at her own 60 s mark');
+  tick(lobby, room, finalAt + 50_000 + AWAY_MS);
+  assert.equal(room.players.has(carol.id), false);
 });

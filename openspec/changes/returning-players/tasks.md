@@ -8,7 +8,7 @@
   - Add the `bringBack` helper, and make `rejoinRoom` use it.
 
   Verify that `npm run typecheck` and `npm test` pass, with no test changed.
-- [ ] 1.2 Removal in the lobby (D2): add `removeAwayPlayers`; call it from `tick` (after the host handover check) and at the end of `playAgain`; and add away times to `nextWake` in the lobby. In `test/rooms.test.ts`, test:
+- [x] 1.2 Removal in the lobby (D2): add `removeAwayPlayers`; call it from `tick` (after the host handover check) and at the end of `playAgain`; and add away times to `nextWake` in the lobby. In `test/rooms.test.ts`, test:
   - a non-host player disconnected in the lobby is still there at 59 999 ms and removed at 60 000 ms, and the room version increases;
   - a player who reconnects within 60 s is still there;
   - a host with nobody connected is never removed;
