@@ -5,7 +5,7 @@
   "description": "Remote multiplayer trivia game",
   "type": "module",
   "engines": {
-    "node": ">=22"
+    "node": ">=22 <27"
   },
   "scripts": {
     "build": "rm -rf dist && npm run build:server && npm run build:client",

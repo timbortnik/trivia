@@ -135,6 +135,14 @@ Node 22 reaches end of life in April 2027, so the service runs on Node 24 LTS. `
 
 Render's Node docs (checked 2026-11-28) show Node 24 is supported; it is Render's own default (24.22.1). `.node-version` takes precedence over `engines` in `package.json`. The docs don't say how a bare `24` resolves. Render resolves version ranges with `node-version-alias`, so it probably means the newest 24.x. Confirm in the first deploy's build log (task 7.5).
 
+*Update 2026-11-29: the service moves to Node 26.*
+- **Why:** per the official Node release schedule, Node 24 entered maintenance on 2026-10-20. Node 26 has been Active LTS since 2026-10-28 and is supported until 2029-04-30, against 2028-04-30 for 24.
+- **What changes:**
+  - `.node-version` is `26`.
+  - `@types/node` is ^26, so the types match production.
+  - `engines.node` is `>=22 <27`. The code still uses nothing newer than Node 22, so local development on 22 keeps working, and Render's docs advise an upper bound.
+- **Confirmation:** the first deploy's build log is the place to confirm Render resolves `26`. The first deploy on 24 resolved to 24.22.3.
+
 ### D14. Patching workflow
 - GitHub Dependabot opens pull requests for `ws` and for the GitHub Actions used by the Pages workflow.
 - Render auto-deploys on pushes to `main` that touch server files (D16). If D13's major-only pin works as expected, each deploy also picks up the newest Node 24 patch.

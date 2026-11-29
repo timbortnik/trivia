@@ -24,7 +24,7 @@ The full plan (requirements, design decisions, tasks) is in `openspec/`.
 
 ## Run it locally
 
-You need Node.js 22 or newer and Python 3 (used only to serve the page locally).
+You need Node.js 22 to 26 and Python 3 (used only to serve the page locally). Production and CI run Node 26, pinned in `.node-version`.
 
 ```sh
 npm install
