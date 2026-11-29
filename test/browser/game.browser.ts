@@ -323,7 +323,8 @@ test('two players play a game in headless Chrome', { timeout: 180_000 }, async (
     await alice.goto(`${site.url}/`);
     await alice.waitFor(noticeMatches('starting'), 'wake-up notice', 8000);
     await alice.type('nickname', 'Alice');
-    await alice.click('create-btn');
+    assert.equal(await alice.text('enter-btn'), 'Create a new room', 'empty code: the button creates');
+    await alice.click('enter-btn');
     await sleep(300);
     assert.ok(await alice.visible('screen-home'), 'form stays usable while waiting');
     game = await startGameServer();
@@ -340,8 +341,9 @@ test('two players play a game in headless Chrome', { timeout: 180_000 }, async (
     await bob.goto(`${site.url}/?room=${code}`);
     await bob.waitFor(shown('screen-home'), 'home');
     assert.equal(await bob.evaluate(`document.getElementById('code').value`), code, 'link pre-fills the code');
+    assert.equal(await bob.text('enter-btn'), `Join room ${code}`, 'code from the link: the button joins');
     await bob.type('nickname', 'Bob');
-    await bob.click('join-btn');
+    await bob.click('enter-btn');
     await bob.waitFor(shown('screen-lobby'), 'Bob in the lobby');
     await alice.waitFor(`document.querySelectorAll('#lobby-players li').length === 2`, 'Alice sees two players');
     assert.equal(await alice.visible('start-btn'), true);
@@ -353,7 +355,7 @@ test('two players play a game in headless Chrome', { timeout: 180_000 }, async (
     await carol.goto(`${site.url}/?room=${code}`);
     await carol.waitFor(shown('screen-home'), 'home');
     await carol.type('nickname', 'alice');
-    await carol.click('join-btn');
+    await carol.click('enter-btn');
     await carol.waitFor(`${shown('error')} && /taken/i.test(document.getElementById('error').innerText)`, 'taken error');
     await carol.close();
     pages.splice(pages.indexOf(carol), 1);
@@ -411,12 +413,15 @@ test('two players play a game in headless Chrome', { timeout: 180_000 }, async (
     game = null;
     await bob.waitFor(noticeMatches('reconnect'), 'reconnecting notice');
     game = await startGameServer();
-    await bob.waitFor(`${shown('screen-home')} && /closed while it was empty/i.test(document.body.innerText)`,
-      'room-closed message', 20_000);
+    await bob.waitFor(`${shown('screen-home')} && ${shown('info')} && ` +
+      `/closed while it was empty/i.test(document.getElementById('info').innerText)`, 'room-closed message', 20_000);
+    assert.match(await bob.text('info'), /Join to open it again\.$/);
+    assert.equal(await bob.visible('error'), false, 'shown as information, not as an error');
+    assert.equal(await bob.text('enter-btn'), `Join room ${code}`);
     assert.equal(await bob.evaluate(`document.getElementById('code').value`), code, 'code kept in the form');
     assert.equal(await bob.evaluate('location.search'), `?room=${code}`, 'link kept in the URL');
     await bob.type('nickname', 'Bob');
-    await bob.click('join-btn');
+    await bob.click('enter-btn');
     await bob.waitFor(shown('screen-lobby'), 'Bob reopens the room');
     assert.equal(await bob.text('lobby-code'), code);
     assert.equal(await bob.visible('start-btn'), true, 'Bob is host of the reopened room');
@@ -428,8 +433,9 @@ test('two players play a game in headless Chrome', { timeout: 180_000 }, async (
     await dana.goto(`${site.url}/?room=${unused}`);
     await dana.waitFor(shown('screen-home'), 'home');
     assert.equal(await dana.evaluate(`document.getElementById('code').value`), unused, 'link pre-fills the code');
+    assert.equal(await dana.text('enter-btn'), `Join room ${unused}`);
     await dana.type('nickname', 'Dana');
-    await dana.click('join-btn');
+    await dana.click('enter-btn');
     await dana.waitFor(shown('screen-lobby'), 'Dana opens the room');
     assert.equal(await dana.text('lobby-code'), unused);
     assert.equal(await dana.visible('start-btn'), true, 'Dana is host');
@@ -437,7 +443,7 @@ test('two players play a game in headless Chrome', { timeout: 180_000 }, async (
     await erin.goto(`${site.url}/?room=${unused}`);
     await erin.waitFor(shown('screen-home'), 'home');
     await erin.type('nickname', 'Erin');
-    await erin.click('join-btn');
+    await erin.click('enter-btn');
     await erin.waitFor(shown('screen-lobby'), 'Erin joins the same room');
     assert.equal(await erin.visible('start-btn'), false, 'Erin is not host');
     await dana.waitFor(`document.querySelectorAll('#lobby-players li').length === 2`, 'Dana sees two players');

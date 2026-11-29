@@ -10,7 +10,7 @@
   - Keep the buttons disabled while a request is pending.
 
   Verify that `npm run typecheck` passes.
-- [ ] 1.3 In `test/browser/game.browser.ts`:
+- [x] 1.3 In `test/browser/game.browser.ts`:
   - Click `enter-btn` instead of `create-btn` and `join-btn`.
   - In the cold-start step, check that the label is "Create a new room" with an empty code.
   - In the join-by-link step, check that it's "Join room CODE" when the link fills the code.
