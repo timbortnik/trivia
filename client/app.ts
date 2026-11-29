@@ -177,10 +177,13 @@ function onError(msg: ErrorMessage): void {
     shownVersion = -1;
     if (msg.code === 'room_not_found') {
       // Keep the code and the link: joining it opens the room again (reopen-rooms-from-links D4).
+      // It's information, not a problem, so it uses the neutral box (one-button-home-form D4).
       $<HTMLInputElement>('code').value = failed.code;
       render(state);
-      showError(`Room ${failed.code} closed while it was empty. Enter a nickname and press Join to open it again.`);
-      $('nickname').focus();
+      const needsNickname = $<HTMLInputElement>('nickname').value.trim() === '';
+      showInfo(`Room ${failed.code} closed while it was empty. ` +
+        `${needsNickname ? 'Enter a nickname and press' : 'Press'} Join to open it again.`);
+      $(needsNickname ? 'nickname' : 'enter-btn').focus();
       return;
     }
     $<HTMLInputElement>('code').value = failed.code;
@@ -202,12 +205,8 @@ function onHomeSubmit(event: SubmitEvent): void {
   clearError();
   const nickname = $<HTMLInputElement>('nickname').value;
   const code = $<HTMLInputElement>('code').value.trim().toUpperCase();
-  const create = (event.submitter as HTMLButtonElement | null)?.value === 'create';
-  if (!create && !code) {
-    showError('Enter a room code to join, or create a new room.');
-    return;
-  }
-  const msg: CreateMessage | JoinMessage = create ? { type: 'create', nickname } : { type: 'join', code, nickname };
+  // An empty code creates a room with a random code; any code joins or reopens that room (D2).
+  const msg: CreateMessage | JoinMessage = code ? { type: 'join', code, nickname } : { type: 'create', nickname };
   if (isOpen()) {
     request(msg);
   } else {
@@ -262,9 +261,15 @@ function render(s: StateMessage | null): void {
   tick();
 }
 
+// The one home-form button says what it will do (one-button-home-form D1).
+function updateEnterLabel(): void {
+  const code = $<HTMLInputElement>('code').value.trim().toUpperCase();
+  $('enter-btn').textContent = code ? `Join room ${code}` : 'Create a new room';
+}
+
 function renderHome(): void {
-  $<HTMLButtonElement>('join-btn').disabled = awaiting !== null;
-  $<HTMLButtonElement>('create-btn').disabled = awaiting !== null;
+  $<HTMLButtonElement>('enter-btn').disabled = awaiting !== null;
+  updateEnterLabel();
   let status = '';
   if (awaiting) {
     status = awaiting.type === 'create' ? 'Creating a room…' : `Joining room ${awaiting.code}…`;
@@ -421,13 +426,24 @@ function setNotice(text: string | null, offerReload = false): void {
 }
 
 function showError(text: string): void {
+  clearError();
   $('error').textContent = text;
   $('error').hidden = false;
 }
 
+// Information that needs no alarm, in the neutral box (one-button-home-form D4).
+function showInfo(text: string): void {
+  clearError();
+  $('info').textContent = text;
+  $('info').hidden = false;
+}
+
+// Clears both the error and the information message.
 function clearError(): void {
-  $('error').hidden = true;
-  $('error').textContent = '';
+  for (const id of ['error', 'info']) {
+    $(id).hidden = true;
+    $(id).textContent = '';
+  }
 }
 
 // ---- Token storage (design D17: key trivia:token:<CODE>) ---------------------
@@ -462,6 +478,7 @@ function removeToken(code: string): void {
 // ---- Start -------------------------------------------------------------------
 
 $<HTMLFormElement>('home-form').addEventListener('submit', onHomeSubmit);
+$('code').addEventListener('input', updateEnterLabel);
 optionButtons.forEach((button, i) => button.addEventListener('click', () => answer(i)));
 $('start-btn').addEventListener('click', () => sendAction({ type: 'start' }));
 $('again-btn').addEventListener('click', () => sendAction({ type: 'playAgain' }));

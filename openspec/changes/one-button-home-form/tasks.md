@@ -3,7 +3,7 @@
 ## 1. One button, a hint and a neutral message
 
 - [x] 1.1 In `client/index.html`, replace `#join-btn`, `.or` and `#create-btn` with one primary submit button, `#enter-btn` (D1). Add `#code-hint` under `#code`, linked with `aria-describedby` (D3), and an `#info` element with `role="status"` next to `#error` (D4). In `client/style.css`, add `.hint` (muted, small) and `.info`, which uses the existing `--surface`, `--border` and `--text` tokens, and drop the unused `.or` rule. Verify that `npm run build:client` passes and that `dist/client/index.html` has one submit button.
-- [ ] 1.2 In `client/app.ts`:
+- [x] 1.2 In `client/app.ts`:
   - Add `updateEnterLabel()` and call it on `#code` input, in `renderHome()`, and wherever the page sets the code (D1).
   - In `onHomeSubmit`, send `create` for an empty code and `join` otherwise, and remove the empty-code error (D2).
   - Add `showInfo()`, make `clearError()` clear both messages, and show the closed-room message through `showInfo()`. The wording depends on whether the nickname is empty, and so does where focus goes (D4).
