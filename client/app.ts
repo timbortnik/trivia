@@ -83,7 +83,7 @@ function onOpen(): void {
   everConnected = true;
   retryMs = FIRST_RETRY_MS;
   setNotice(null);
-  const token = roomCode ? readToken(roomCode) : null;
+  const token = roomCode ? readStored(tokenKey(roomCode)) : null;
   if (token) {
     request({ type: 'rejoin', code: roomCode, token });
   } else if (queued) {
@@ -149,7 +149,10 @@ function onMessage(event: MessageEvent<string>): void {
 
 function onJoined(msg: JoinedMessage): void {
   roomCode = msg.code;
-  writeToken(msg.code, msg.token);
+  writeStored(tokenKey(msg.code), msg.token);
+  // The server accepted this nickname, so offer it next time (returning-players D6). A rejoin
+  // doesn't change the nickname, and a refused one never gets here.
+  if (awaiting && awaiting.type !== 'rejoin') writeStored(NICKNAME_KEY, awaiting.nickname.trim());
   history.replaceState(null, '', `${location.pathname}?room=${encodeURIComponent(msg.code)}`);
   awaiting = null;
   queued = null;
@@ -172,7 +175,7 @@ function onError(msg: ErrorMessage): void {
   awaiting = null;
   if (failed && failed.type === 'rejoin') {
     // The stored token is no good any more: forget it and fall back to the home form.
-    removeToken(failed.code);
+    removeStored(tokenKey(failed.code));
     state = null;
     shownVersion = -1;
     if (msg.code === 'room_not_found') {
@@ -239,7 +242,7 @@ async function copyLink(): Promise<void> {
 
 function render(s: StateMessage | null): void {
   if (!s) {
-    if (roomCode && readToken(roomCode)) {
+    if (roomCode && readStored(tokenKey(roomCode))) {
       $('rejoin-code').textContent = roomCode;
       showScreen('rejoin');
     } else {
@@ -446,30 +449,33 @@ function clearError(): void {
   }
 }
 
-// ---- Token storage (design D17: key trivia:token:<CODE>) ---------------------
+// ---- Storage: player tokens (design D17) and the last nickname (returning-players D6) ----
 // localStorage can be blocked by browser settings; the game still works then,
-// only a refresh cannot rejoin.
+// only a refresh cannot rejoin and the nickname isn't filled in.
 
-function readToken(code: string): string | null {
+const tokenKey = (code: string) => `trivia:token:${code}`;
+const NICKNAME_KEY = 'trivia:nickname';
+
+function readStored(key: string): string | null {
   try {
-    return localStorage.getItem(`trivia:token:${code}`);
+    return localStorage.getItem(key);
   } catch (err) {
     console.warn('Cannot read localStorage:', err);
     return null;
   }
 }
 
-function writeToken(code: string, token: string): void {
+function writeStored(key: string, value: string): void {
   try {
-    localStorage.setItem(`trivia:token:${code}`, token);
+    localStorage.setItem(key, value);
   } catch (err) {
-    console.warn('Cannot write localStorage; a refresh will not rejoin:', err);
+    console.warn('Cannot write localStorage:', err);
   }
 }
 
-function removeToken(code: string): void {
+function removeStored(key: string): void {
   try {
-    localStorage.removeItem(`trivia:token:${code}`);
+    localStorage.removeItem(key);
   } catch (err) {
     console.warn('Cannot write localStorage:', err);
   }
@@ -486,6 +492,9 @@ $('copy-btn').addEventListener('click', () => void copyLink());
 $('reload-btn').addEventListener('click', () => location.reload());
 
 $<HTMLInputElement>('code').value = roomCode;
+// Offer the last accepted nickname, unless the browser has already filled the field (D6).
+const nicknameInput = $<HTMLInputElement>('nickname');
+if (!nicknameInput.value) nicknameInput.value = readStored(NICKNAME_KEY) ?? '';
 render(state);
 connect();
 setInterval(tick, 250);

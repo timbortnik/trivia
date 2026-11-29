@@ -28,7 +28,7 @@
 
 ## 2. Client: returning players
 
-- [ ] 2.1 Shared storage and the remembered nickname (D6):
+- [x] 2.1 Shared storage and the remembered nickname (D6):
   - Replace the three token functions in `client/app.ts` with `readStored`, `writeStored` and `removeStored`, each taking a key.
   - In `onJoined`, save the trimmed nickname of an answered `create` or `join` under `trivia:nickname`.
   - At start-up, fill the nickname field from storage if it's empty.
