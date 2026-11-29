@@ -52,11 +52,20 @@
 
 ## 3. Ship
 
-- [ ] 3.1 Ask the user to confirm nobody is playing, then push to `main`. Before pushing, list the changed files against Render's build filter and the Pages workflow's `paths`: both deploys are expected. Verify:
+- [x] 3.1 Ask the user to confirm nobody is playing, then push to `main`. Before pushing, list the changed files against Render's build filter and the Pages workflow's `paths`: both deploys are expected. Verify:
   - CI passes.
   - The commit has a successful `main - trivia-server` deployment and a successful `github-pages` deployment.
   - `https://trivia-server.bortnik.org/healthz` returns 200.
   - In headless Chrome against the live site, creating a room as `Smoke` and then opening the home page again shows `Smoke` in the nickname field.
+
+  Shipped on 2026-11-29 as 137f7a5, after the user confirmed nobody was playing.
+  - The changed files included `server/` (Render) and `client/` (Pages), so both deploys were expected.
+  - CI run 46253122937 passed, and so did the Pages run.
+  - Both deployments succeeded: `main - trivia-server` at 10:36:33 UTC and `github-pages` at 10:36:41 UTC.
+  - `/healthz` returned 200.
+  - In headless Chrome, the nickname field was empty on a first visit. After creating room DDRS as `Smoke`, the next visit showed `Smoke`.
+  - Extra live check over WebSocket: in a lobby, the host saw Bob join, saw him disconnected about 10 s after his connection closed, and saw him removed 70.2 s after the close, which is 60 s after he was marked disconnected.
+  - In five more rounds, the host saw Bob join within about 0.5 s each time. Two earlier attempts had failed because of a bug in that first check script, which also matched a stale snapshot when run against a local server.
 
 ## Workflow follow-up
 
