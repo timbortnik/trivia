@@ -23,7 +23,7 @@ tools/     page build step, question report, rules for the shipped question bank
 data/      questions.json, GUIDELINES.md (rules for questions), fact-checks.jsonl (check log)
 ```
 
-The full plan (requirements, design decisions, tasks) is in `openspec/`.
+The plan is in `openspec/`: the current requirements in `openspec/specs/`, and each change's proposal, design decisions and tasks in `openspec/changes/` (finished changes in `openspec/changes/archive/`).
 
 ## Run it locally
 
@@ -49,7 +49,7 @@ npm run test:browser   # build, then play a game in headless Chrome
 ```
 
 - `npm test` runs on Node's built-in test runner. It covers the game rules with a fake clock, the network protocol, the question file checks, and a whole game over real WebSockets. It also holds the shipped `data/questions.json` to the bank's rules: at least 1,000 questions, every category at its target, the difficulty mix, the length limits, and the wording rules (see Questions below).
-- `npm run test:browser` runs two players in headless Google Chrome against the real server. It checks the wake-up notice, joining by link, a full game, refreshing mid-question, coming back from another device by nickname, the remembered nickname, a second tab, and a server restart.
+- `npm run test:browser` runs two players in headless Google Chrome against the real server. It checks the wake-up notice, joining by link, a refused duplicate nickname, a full game, refreshing mid-question, coming back from another device by nickname, Play again, the remembered nickname, a second tab, a server restart, and a link to an unused code. It also fails on any page error or unexpected network request.
   - It needs `google-chrome` on your `PATH`, or set `CHROME_PATH=/path/to/chrome`.
   - It uses port 3000, so stop `npm start` first.
   - If it fails, it saves a screenshot of each page to `test-results/`.
@@ -129,7 +129,7 @@ Pushes to `main` deploy automatically: client changes go to Pages, and server ch
 1. In Render, create a new Blueprint from this repository. It reads `render.yaml`: free plan, Node, health check on `/healthz`.
 2. In DNS, add the CNAME Render shows for `trivia-server.bortnik.org`, then wait for the TLS certificate.
 
-Render installs the dev dependencies, runs `npm run build:server`, removes the dev dependencies again, and starts `node dist/server/index.js`. The build filter in `render.yaml` means a push that only changes the page doesn't restart the server, so games in progress aren't interrupted. Changes under `data/` do restart it, so update the questions when nobody is playing. Render takes the Node version from `.node-version`, and the first lines of each deploy log show it ("Using Node.js version …").
+Render installs the dev dependencies, runs `npm run build:server`, removes the dev dependencies again, and starts `node dist/server/index.js`. The build filter in `render.yaml` means a push that only changes the page doesn't restart the server, so games in progress aren't interrupted. Changes under `data/`, or to `package.json` or `package-lock.json` (Dependabot updates included), do restart it, so push them when nobody is playing. The full list of paths is in `render.yaml`. Render takes the Node version from `.node-version`, and the first lines of each deploy log show it ("Using Node.js version …").
 
 **Cold starts:** Render's free plan puts the server to sleep after 15 minutes without players, and waking it takes about a minute. The page shows a "game server is starting" message meanwhile, so open the link a minute before you want to play. A link shared hours earlier still works; whoever joins first reopens the room.
 
