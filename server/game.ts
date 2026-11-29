@@ -18,6 +18,8 @@ export interface Player {
   token: string;
   nickname: string;
   connected: boolean;
+  /** When the server noticed the connection was lost; null while connected (returning-players D1). */
+  disconnectedAt: number | null;
   score: number;
   /** Total answer time across correct answers; breaks ties in the standings. */
   correctMs: number;
@@ -115,6 +117,7 @@ function addPlayer(room: Room, nickname: string, now: number): Player {
     token: randomUUID(),
     nickname,
     connected: true,
+    disconnectedAt: null,
     score: 0,
     correctMs: 0,
     joinedAt: now,
@@ -198,10 +201,17 @@ export function rejoinRoom(lobby: Lobby, code: string, token: string, now: numbe
   const room = findRoom(lobby, code);
   const player = room && [...room.players.values()].find((p) => p.token === token);
   if (!room || !player) return fail('room_not_found', `Room ${String(code).trim().toUpperCase()} no longer exists.`);
+  bringBack(lobby, room, player, now);
+  return { room, player };
+}
+
+// The one way back into a room for an existing player: a rejoin with the token, or a takeover
+// by nickname (returning-players D4).
+function bringBack(lobby: Lobby, room: Room, player: Player, now: number): void {
   player.connected = true;
+  player.disconnectedAt = null;
   if (player.id === room.hostId) room.hostLostAt = null;
   playerConnected(lobby, room, now);
-  return { room, player };
 }
 
 // Shared bookkeeping after someone joins or comes back.
@@ -215,6 +225,7 @@ export function disconnect(lobby: Lobby, room: Room, playerId: string, now: numb
   const player = room.players.get(playerId);
   if (!player || !player.connected) return;
   player.connected = false;
+  player.disconnectedAt = now;
   if (playerId === room.hostId) room.hostLostAt = now;
   if (connectedPlayers(room).length === 0) room.emptySince = now;
   room.version++;

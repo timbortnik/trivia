@@ -9,6 +9,7 @@ export const DEFAULTS = Object.freeze({
   REVEAL_MS: 8_000,
   HEARTBEAT_MS: 25_000,
   HOST_GRACE_MS: 15_000,
+  PLAYER_AWAY_MS: 60_000, // disconnected this long: removed in the lobby, nickname can be taken over
   ROOM_IDLE_MS: 600_000,
   MAX_MESSAGE_BYTES: 4_096,
 });

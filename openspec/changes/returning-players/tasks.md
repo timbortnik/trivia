@@ -2,7 +2,7 @@
 
 ## 1. Server: away players
 
-- [ ] 1.1 Groundwork (D1, D4):
+- [x] 1.1 Groundwork (D1, D4):
   - Add `PLAYER_AWAY_MS: 60_000` to `DEFAULTS` in `server/config.ts`.
   - Add `disconnectedAt` to `Player`: set by `disconnect`, `null` otherwise.
   - Add the `bringBack` helper, and make `rejoinRoom` use it.
