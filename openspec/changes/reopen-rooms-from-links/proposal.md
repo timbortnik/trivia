@@ -7,7 +7,8 @@ A room lives only in the server's memory. It's deleted 10 minutes after its last
 ## What Changes
 
 - Joining a room code that isn't in use opens a fresh room with that code, and the person joining becomes its host. This happens whether the code comes from a shared link or is typed into the Room code box.
-- A code that can't be a room code (not 4 letters, or containing I, O, digits or other characters) is still refused with `room_not_found`, with a message saying what a room code looks like.
+- Any 4 letters A–Z work when joining, including I and O, so a room can have a memorable code someone chose, like CORE. Codes the server generates for Create a new room still avoid I and O.
+- Anything that isn't exactly 4 letters A–Z (such as `AB1D`) is still refused with `room_not_found`, with a message saying what a room code looks like.
 - The 100-room limit still applies. Opening a room when it's reached is refused with `server_full`, as creating one is.
 - Rejoining with a saved token still fails for a room that's gone, because a token belongs to the old room. The page then keeps the code and the link, and tells the player to press Join to open the room again. Today it clears both and offers to create a new room.
 - **BREAKING (behavior):** a typed code that matches no room no longer gives an error. A typo, such as ABDC instead of ABCD, opens a new empty room, and its creator is alone in it. This was chosen on purpose, over reopening only from links.

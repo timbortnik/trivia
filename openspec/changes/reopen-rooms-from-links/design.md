@@ -32,7 +32,9 @@ See proposal.md for the motivation and the spec delta for the behavior.
 - **Reopening on `rejoin`:** a rejoin carries a token for the old room but no nickname, so it can't create a player. The client falls back to `join` instead (D4).
 
 ### D2. Code validation
-- **The rule:** after trimming and uppercasing, a code must be exactly 4 characters, all from `CODE_LETTERS`, the same set `newCode` uses. Anything else gets `room_not_found` with a message like "There's no room AB1D. Room codes are 4 letters (no I or O)."
+- **The rule:** after trimming and uppercasing, a code must be exactly 4 letters A–Z. Anything else gets `room_not_found` with the message "Room AB1D does not exist. Room codes are 4 letters."
+- **Why it's wider than `CODE_LETTERS`:** codes the server generates still come from `CODE_LETTERS`, without I and O, which are easy to misread as 1 and 0 when a code is read aloud. But a code someone chose for a link, like CORE, must work when joining.
+- *Update 2026-11-29:* this rule originally used `CODE_LETTERS`, so `?room=CORE` was refused after shipping. It was widened to A–Z for joining, while generation was left unchanged.
 - **Why `room_not_found`:** no room can have that code, and keeping the existing error code means no protocol change. The client already shows `message` for any error.
 - **Rooms that already exist:** they're looked up exactly as before, so joining an existing room behaves identically.
 

@@ -30,6 +30,19 @@
 
   Note on 3.1 (2026-11-29): locally, the type check passes, 143 of 143 unit tests and 10 of 10 browser tests pass. `main` was fast-forwarded to 46b7b58 and pushed. CI passed, the Pages deploy succeeded, Render deployment 8142569313 reached success, and `/healthz` returns ok. On the live server, `join` with the unused code `txmx` got `joined` for room TXMX, with a lobby `state` where the joiner is host and the only player. `join` with `AB1D` got `room_not_found`: "Room AB1D does not exist. Room codes are 4 letters, without I or O." The live page serves the new "closed while it was empty" message.
 
+## 4. Allow I and O in joined codes
+
+- [x] 4.1 In `server/game.ts`, check joined codes against exactly 4 letters A–Z, while `newCode` keeps `CODE_LETTERS` (D2). The invalid-code message becomes "Room X does not exist. Room codes are 4 letters." In `test/rooms.test.ts`:
+  - Drop `ABCO` and `ABCI` from the invalid-code list, and match the new message.
+  - Add the spec scenario "Chosen word with I or O": `core` opens `CORE` with the visitor as host.
+  - Keep a test that generated codes contain no I or O.
+
+  Update the README sentence about room codes. Verify that `npm run typecheck`, `npm test` and `npm run test:browser` pass.
+- [ ] 4.2 Push to `main` when nobody is playing, which restarts the Render server. Verify:
+  - CI passes.
+  - The Render deployment reaches success, and `/healthz` returns `ok`.
+  - On the live server, `join` with `CORE` opens room CORE (or joins it if it exists) with a `state`, and `join` with `AB1D` gets `room_not_found` with the new message.
+
 ## Workflow follow-up
 
 - Archive `add-multiplayer-trivia` first, after its smoke test with colleagues. This change's `game-rooms` delta needs that spec to exist.

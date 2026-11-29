@@ -26,6 +26,7 @@ test('room codes are unique among existing rooms', () => {
   const codes = new Set();
   for (let i = 0; i < 100; i++) codes.add(ok(createRoom(lobby, `P${i}`, T0)).room.code);
   assert.equal(codes.size, 100);
+  for (const code of codes) assert.match(String(code), /^[A-HJ-NP-Z]{4}$/, 'generated codes avoid I and O');
 });
 
 test('join by code is case-insensitive', () => {
@@ -62,12 +63,20 @@ test('a link to a room that was deleted opens it again; the next visitor joins i
   assert.equal(reopened.room.players.size, 2);
 });
 
+test('a chosen word with I or O, like CORE, opens that room (scenario)', () => {
+  const { lobby } = makeLobby();
+  const { room, player } = ok(joinRoom(lobby, 'core', 'Bob', T0));
+  assert.equal(room.code, 'CORE');
+  assert.equal(room.hostId, player.id);
+  assert.equal(ok(joinRoom(lobby, 'LION', 'Cara', T0)).room.code, 'LION');
+});
+
 test('a code that cannot be a room code is refused with room_not_found and opens nothing (scenario)', () => {
   const { lobby } = makeLobby();
-  for (const code of ['ABC', 'ABCO', 'ABCI', 'AB1D', 'ABCDE', '', '  ']) {
+  for (const code of ['ABC', 'AB1D', 'ABCDE', 'AB-D', 'ÄBCD', '', '  ']) {
     const result = failure(joinRoom(lobby, code, 'Bob', T0));
     assert.equal(result.code, 'room_not_found', JSON.stringify(code));
-    assert.match(result.message, /4 letters, without I or O/, JSON.stringify(code));
+    assert.match(result.message, /Room codes are 4 letters\.$/, JSON.stringify(code));
   }
   assert.match(failure(joinRoom(lobby, 'ab1d', 'Bob', T0)).message, /^Room AB1D does not exist\./);
   assert.equal(lobby.rooms.size, 0);

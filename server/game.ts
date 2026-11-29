@@ -123,11 +123,12 @@ function addPlayer(room: Room, nickname: string, now: number): Player {
   return player;
 }
 
-// The code in canonical form if it can be a room code (4 letters from CODE_LETTERS), else null.
+// The code in canonical form if it can be joined: exactly 4 letters A–Z, else null. This is wider
+// than CODE_LETTERS on purpose: generated codes avoid I and O (easy to misread as 1 and 0), but a
+// code someone chose for a link, like CORE, must work (reopen-rooms-from-links D2).
 function normalizeCode(code: string): string | null {
   const upper = String(code).trim().toUpperCase();
-  if (upper.length !== CODE_LENGTH || [...upper].some((letter) => !CODE_LETTERS.includes(letter))) return null;
-  return upper;
+  return new RegExp(`^[A-Z]{${CODE_LENGTH}}$`).test(upper) ? upper : null;
 }
 
 export function createRoom(lobby: Lobby, nickname: string, now: number): Entered | Failure {
@@ -177,7 +178,7 @@ export function joinRoom(lobby: Lobby, code: string, nickname: string, now: numb
     if (valid) return openRoom(lobby, valid, nickname, now);
     const shown = String(code).trim().toUpperCase();
     return fail('room_not_found',
-      `${shown ? `Room ${shown} does not exist.` : 'Enter a room code.'} Room codes are 4 letters, without I or O.`);
+      `${shown ? `Room ${shown} does not exist.` : 'Enter a room code.'} Room codes are 4 letters.`);
   }
   const name = normalizeNickname(nickname);
   if (!name) return fail('nickname_invalid', `Please enter a nickname of 1–${NICKNAME_MAX} characters.`);

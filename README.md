@@ -8,7 +8,7 @@ Play at **https://trivia.bortnik.org**.
 
 - **Page**: the browser client, served by GitHub Pages at `trivia.bortnik.org`.
 - **Game server**: one Node process on Render's free plan at `trivia-server.bortnik.org`. It holds every room in memory and decides everything: phases, timers, scores.
-- **Rooms and links**: a room exists only in the server's memory. It closes 10 minutes after its last player leaves, and whenever the server sleeps or restarts. Its code and link keep working anyway: the first person to join a code whose room has closed opens it again as host, and the others join as usual. Room codes are 4 letters without I or O; anything else is refused. A game in progress isn't kept across a restart, only the room's code.
+- **Rooms and links**: a room exists only in the server's memory. It closes 10 minutes after its last player leaves, and whenever the server sleeps or restarts. Its code and link keep working anyway: the first person to join a code whose room has closed opens it again as host, and the others join as usual. Any 4 letters work as a code, so you can share a memorable link like `?room=CORE`; anything else is refused. Codes the server picks for a new room leave out I and O, which are easy to misread as 1 and 0. A game in progress isn't kept across a restart, only the room's code.
 - **Connection**: each browser opens one outgoing secure WebSocket to the server. That works from behind home routers and firewalls without any setup.
 - **Code**: TypeScript compiled with plain `tsc`, with no bundler and no frameworks. The only runtime dependency is [`ws`](https://github.com/websockets/ws).
 - **One shared contract**: client and server share the message types in `shared/protocol.ts`, so if they disagree about a message, the build fails.
