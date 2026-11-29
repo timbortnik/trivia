@@ -106,8 +106,10 @@
 
 - [x] 6.1 Render the 10 longest questions and options from the report in headless Chrome at 400 px width, and save screenshots to the scratchpad. If any text overflows, add `overflow-wrap: anywhere` to `.option .text`. Verify from the screenshots that nothing overflows.
   Note on 6.1 (2026-11-29): 20 questions were rendered with the real index.html and style.css in headless Chrome at 400 px: the 10 longest texts, the questions with the 10 longest options, and those with the longest unbroken words ("Entscheidungsproblem", "Hertzsprung–Russell", "Knuth–Morris–Pratt"). A script on each page reported no sideways scrolling and no element wider than its box, and screenshots confirmed it. No style change was needed.
-- [ ] 6.2 Your final spot check: 30 randomly sampled questions from the whole bank, with the seed noted under this task. Verify that you approve, or that the questions you flag are dropped and the counts still meet the targets.
-- [ ] 6.3 Run the full suite locally on the branch: `npm run typecheck && npm test && npm run test:browser`. CI runs only on `main` and on pull requests. Verify that all three pass.
+- [x] 6.2 Your final spot check: 30 randomly sampled questions from the whole bank, with the seed noted under this task. Verify that you approve, or that the questions you flag are dropped and the counts still meet the targets.
+- [x] 6.3 Run the full suite locally on the branch: `npm run typecheck && npm test && npm run test:browser`. CI runs only on `main` and on pull requests. Verify that all three pass.
+  Note on 6.2 (2026-11-29): 30 questions sampled at random from the whole 1,034-question bank (seed 20261129). You approved them all, so no question was dropped.
+  Note on 6.3 (2026-11-29): on the final bank, npm run typecheck passes, npm test passes 138 of 138, and npm run test:browser passes 9 of 9.
 - [ ] 6.4 Ship when nobody is playing: fast-forward `main` to the branch and push (D9). Verify:
   - CI on `main` passes.
   - A Render deployment for the new commit appears in `gh api repos/timbortnik/trivia/deployments`.
