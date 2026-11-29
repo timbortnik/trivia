@@ -7,10 +7,13 @@ import { fileURLToPath } from 'node:url';
 import { drawQuestions, loadQuestions, QuestionFileError } from '../server/questions.js';
 import type { DrawnQuestion } from '../server/questions.js';
 import {
+  CATEGORY_TARGETS,
+  MIN_SHIPPED_QUESTIONS,
   categoryAndDifficultyProblems,
   lengthProblems,
   negativeWordingProblems,
   optionOrderProblems,
+  targetProblems,
   type RawQuestion,
 } from '../tools/bank-rules.js';
 
@@ -595,9 +598,47 @@ describe('drawQuestions', () => {
 });
 
 describe('starter question file', () => {
-  test('data/questions.json is valid and has at least 50 questions (scenario: fresh deployment)', () => {
+  test('data/questions.json is valid and has at least 1,000 questions (scenario: fresh deployment)', () => {
     const bank = loadQuestions(REAL_FILE);
-    assert.ok(bank.length >= 50, `found ${bank.length}`);
+    assert.ok(bank.length >= MIN_SHIPPED_QUESTIONS, `found ${bank.length}`);
+  });
+
+  test('category targets and difficulty mix are met (scenarios: category targets, difficulty mix)', () => {
+    const shipped = JSON.parse(fs.readFileSync(REAL_FILE, 'utf8')) as RawQuestion[];
+    assert.deepEqual(targetProblems(shipped), []);
+  });
+
+  test('a bank one question short of a category target fails', () => {
+    // Build a bank that meets every target exactly, at a 25/50/25 mix, then remove one Design question.
+    const bank: RawQuestion[] = [];
+    for (const [category, target] of Object.entries(CATEGORY_TARGETS)) {
+      for (let i = 0; i < target; i++) {
+        const difficulty = i % 4 === 0 ? 'easy' : i % 4 === 3 ? 'hard' : 'medium';
+        bank.push({ text: `${category} ${i}?`, options: ['A', 'B', 'C', 'D'], correct: 0, category, difficulty });
+      }
+    }
+    assert.deepEqual(targetProblems(bank), []);
+    const short = bank.filter((entry, index) => !(entry.category === 'Design' && index === bank.findIndex((e) => e.category === 'Design')));
+    assert.deepEqual(targetProblems(short), [
+      `${short.length} questions (at least 1000 required)`,
+      'Design has 59 questions (target 60)',
+    ]);
+  });
+
+  test('a difficulty mix outside the bounds fails', () => {
+    const bank: RawQuestion[] = Array.from({ length: 1000 }, (_, i) => ({
+      text: `Q${i}?`,
+      options: ['A', 'B', 'C', 'D'],
+      correct: 0,
+      category: 'Science',
+      difficulty: i < 400 ? 'easy' : 'medium',
+    }));
+    const problems = targetProblems(bank).filter((problem) => !problem.includes(' has '));
+    assert.deepEqual(problems, [
+      'easy is 40.0% of questions (allowed 20–30%)',
+      'medium is 60.0% of questions (allowed 45–55%)',
+      'hard is 0.0% of questions (allowed 20–30%)',
+    ]);
   });
 
   test('no starter question appears twice', () => {

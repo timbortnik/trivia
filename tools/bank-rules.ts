@@ -107,6 +107,33 @@ export function negativeWordingProblems(bank: readonly RawQuestion[]): string[] 
   });
 }
 
+export const MIN_SHIPPED_QUESTIONS = 1000;
+
+/**
+ * At least 1,000 questions, every category at or above its target, and the difficulty mix
+ * within bounds (spec "Starter question set"). Problems are about the whole bank, not entries.
+ */
+export function targetProblems(bank: readonly RawQuestion[]): string[] {
+  const problems: string[] = [];
+  if (bank.length < MIN_SHIPPED_QUESTIONS) {
+    problems.push(`${bank.length} questions (at least ${MIN_SHIPPED_QUESTIONS} required)`);
+  }
+  for (const [category, target] of Object.entries(CATEGORY_TARGETS)) {
+    const count = bank.filter((entry) => entry.category === category).length;
+    if (count < target) problems.push(`${category} has ${count} questions (target ${target})`);
+  }
+  for (const difficulty of DIFFICULTIES) {
+    const [min, max] = DIFFICULTY_SHARES[difficulty];
+    const share = bank.length === 0 ? 0 : bank.filter((entry) => entry.difficulty === difficulty).length / bank.length;
+    if (share < min || share > max) {
+      problems.push(
+        `${difficulty} is ${(share * 100).toFixed(1)}% of questions (allowed ${Math.round(min * 100)}–${Math.round(max * 100)}%)`,
+      );
+    }
+  }
+  return problems;
+}
+
 function optionsOf(entry: RawQuestion): string[] {
   return Array.isArray(entry.options) ? entry.options.map(String) : [];
 }

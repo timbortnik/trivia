@@ -6130,5 +6130,1111 @@
     "correct": 2,
     "category": "Arts & Literature",
     "difficulty": "hard"
+  },
+  {
+    "text": "In tennis, what is a serve called that wins the point because the receiver fails to touch it?",
+    "options": ["Let", "Ace", "Lob", "Fault"],
+    "correct": 1,
+    "category": "Sports",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which player scored the \"Hand of God\" goal for Argentina at the 1986 World Cup?",
+    "options": ["Mario Kempes", "Jorge Valdano", "Diego Maradona", "Gabriel Batistuta"],
+    "correct": 2,
+    "category": "Sports",
+    "difficulty": "easy"
+  },
+  {
+    "text": "In an athletics relay race, what does each runner pass to the next runner?",
+    "options": ["Torch", "Flag", "Ribbon", "Baton"],
+    "correct": 3,
+    "category": "Sports",
+    "difficulty": "easy"
+  },
+  {
+    "text": "What is the length of one lap of the inside lane on a standard outdoor athletics track?",
+    "options": ["400 m", "200 m", "300 m", "500 m"],
+    "correct": 0,
+    "category": "Sports",
+    "difficulty": "easy"
+  },
+  {
+    "text": "In tennis, what is it called when a serve touches the net and still lands in the correct service box?",
+    "options": ["Fault", "Foot fault", "Let", "Ace"],
+    "correct": 2,
+    "category": "Sports",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In football (soccer), how far is the penalty mark from the goal line?",
+    "options": ["9 m", "11 m", "16.5 m", "10 m"],
+    "correct": 1,
+    "category": "Sports",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In which year was the video assistant referee (VAR) first used at a men's FIFA World Cup?",
+    "options": ["2010", "2014", "2022", "2018"],
+    "correct": 3,
+    "category": "Sports",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which country hosted the men's FIFA World Cup in both 1970 and 1986?",
+    "options": ["Mexico", "Spain", "Italy", "Chile"],
+    "correct": 0,
+    "category": "Sports",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In 2022, which country became the first African team to reach a men's World Cup semi-final?",
+    "options": ["Senegal", "Morocco", "Cameroon", "Ghana"],
+    "correct": 1,
+    "category": "Sports",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In which year did the Open Era of tennis begin, letting professionals play at Grand Slam events?",
+    "options": ["1959", "1964", "1968", "1973"],
+    "correct": 2,
+    "category": "Sports",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In the 1973 \"Battle of the Sexes\" tennis match, who did Billie Jean King beat?",
+    "options": ["Rod Laver", "Fred Perry", "Lew Hoad", "Bobby Riggs"],
+    "correct": 3,
+    "category": "Sports",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In 1973, which Grand Slam tournament became the first to give men and women equal prize money?",
+    "options": ["Wimbledon", "US Open", "French Open", "Australian Open"],
+    "correct": 1,
+    "category": "Sports",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Who was the first person to run a mile in under four minutes, in 1954?",
+    "options": ["Roger Bannister", "John Landy", "Paavo Nurmi", "Emil Zátopek"],
+    "correct": 0,
+    "category": "Sports",
+    "difficulty": "medium"
+  },
+  {
+    "text": "How many hurdles stand in each lane of a 400 m hurdles race?",
+    "options": ["8", "12", "10", "16"],
+    "correct": 2,
+    "category": "Sports",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In the high jump, how many consecutive failed attempts eliminate an athlete?",
+    "options": ["Two", "Four", "Five", "Three"],
+    "correct": 3,
+    "category": "Sports",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In 1938, who became the first tennis player to win all four Grand Slam singles titles in one calendar year?",
+    "options": ["Don Budge", "Fred Perry", "Rod Laver", "Bill Tilden"],
+    "correct": 0,
+    "category": "Sports",
+    "difficulty": "hard"
+  },
+  {
+    "text": "In 1983, which city hosted the first World Championships in Athletics?",
+    "options": ["Rome", "Tokyo", "Berlin", "Helsinki"],
+    "correct": 3,
+    "category": "Sports",
+    "difficulty": "hard"
+  },
+  {
+    "text": "What is the mass of the shot thrown by men at the World Athletics Championships?",
+    "options": ["6.35 kg", "7.26 kg", "8.18 kg", "5.44 kg"],
+    "correct": 1,
+    "category": "Sports",
+    "difficulty": "hard"
+  },
+  {
+    "text": "In 1966, who became the first player to score a hat-trick in a men's World Cup final?",
+    "options": ["Geoff Hurst", "Bobby Charlton", "Martin Peters", "Helmut Haller"],
+    "correct": 0,
+    "category": "Sports",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Roland Garros, after whom the French Open venue is named, was a pioneer in which field?",
+    "options": ["Motor racing", "Photography", "Aviation", "Architecture"],
+    "correct": 2,
+    "category": "Sports",
+    "difficulty": "hard"
+  },
+  {
+    "text": "In golf, what is a score of one stroke under par on a single hole called?",
+    "options": ["Bogey", "Eagle", "Birdie", "Albatross"],
+    "correct": 2,
+    "category": "Sports",
+    "difficulty": "easy"
+  },
+  {
+    "text": "In which sport do players hit a feathered shuttlecock over a net?",
+    "options": ["Badminton", "Table tennis", "Volleyball", "Tennis"],
+    "correct": 0,
+    "category": "Sports",
+    "difficulty": "easy"
+  },
+  {
+    "text": "In chess, what ends the game when a king is attacked and no legal move can remove the threat?",
+    "options": ["Stalemate", "Zugzwang", "Castling", "Checkmate"],
+    "correct": 3,
+    "category": "Sports",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Who invented basketball in 1891 while teaching at a YMCA school in Massachusetts?",
+    "options": ["Walter Camp", "Abner Doubleday", "James Naismith", "William Webb Ellis"],
+    "correct": 2,
+    "category": "Sports",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Under FIBA rules, how many seconds does a team have to attempt a shot after gaining control of the ball?",
+    "options": ["30", "24", "20", "35"],
+    "correct": 1,
+    "category": "Sports",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In volleyball, which back-row player wears a shirt in a different color from the rest of the team?",
+    "options": ["Setter", "Opposite", "Middle blocker", "Libero"],
+    "correct": 3,
+    "category": "Sports",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In handball, how many players per team may be on court at once, goalkeeper included?",
+    "options": ["7", "6", "8", "5"],
+    "correct": 0,
+    "category": "Sports",
+    "difficulty": "medium"
+  },
+  {
+    "text": "How many points is a try worth in rugby union?",
+    "options": ["4", "5", "3", "6"],
+    "correct": 1,
+    "category": "Sports",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Under the Rules of Golf, what is the maximum number of clubs a player may carry in a round?",
+    "options": ["12", "16", "10", "14"],
+    "correct": 3,
+    "category": "Sports",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In Formula One, which flag color warns a driver that a faster car is about to lap them?",
+    "options": ["Blue", "Yellow", "White", "Black"],
+    "correct": 0,
+    "category": "Sports",
+    "difficulty": "medium"
+  },
+  {
+    "text": "At which circuit was the first Formula One World Championship race held, in 1950?",
+    "options": ["Monza", "Monaco", "Silverstone", "Spa-Francorchamps"],
+    "correct": 2,
+    "category": "Sports",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In a table tennis game, before the score reaches 10–10, how many points in a row does each player serve?",
+    "options": ["1", "2", "3", "5"],
+    "correct": 1,
+    "category": "Sports",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In chess, which special move shifts both the king and a rook in a single turn?",
+    "options": ["En passant", "Castling", "Promotion", "Gambit"],
+    "correct": 1,
+    "category": "Sports",
+    "difficulty": "medium"
+  },
+  {
+    "text": "The first international rugby match, played in 1871, was England against which team?",
+    "options": ["Wales", "Ireland", "France", "Scotland"],
+    "correct": 3,
+    "category": "Sports",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Who invented volleyball in 1895, first naming the game \"Mintonette\"?",
+    "options": ["William G. Morgan", "Luther Gulick", "Walter Camp", "Dudley Sargent"],
+    "correct": 0,
+    "category": "Sports",
+    "difficulty": "hard"
+  },
+  {
+    "text": "What is the diameter of an official table tennis ball?",
+    "options": ["38 mm", "40 mm", "44 mm", "36 mm"],
+    "correct": 1,
+    "category": "Sports",
+    "difficulty": "hard"
+  },
+  {
+    "text": "How many minutes long is each half of an adult handball match?",
+    "options": ["25", "35", "30", "40"],
+    "correct": 2,
+    "category": "Sports",
+    "difficulty": "hard"
+  },
+  {
+    "text": "In which city did Bobby Fischer play Boris Spassky for the 1972 World Chess Championship?",
+    "options": ["Helsinki", "Belgrade", "Vienna", "Reykjavík"],
+    "correct": 3,
+    "category": "Sports",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Under the Laws of Badminton, how many feathers does a feathered shuttlecock have?",
+    "options": ["16", "12", "14", "20"],
+    "correct": 0,
+    "category": "Sports",
+    "difficulty": "hard"
+  },
+  {
+    "text": "What is the term for adjusting the space between one specific pair of letters, such as \"A\" and \"V\"?",
+    "options": ["Tracking", "Kerning", "Leading", "Hinting"],
+    "correct": 1,
+    "category": "Design",
+    "difficulty": "easy"
+  },
+  {
+    "text": "What do you call the part of a lowercase \"g\", \"p\" or \"y\" that drops below the line the letters sit on?",
+    "options": ["Ascender", "Shoulder", "Terminal", "Descender"],
+    "correct": 3,
+    "category": "Design",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which shape is hidden in the white space between the \"E\" and the \"x\" of the FedEx logo?",
+    "options": ["A globe", "A plane", "An arrow", "A rocket"],
+    "correct": 2,
+    "category": "Design",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which mythical figure appeared in the first Starbucks logo of 1971?",
+    "options": ["A gorgon", "A sphinx", "A harpy", "A siren"],
+    "correct": 3,
+    "category": "Design",
+    "difficulty": "easy"
+  },
+  {
+    "text": "What does \"monospaced\" mean for a typeface such as Courier?",
+    "options": ["Every letter has the same height", "Every character has the same width", "Every letter is made of one stroke", "Every letter is set in capitals"],
+    "correct": 1,
+    "category": "Design",
+    "difficulty": "easy"
+  },
+  {
+    "text": "The placeholder text \"Lorem ipsum\" is a scrambled passage by which Roman writer?",
+    "options": ["Cicero", "Seneca", "Virgil", "Horace"],
+    "correct": 0,
+    "category": "Design",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which typeface family is named after a 16th-century French punchcutter?",
+    "options": ["Baskerville", "Caslon", "Garamond", "Bodoni"],
+    "correct": 2,
+    "category": "Design",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which printing method, invented by Alois Senefelder in 1796, relies on oil and water repelling each other?",
+    "options": ["Letterpress", "Lithography", "Intaglio", "Screen printing"],
+    "correct": 1,
+    "category": "Design",
+    "difficulty": "medium"
+  },
+  {
+    "text": "ISO A-series paper, such as A4, keeps the same shape when cut in half. What is its side ratio?",
+    "options": ["1 : √2", "2 : 3", "3 : 4", "1 : 1.618"],
+    "correct": 0,
+    "category": "Design",
+    "difficulty": "medium"
+  },
+  {
+    "text": "The typographic term for the space between lines of text comes from strips of which metal?",
+    "options": ["Tin", "Zinc", "Lead", "Brass"],
+    "correct": 2,
+    "category": "Design",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which Czech artist became famous in 1890s Paris for his posters of the actress Sarah Bernhardt?",
+    "options": ["Jules Chéret", "Gustav Klimt", "Egon Schiele", "Alphonse Mucha"],
+    "correct": 3,
+    "category": "Design",
+    "difficulty": "medium"
+  },
+  {
+    "text": "The Subaru car brand is named after which group of stars, shown in its logo?",
+    "options": ["The Big Dipper", "The Pleiades", "Orion's Belt", "The Hyades"],
+    "correct": 1,
+    "category": "Design",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In which German city was the Bauhaus school founded in 1919?",
+    "options": ["Dessau", "Berlin", "Munich", "Weimar"],
+    "correct": 3,
+    "category": "Design",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Monotype's Arial, released in 1982, was designed to match the character widths of which typeface?",
+    "options": ["Helvetica", "Univers", "Frutiger", "Gill Sans"],
+    "correct": 0,
+    "category": "Design",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which printer in Venice introduced italic type around 1500?",
+    "options": ["Nicolas Jenson", "Aldus Manutius", "William Caxton", "Christophe Plantin"],
+    "correct": 1,
+    "category": "Design",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Who wrote the 1981 book \"Grid Systems in Graphic Design\"?",
+    "options": ["Jan Tschichold", "Armin Hofmann", "Josef Müller-Brockmann", "Wolfgang Weingart"],
+    "correct": 2,
+    "category": "Design",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which design student created the Nike \"Swoosh\" logo in 1971?",
+    "options": ["Carolyn Davidson", "Paula Scher", "Susan Kare", "Rob Janoff"],
+    "correct": 0,
+    "category": "Design",
+    "difficulty": "hard"
+  },
+  {
+    "text": "The Frutiger typeface began as a sign typeface that Adrian Frutiger made for which airport?",
+    "options": ["Paris Charles de Gaulle", "Rome Leonardo da Vinci", "New York John F. Kennedy", "London Heathrow"],
+    "correct": 0,
+    "category": "Design",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which architectural style is known for pointed arches, ribbed vaults and flying buttresses?",
+    "options": ["Romanesque", "Baroque", "Gothic", "Neoclassical"],
+    "correct": 2,
+    "category": "Design",
+    "difficulty": "easy"
+  },
+  {
+    "text": "On medieval churches, what is a carved stone spout that throws rainwater clear of the walls?",
+    "options": ["Gargoyle", "Finial", "Corbel", "Crocket"],
+    "correct": 0,
+    "category": "Design",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which material covers the outside of the main tomb at the Taj Mahal?",
+    "options": ["Red sandstone", "Grey granite", "Glazed tile", "White marble"],
+    "correct": 3,
+    "category": "Design",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which building material is most closely linked with Brutalist architecture?",
+    "options": ["Polished marble", "Exposed concrete", "Painted stucco", "Terracotta tile"],
+    "correct": 1,
+    "category": "Design",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Whose company designed and built the iron lattice tower for the 1889 World's Fair in Paris?",
+    "options": ["Charles Garnier", "Henri Labrouste", "Gustave Eiffel", "Baron Haussmann"],
+    "correct": 2,
+    "category": "Design",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which architect's design was chosen in 1957 for the Sydney Opera House?",
+    "options": ["Alvar Aalto", "Arne Jacobsen", "Eero Saarinen", "Jørn Utzon"],
+    "correct": 3,
+    "category": "Design",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Who designed the great dome of Florence Cathedral, built from 1420 to 1436?",
+    "options": ["Filippo Brunelleschi", "Donato Bramante", "Andrea Palladio", "Antonio da Sangallo"],
+    "correct": 0,
+    "category": "Design",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In 2004, who became the first woman to win the Pritzker Architecture Prize?",
+    "options": ["Kazuyo Sejima", "Zaha Hadid", "Denise Scott Brown", "Lina Bo Bardi"],
+    "correct": 1,
+    "category": "Design",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which architect designed the Villa Savoye, a white house near Paris raised on thin columns?",
+    "options": ["Le Corbusier", "Adolf Loos", "Walter Gropius", "Mies van der Rohe"],
+    "correct": 0,
+    "category": "Design",
+    "difficulty": "medium"
+  },
+  {
+    "text": "What is a carved female figure that takes the place of a column, as on the Erechtheion in Athens?",
+    "options": ["Telamon", "Pilaster", "Caryatid", "Metope"],
+    "correct": 2,
+    "category": "Design",
+    "difficulty": "medium"
+  },
+  {
+    "text": "What is the name of the round opening at the top of the Pantheon's dome in Rome?",
+    "options": ["Lantern", "Oculus", "Cupola", "Clerestory"],
+    "correct": 1,
+    "category": "Design",
+    "difficulty": "medium"
+  },
+  {
+    "text": "The Forth Bridge in Scotland, opened in 1890, is a famous example of which bridge design?",
+    "options": ["Suspension", "Cable-stayed", "Tied arch", "Cantilever"],
+    "correct": 3,
+    "category": "Design",
+    "difficulty": "medium"
+  },
+  {
+    "text": "The Chrysler Building in New York, completed in 1930, is a classic example of which style?",
+    "options": ["Art Deco", "Art Nouveau", "Beaux-Arts", "Brutalism"],
+    "correct": 0,
+    "category": "Design",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In a mosque, what is the niche in the wall that shows the direction of Mecca called?",
+    "options": ["Minbar", "Mihrab", "Minaret", "Iwan"],
+    "correct": 1,
+    "category": "Design",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which curved triangles of masonry let the round dome of Hagia Sophia rest on a square base?",
+    "options": ["Squinches", "Lunettes", "Pendentives", "Voussoirs"],
+    "correct": 2,
+    "category": "Design",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Who designed the Crystal Palace, the iron-and-glass hall built for London's Great Exhibition of 1851?",
+    "options": ["Decimus Burton", "Robert Smirke", "John Nash", "Joseph Paxton"],
+    "correct": 3,
+    "category": "Design",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which architect designed the Church of the Light near Osaka, with a cross cut into its concrete wall?",
+    "options": ["Kenzo Tange", "Tadao Ando", "Toyo Ito", "Shigeru Ban"],
+    "correct": 1,
+    "category": "Design",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which architect designed the Art Nouveau entrances of the Paris Métro, installed from 1900?",
+    "options": ["Victor Horta", "Otto Wagner", "Hector Guimard", "Paul Hankar"],
+    "correct": 2,
+    "category": "Design",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which architect designed the National Parliament House in Dhaka, completed in 1982?",
+    "options": ["Louis Kahn", "Le Corbusier", "Charles Correa", "Balkrishna Doshi"],
+    "correct": 0,
+    "category": "Design",
+    "difficulty": "hard"
+  },
+  {
+    "text": "On the traditional painter's color wheel, with red, yellow and blue as primaries, which color sits opposite red?",
+    "options": ["Orange", "Green", "Purple", "Blue"],
+    "correct": 1,
+    "category": "Design",
+    "difficulty": "easy"
+  },
+  {
+    "text": "In the four-color CMYK printing process, which ink does the letter K represent?",
+    "options": ["Grey", "Brown", "Khaki", "Black"],
+    "correct": 3,
+    "category": "Design",
+    "difficulty": "easy"
+  },
+  {
+    "text": "In Fitts's law, the time to point at a target depends on its width and on what else?",
+    "options": ["Its color", "Its shape", "Its distance", "Its label"],
+    "correct": 2,
+    "category": "Design",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which designer led Apple's industrial design team when it created the iMac, iPod and iPhone?",
+    "options": ["Jony Ive", "Dieter Rams", "Marc Newson", "Hartmut Esslinger"],
+    "correct": 0,
+    "category": "Design",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which husband-and-wife team designed the lounge chair and ottoman that Herman Miller launched in 1956?",
+    "options": ["Alvar and Aino Aalto", "Robin and Lucienne Day", "Charles and Ray Eames", "Hans and Florence Knoll"],
+    "correct": 2,
+    "category": "Design",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which Bauhaus designer created the tubular steel Wassily Chair in the mid-1920s?",
+    "options": ["Walter Gropius", "Mies van der Rohe", "Marianne Brandt", "Marcel Breuer"],
+    "correct": 3,
+    "category": "Design",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which Italian company launched the Vespa scooter in 1946?",
+    "options": ["Piaggio", "Innocenti", "Ducati", "Fiat"],
+    "correct": 0,
+    "category": "Design",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which Gestalt principle explains why we see a whole circle even when part of its outline is missing?",
+    "options": ["Proximity", "Closure", "Similarity", "Common fate"],
+    "correct": 1,
+    "category": "Design",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which figure for short-term memory capacity is George Miller's famous 1956 paper known for?",
+    "options": ["5 ± 1", "10 ± 3", "7 ± 2", "12 ± 4"],
+    "correct": 2,
+    "category": "Design",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which designer created the Juicy Salif, the spider-like citrus squeezer made by Alessi?",
+    "options": ["Michael Graves", "Richard Sapper", "Alessandro Mendini", "Philippe Starck"],
+    "correct": 3,
+    "category": "Design",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which of Jakob Nielsen's usability heuristics says users should see options instead of having to remember them?",
+    "options": ["Recognition rather than recall", "Error prevention", "Consistency and standards", "User control and freedom"],
+    "correct": 0,
+    "category": "Design",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In subtractive color mixing, which color do equal amounts of magenta and yellow ink make?",
+    "options": ["Green", "Red", "Purple", "Brown"],
+    "correct": 1,
+    "category": "Design",
+    "difficulty": "medium"
+  },
+  {
+    "text": "What is a color scheme called that uses hues sitting next to each other on the color wheel?",
+    "options": ["Complementary", "Triadic", "Analogous", "Monochromatic"],
+    "correct": 2,
+    "category": "Design",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which designer, working with Perry King, created Olivetti's Valentine portable typewriter of 1969?",
+    "options": ["Mario Bellini", "Marcello Nizzoli", "Ettore Sottsass", "Gio Ponti"],
+    "correct": 2,
+    "category": "Design",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Who created the color system that describes each color by its hue, value and chroma?",
+    "options": ["Wilhelm Ostwald", "Johannes Itten", "Josef Albers", "Albert Munsell"],
+    "correct": 3,
+    "category": "Design",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which law says every application has an inherent amount of complexity that is impossible to remove?",
+    "options": ["Tesler's law", "Postel's law", "Conway's law", "Gall's law"],
+    "correct": 0,
+    "category": "Design",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which two companies created the sRGB color space in 1996?",
+    "options": ["Apple and Adobe", "HP and Microsoft", "IBM and Intel", "Kodak and Sony"],
+    "correct": 1,
+    "category": "Design",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which cheese is traditionally used on a pizza Margherita?",
+    "options": ["Cheddar", "Gruyère", "Mozzarella", "Monterey Jack"],
+    "correct": 2,
+    "category": "Food & Drink",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Pesto alla genovese is made mainly from which fresh herb?",
+    "options": ["Basil", "Parsley", "Mint", "Coriander"],
+    "correct": 0,
+    "category": "Food & Drink",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Pho is a noodle soup from which country's cuisine?",
+    "options": ["Thailand", "Japan", "Indonesia", "Vietnam"],
+    "correct": 3,
+    "category": "Food & Drink",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Sauerkraut is made by fermenting which finely shredded vegetable?",
+    "options": ["Carrot", "Cabbage", "Cucumber", "Onion"],
+    "correct": 1,
+    "category": "Food & Drink",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which bright yellow spice, from a plant in the ginger family, colors many curries?",
+    "options": ["Saffron", "Turmeric", "Paprika", "Cumin"],
+    "correct": 1,
+    "category": "Food & Drink",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which herb is the main ingredient of the Middle Eastern salad tabbouleh?",
+    "options": ["Basil", "Dill", "Coriander", "Parsley"],
+    "correct": 3,
+    "category": "Food & Drink",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Goulash, a meat stew seasoned with paprika, originated in which country?",
+    "options": ["Hungary", "Austria", "Poland", "Romania"],
+    "correct": 0,
+    "category": "Food & Drink",
+    "difficulty": "medium"
+  },
+  {
+    "text": "France's Roquefort blue cheese is made from which animal's milk?",
+    "options": ["Cow", "Goat", "Sheep", "Water buffalo"],
+    "correct": 2,
+    "category": "Food & Drink",
+    "difficulty": "medium"
+  },
+  {
+    "text": "German pumpernickel is a dense, dark bread made mainly from which grain?",
+    "options": ["Barley", "Spelt", "Oats", "Rye"],
+    "correct": 3,
+    "category": "Food & Drink",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which flatbread is baked by pressing the dough onto the hot inner wall of a tandoor oven?",
+    "options": ["Chapati", "Naan", "Pita", "Tortilla"],
+    "correct": 1,
+    "category": "Food & Drink",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Mole poblano, a dark Mexican sauce, is known for combining chili peppers with which ingredient?",
+    "options": ["Chocolate", "Coffee", "Coconut", "Ginger"],
+    "correct": 0,
+    "category": "Food & Drink",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which small fish gives Worcestershire sauce part of its savory flavor?",
+    "options": ["Sardines", "Herring", "Anchovies", "Mackerel"],
+    "correct": 2,
+    "category": "Food & Drink",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Dim sum is most closely associated with which regional Chinese cuisine?",
+    "options": ["Sichuan", "Hunan", "Shandong", "Cantonese"],
+    "correct": 3,
+    "category": "Food & Drink",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Feijoada, a stew of black beans and pork, is often called the national dish of which country?",
+    "options": ["Mexico", "Brazil", "Cuba", "Argentina"],
+    "correct": 1,
+    "category": "Food & Drink",
+    "difficulty": "medium"
+  },
+  {
+    "text": "The spice vanilla comes from the seed pods of which type of plant?",
+    "options": ["Orchid", "Lily", "Palm", "Legume"],
+    "correct": 0,
+    "category": "Food & Drink",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Chili peppers, now central to Thai and Indian cooking, originated in which part of the world?",
+    "options": ["South Asia", "Southeast Asia", "The Americas", "East Africa"],
+    "correct": 2,
+    "category": "Food & Drink",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Bacalhau, a staple of Portuguese cuisine, is which fish dried and salted?",
+    "options": ["Sardine", "Tuna", "Hake", "Cod"],
+    "correct": 3,
+    "category": "Food & Drink",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Japanese katsuobushi flakes are made from which simmered, smoked and fermented fish?",
+    "options": ["Pacific saury", "Skipjack tuna", "Japanese eel", "Chum salmon"],
+    "correct": 1,
+    "category": "Food & Drink",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Cloves are the dried flower buds of a tree native to which part of present-day Indonesia?",
+    "options": ["Maluku Islands", "Sumatra", "Java", "Bali"],
+    "correct": 0,
+    "category": "Food & Drink",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Ethiopian injera, a spongy sour flatbread, is traditionally made from which grain?",
+    "options": ["Quinoa", "Buckwheat", "Teff", "Rye"],
+    "correct": 2,
+    "category": "Food & Drink",
+    "difficulty": "hard"
+  },
+  {
+    "text": "What is the key ingredient of the Chinese condiment hoisin sauce?",
+    "options": ["Dried oyster extract", "Pickled plum purée", "Fermented shrimp paste", "Fermented soybean paste"],
+    "correct": 3,
+    "category": "Food & Drink",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which pungent spice, a dried resin from the roots of Ferula plants, is common in Indian cooking?",
+    "options": ["Asafoetida", "Fenugreek", "Ajwain", "Black cardamom"],
+    "correct": 0,
+    "category": "Food & Drink",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which seasoning is the dried unripe berry of Pimenta dioica, a tree from Central America and the Caribbean?",
+    "options": ["Juniper", "Allspice", "Cardamom", "Star anise"],
+    "correct": 1,
+    "category": "Food & Drink",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Wasabi belongs to the same plant family as which other pungent plant?",
+    "options": ["Ginger", "Garlic", "Mustard", "Chili pepper"],
+    "correct": 2,
+    "category": "Food & Drink",
+    "difficulty": "hard"
+  },
+  {
+    "text": "When yeast ferments sugar in bread dough, which gas makes the dough rise?",
+    "options": ["Oxygen", "Nitrogen", "Carbon dioxide", "Carbon monoxide"],
+    "correct": 2,
+    "category": "Food & Drink",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Matcha is a fine powder made from which kind of tea?",
+    "options": ["Green", "Black", "Oolong", "White"],
+    "correct": 0,
+    "category": "Food & Drink",
+    "difficulty": "easy"
+  },
+  {
+    "text": "The process of gently heating milk to kill harmful microbes is named after which scientist?",
+    "options": ["Robert Koch", "Joseph Lister", "Alexander Fleming", "Louis Pasteur"],
+    "correct": 3,
+    "category": "Food & Drink",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Pasta cooked 'al dente' should have which texture?",
+    "options": ["Soft all the way through", "Firm when bitten", "Crisp at the edges", "Sticky on the surface"],
+    "correct": 1,
+    "category": "Food & Drink",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which technique briefly boils vegetables, then plunges them into ice water to stop the cooking?",
+    "options": ["Blanching", "Braising", "Poaching", "Simmering"],
+    "correct": 0,
+    "category": "Food & Drink",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which method sears meat, then cooks it slowly in a covered pot with a little liquid?",
+    "options": ["Poaching", "Broiling", "Braising", "Sautéing"],
+    "correct": 2,
+    "category": "Food & Drink",
+    "difficulty": "medium"
+  },
+  {
+    "text": "What does the French cooking term 'sous vide' literally mean?",
+    "options": ["In a water bath", "Slowly cooked", "Without flame", "Under vacuum"],
+    "correct": 3,
+    "category": "Food & Drink",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In professional kitchens, what does 'mise en place' refer to?",
+    "options": ["Arranging food on the plate", "Preparing ingredients before cooking", "Cleaning down after service", "Tasting a dish before serving"],
+    "correct": 1,
+    "category": "Food & Drink",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which substance in egg yolk helps mayonnaise keep oil and water mixed?",
+    "options": ["Casein", "Pectin", "Lecithin", "Carrageenan"],
+    "correct": 2,
+    "category": "Food & Drink",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Gelatin is made by breaking down which protein from animal skin, bones and connective tissue?",
+    "options": ["Collagen", "Keratin", "Albumin", "Myoglobin"],
+    "correct": 0,
+    "category": "Food & Drink",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which compound do yogurt bacteria make from milk sugar, souring and thickening the milk?",
+    "options": ["Citric acid", "Acetic acid", "Malic acid", "Lactic acid"],
+    "correct": 3,
+    "category": "Food & Drink",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Robusta coffee beans contain almost twice as much of which substance as Arabica beans?",
+    "options": ["Sugar", "Caffeine", "Lipids", "Protein"],
+    "correct": 1,
+    "category": "Food & Drink",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Green, black, white and oolong teas all come from the leaves of which plant?",
+    "options": ["Coffea arabica", "Ilex paraguariensis", "Camellia sinensis", "Aspalathus linearis"],
+    "correct": 2,
+    "category": "Food & Drink",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Rooibos, a caffeine-free red herbal tea, comes from which country?",
+    "options": ["South Africa", "Kenya", "Morocco", "Argentina"],
+    "correct": 0,
+    "category": "Food & Drink",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which South American drink is traditionally sipped through a metal straw called a bombilla?",
+    "options": ["Chicha morada", "Atole", "Guaraná", "Yerba mate"],
+    "correct": 3,
+    "category": "Food & Drink",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Tonic water gets its bitter taste from which compound?",
+    "options": ["Caffeine", "Quinine", "Tannin", "Menthol"],
+    "correct": 1,
+    "category": "Food & Drink",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In the traditional method for Champagne, in which container does the second fermentation take place?",
+    "options": ["Steel tank", "Oak barrel", "Bottle", "Clay amphora"],
+    "correct": 2,
+    "category": "Food & Drink",
+    "difficulty": "medium"
+  },
+  {
+    "text": "As bread goes stale, its starch molecules realign into a more ordered, crystal-like form. What is this process called?",
+    "options": ["Gelatinization", "Saccharification", "Denaturation", "Retrogradation"],
+    "correct": 3,
+    "category": "Food & Drink",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which mold ferments soybeans for Japanese miso and soy sauce?",
+    "options": ["Penicillium roqueforti", "Aspergillus oryzae", "Rhizopus oligosporus", "Botrytis cinerea"],
+    "correct": 1,
+    "category": "Food & Drink",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which Chinese tea gets its smoky flavor from leaves dried over pinewood fires?",
+    "options": ["Lapsang souchong", "Keemun Mao Feng", "Silver Needle", "Dragon Well"],
+    "correct": 0,
+    "category": "Food & Drink",
+    "difficulty": "hard"
+  },
+  {
+    "text": "In Valencia, Spain, the traditional drink horchata is made mainly from what?",
+    "options": ["Rice", "Almonds", "Tiger nuts", "Barley"],
+    "correct": 2,
+    "category": "Food & Drink",
+    "difficulty": "hard"
+  },
+  {
+    "text": "What does the French cooking term 'beurre noisette' describe?",
+    "options": ["Butter whisked with white wine", "Butter browned until nutty", "Butter kneaded with flour", "Butter clarified of its solids"],
+    "correct": 1,
+    "category": "Food & Drink",
+    "difficulty": "hard"
+  },
+  {
+    "text": "What is the process of soaking and cooking maize in an alkaline solution, such as limewater, called?",
+    "options": ["Nixtamalization", "Saponification", "Parboiling", "Malting"],
+    "correct": 0,
+    "category": "Food & Drink",
+    "difficulty": "hard"
+  },
+  {
+    "text": "What color is the jersey worn by the overall leader of the Tour de France?",
+    "options": ["Green", "Pink", "Yellow", "White"],
+    "correct": 2,
+    "category": "Sports",
+    "difficulty": "easy"
+  },
+  {
+    "text": "How long is an Olympic-size swimming pool?",
+    "options": ["50 meters", "25 meters", "100 meters", "40 meters"],
+    "correct": 0,
+    "category": "Sports",
+    "difficulty": "easy"
+  },
+  {
+    "text": "In which winter sport do teams slide heavy granite stones across the ice toward a target?",
+    "options": ["Bobsleigh", "Biathlon", "Luge", "Curling"],
+    "correct": 3,
+    "category": "Sports",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which boxer won Olympic gold in Rome in 1960, competing under his birth name, Cassius Clay?",
+    "options": ["Joe Frazier", "Muhammad Ali", "George Foreman", "Ken Norton"],
+    "correct": 1,
+    "category": "Sports",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which was the first city to host both the Summer and the Winter Olympic Games?",
+    "options": ["Tokyo", "Oslo", "Beijing", "Moscow"],
+    "correct": 2,
+    "category": "Sports",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Pierre de Coubertin moved the base of the International Olympic Committee to which Swiss city?",
+    "options": ["Lausanne", "Geneva", "Zurich", "Bern"],
+    "correct": 0,
+    "category": "Sports",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which city hosted the 1936 Summer Olympics, the first Games with a torch relay?",
+    "options": ["Amsterdam", "Los Angeles", "Helsinki", "Berlin"],
+    "correct": 3,
+    "category": "Sports",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In which cycling stage race does the overall leader wear a pink jersey?",
+    "options": ["Vuelta a España", "Giro d'Italia", "Tour de France", "Tour de Suisse"],
+    "correct": 1,
+    "category": "Sports",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In Olympic pool swimming, races in which style begin in the water instead of with a dive?",
+    "options": ["Breaststroke", "Butterfly", "Backstroke", "Freestyle"],
+    "correct": 2,
+    "category": "Sports",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which swimming stroke, developed from breaststroke, first became its own Olympic event in 1956?",
+    "options": ["Butterfly", "Backstroke", "Front crawl", "Sidestroke"],
+    "correct": 0,
+    "category": "Sports",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which is the fastest of the alpine skiing disciplines?",
+    "options": ["Super-G", "Giant slalom", "Slalom", "Downhill"],
+    "correct": 3,
+    "category": "Sports",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In judo, which score wins the contest outright?",
+    "options": ["Ippon", "Waza-ari", "Yuko", "Koka"],
+    "correct": 0,
+    "category": "Sports",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In Olympic fencing, which weapon can score with the edge of the blade as well as the point?",
+    "options": ["Foil", "Épée", "Sabre", "Rapier"],
+    "correct": 2,
+    "category": "Sports",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which martial art became a full Olympic medal sport at the 2000 Sydney Games?",
+    "options": ["Karate", "Kickboxing", "Wushu", "Taekwondo"],
+    "correct": 3,
+    "category": "Sports",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Who was the first rider to win the Tour de France five times?",
+    "options": ["Eddy Merckx", "Jacques Anquetil", "Bernard Hinault", "Miguel Induráin"],
+    "correct": 1,
+    "category": "Sports",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Which figure skating jump is named after the Norwegian skater who first performed it in 1882?",
+    "options": ["Lutz", "Salchow", "Axel", "Flip"],
+    "correct": 2,
+    "category": "Sports",
+    "difficulty": "hard"
+  },
+  {
+    "text": "In freestyle, backstroke and butterfly, how far may a swimmer travel fully underwater after a start or turn?",
+    "options": ["10 meters", "20 meters", "25 meters", "15 meters"],
+    "correct": 3,
+    "category": "Sports",
+    "difficulty": "hard"
+  },
+  {
+    "text": "Who was the first president of the International Olympic Committee, from 1894 to 1896?",
+    "options": ["Demetrios Vikelas", "Pierre de Coubertin", "Henri de Baillet-Latour", "Sigfrid Edström"],
+    "correct": 0,
+    "category": "Sports",
+    "difficulty": "hard"
   }
 ]

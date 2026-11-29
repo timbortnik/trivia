@@ -92,13 +92,15 @@
 - [x] 5.3 Wave 3: Nature, Film & TV, Music. Same steps and checks as 5.1.
   Note on 5.2 (2026-11-28): 12 slice writers drafted 253 questions; 7 cross-writer duplicates were removed before checking. The checkers kept 239 and dropped 9. Six of the drops were capital questions dropped under a checker rule I worded badly ('capitals that moved', meaning recent moves). The same unchanged questions were then checked again with the rule as intended, and all 6 were kept; both verdicts are in the log. Arts & Literature ended 1 short, so a 4-question top-up was written and checked (4 kept). Totals: Geography 101, History 103, Arts & Literature 103.
   Note on 5.3 (2026-11-28): 11 slice writers drafted 211 questions, plus one linked duplicate (Venice) removed before checking. 11 checkers kept 210 and dropped 0. Totals: Nature 83, Film & TV 83, Music 83.
-- [ ] 5.4 Wave 4: Sports, Design, Food & Drink. Same steps and checks as 5.1.
-- [ ] 5.5 Review the whole bank:
+- [x] 5.4 Wave 4: Sports, Design, Food & Drink. Same steps and checks as 5.1.
+- [x] 5.5 Review the whole bank:
   - Settle every possible duplicate the report lists, keeping one of each real pair, and note the pairs judged distinct under this task.
   - If the longest-option rate is outside 15–35%, send questions from the over-represented side back to writers as new questions, which then get a new check.
 
   Verify that the report's longest-option rate is within 15–35%, and that every listed pair was either removed or noted as distinct under this task.
-- [ ] 5.6 Add the target tests: at least 1,000 questions, the category targets and the difficulty mix (spec "Starter question set"). Replace the "at least 50" test. Verify that `npm test` passes, and that a fixture one question short of a category target fails.
+  Note on 5.4 (2026-11-29): 8 slice writers drafted 161 questions. 8 checkers kept 158 and dropped 3: a design question, the Melitta Bentz "patent" (it was a utility model), and Nordic combined (removed from the 2030 Olympic programme). Two checkers were cut off by the usage limit. One had already written all its verdicts; the other was resumed and finished. Several checkers used up the web-search budget and confirmed answers by fetching reference pages directly. Totals: Sports 72, Design 62, Food & Drink 62. The bank holds 3 alcohol questions, within the limit of 5.
+  Note on 5.5 (2026-11-29): On the 1,034-question bank the report lists 36 same-answer groups and 32 similar-wording pairs. All were reviewed and all are distinct facts. The same-answer groups are different facts that happen to share an answer (for example Jupiter as a planet and as Zeus's Roman name; Mozart for two different works). The similar pairs are the same question pattern applied to different facts: capitals, official languages, Nobel Prize years, the Humboldt and Benguela currents, and historic regions. No question was removed. The longest-option rate is 27%.
+- [x] 5.6 Add the target tests: at least 1,000 questions, the category targets and the difficulty mix (spec "Starter question set"). Replace the "at least 50" test. Verify that `npm test` passes, and that a fixture one question short of a category target fails.
 
 ## 6. Final checks and ship
 
