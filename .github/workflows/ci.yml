@@ -19,6 +19,9 @@ jobs:
     # ubuntu-latest ships Google Chrome; if a future image drops it,
     # the browser test fails with "Chrome not found".
     runs-on: ubuntu-latest
+    # A normal run takes under a minute. These limits stop a hang long before GitHub's
+    # 6-hour default (harden-browser-test-startup D4).
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -29,6 +32,8 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run test:browser
+        # Above the test's own 180 s limit plus the build, so the test normally reports first.
+        timeout-minutes: 5
       - if: failure()
         uses: actions/upload-artifact@v7
         with:

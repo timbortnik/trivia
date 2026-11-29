@@ -23,7 +23,7 @@
 
 ## 2. CI time limits
 
-- [ ] 2.1 In `.github/workflows/ci.yml`, add `timeout-minutes: 5` to the `npm run test:browser` step and `timeout-minutes: 15` to the `test` job (D4). In the README's CI paragraph, say that the browser test step stops after 5 minutes and the job after 15. Verify that `git diff` shows only these two limits in the workflow and the one README sentence; CI at ship confirms that the workflow file still parses.
+- [x] 2.1 In `.github/workflows/ci.yml`, add `timeout-minutes: 5` to the `npm run test:browser` step and `timeout-minutes: 15` to the `test` job (D4). In the README's CI paragraph, say that the browser test step stops after 5 minutes and the job after 15. Verify that `git diff` shows only these two limits in the workflow and the one README sentence; CI at ship confirms that the workflow file still parses.
 
 ## 3. Ship
 

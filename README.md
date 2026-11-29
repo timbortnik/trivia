@@ -55,7 +55,7 @@ npm run test:browser   # build, then play a game in headless Chrome
 
 ## Continuous integration
 
-`.github/workflows/ci.yml` runs on every push to `main` and every pull request: type check, `npm test`, then `npm run test:browser`. GitHub's Ubuntu runners include Chrome. If the browser test fails, its screenshots are attached to the run as the `test-results` artifact.
+`.github/workflows/ci.yml` runs on every push to `main` and every pull request: type check, `npm test`, then `npm run test:browser`. GitHub's Ubuntu runners include Chrome. If the browser test fails, its screenshots are attached to the run as the `test-results` artifact. So that a hang can't hold the run for hours, the browser test step stops after 5 minutes and the whole job after 15.
 
 ## Questions
 
