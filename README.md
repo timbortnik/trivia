@@ -8,6 +8,7 @@ Play at **https://trivia.bortnik.org**.
 
 - **Page**: the browser client, served by GitHub Pages at `trivia.bortnik.org`.
 - **Game server**: one Node process on Render's free plan at `trivia-server.bortnik.org`. It holds every room in memory and decides everything: phases, timers, scores.
+- **Rooms and links**: a room exists only in the server's memory. It closes 10 minutes after its last player leaves, and whenever the server sleeps or restarts. Its code and link keep working anyway: the first person to join a code whose room has closed opens it again as host, and the others join as usual. Room codes are 4 letters without I or O; anything else is refused. A game in progress isn't kept across a restart, only the room's code.
 - **Connection**: each browser opens one outgoing secure WebSocket to the server. That works from behind home routers and firewalls without any setup.
 - **Code**: TypeScript compiled with plain `tsc`, with no bundler and no frameworks. The only runtime dependency is [`ws`](https://github.com/websockets/ws).
 - **One shared contract**: client and server share the message types in `shared/protocol.ts`, so if they disagree about a message, the build fails.
@@ -128,6 +129,6 @@ Pushes to `main` deploy automatically: client changes go to Pages, and server ch
 
 Render installs the dev dependencies, runs `npm run build:server`, removes the dev dependencies again, and starts `node dist/server/index.js`. The build filter in `render.yaml` means a push that only changes the page doesn't restart the server, so games in progress aren't interrupted. Changes under `data/` do restart it, so update the questions when nobody is playing. Render takes the Node version from `.node-version`, and the first lines of each deploy log show it ("Using Node.js version …").
 
-**Cold starts:** Render's free plan puts the server to sleep after 15 minutes without players, and waking it takes about a minute. The page shows a "game server is starting" message meanwhile, so open the link a minute before you want to play.
+**Cold starts:** Render's free plan puts the server to sleep after 15 minutes without players, and waking it takes about a minute. The page shows a "game server is starting" message meanwhile, so open the link a minute before you want to play. A link shared hours earlier still works; whoever joins first reopens the room.
 
 **Dependency updates:** Dependabot opens weekly pull requests for npm packages and GitHub Actions. CI tests each one, and merging redeploys automatically. Keep `@types/node` on the same major version as `.node-version`. Newer types would let the code use Node features the server doesn't have, so bump both together.

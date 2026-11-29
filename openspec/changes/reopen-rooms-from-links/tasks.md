@@ -18,7 +18,7 @@
   - **Add a step:** a fresh page opens a link to an unused code and joins as host, and a second page that opens the same link joins that room.
 
   Verify that `npm run test:browser` passes three times in a row.
-- [ ] 2.2 In the README, say that a room code or link keeps working: if its room has closed, the first person to join reopens it as host, and a code that isn't 4 letters (without I or O) is refused. Verify that the text matches the behavior in 1.1 and 2.1.
+- [x] 2.2 In the README, say that a room code or link keeps working: if its room has closed, the first person to join reopens it as host, and a code that isn't 4 letters (without I or O) is refused. Verify that the text matches the behavior in 1.1 and 2.1.
 
 ## 3. Ship
 
