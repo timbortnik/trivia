@@ -36,10 +36,56 @@ test('join by code is case-insensitive', () => {
   assert.equal(room.players.size, 2);
 });
 
-test('unknown code is refused with room_not_found', () => {
+test('an unused code opens the room, case-insensitively, with the visitor as host (scenario)', () => {
   const { lobby } = makeLobby();
-  makeRoom(lobby);
-  assert.equal(failure(joinRoom(lobby, 'ZZZZ', 'Bob', T0)).code, 'room_not_found');
+  const { room, player } = ok(joinRoom(lobby, 'abcd', 'Bob', T0));
+  assert.equal(room.code, 'ABCD');
+  assert.equal(findRoom(lobby, 'ABCD'), room);
+  assert.equal(room.hostId, player.id);
+  assert.equal(room.phase, 'lobby');
+  assert.deepEqual([...room.players.values()].map((p) => p.nickname), ['Bob']);
+});
+
+test('a link to a room that was deleted opens it again; the next visitor joins it (scenario)', () => {
+  const { lobby } = makeLobby();
+  const { room: old, host } = makeRoom(lobby);
+  const code = old.code;
+  disconnect(lobby, old, host.id, T0);
+  assert.deepEqual(tick(lobby, old, T0 + 600_000), { deleted: true });
+  const reopened = ok(joinRoom(lobby, code, 'Bob', T0 + 700_000));
+  assert.notEqual(reopened.room, old);
+  assert.equal(reopened.room.code, code);
+  assert.equal(reopened.room.hostId, reopened.player.id);
+  const next = ok(joinRoom(lobby, code.toLowerCase(), 'Cara', T0 + 700_001));
+  assert.equal(next.room, reopened.room);
+  assert.equal(reopened.room.hostId, reopened.player.id);
+  assert.equal(reopened.room.players.size, 2);
+});
+
+test('a code that cannot be a room code is refused with room_not_found and opens nothing (scenario)', () => {
+  const { lobby } = makeLobby();
+  for (const code of ['ABC', 'ABCO', 'ABCI', 'AB1D', 'ABCDE', '', '  ']) {
+    const result = failure(joinRoom(lobby, code, 'Bob', T0));
+    assert.equal(result.code, 'room_not_found', JSON.stringify(code));
+    assert.match(result.message, /4 letters, without I or O/, JSON.stringify(code));
+  }
+  assert.match(failure(joinRoom(lobby, 'ab1d', 'Bob', T0)).message, /^Room AB1D does not exist\./);
+  assert.equal(lobby.rooms.size, 0);
+});
+
+test('room limit reached: opening an unused code is refused with server_full (scenario)', () => {
+  const { lobby } = makeLobby();
+  for (let i = 0; i < 100; i++) assert.ok(ok(createRoom(lobby, `P${i}`, T0)).room);
+  const unused = ['ZZZZ', 'YYYY', 'XXXX'].find((code) => !findRoom(lobby, code))!;
+  assert.equal(failure(joinRoom(lobby, unused, 'Late', T0)).code, 'server_full');
+  assert.equal(lobby.rooms.size, 100);
+  assert.equal(findRoom(lobby, unused), null);
+});
+
+test('a blank nickname with an unused code is refused with nickname_invalid and opens nothing', () => {
+  const { lobby } = makeLobby();
+  assert.equal(failure(joinRoom(lobby, 'ABCD', '   ', T0)).code, 'nickname_invalid');
+  assert.equal(lobby.rooms.size, 0);
 });
 
 test('duplicate nickname (case-insensitive) is refused with nickname_taken', () => {

@@ -2,7 +2,7 @@
 
 ## 1. Server: reopen rooms on join
 
-- [ ] 1.1 In `server/game.ts`, move room setup into an internal `openRoom(lobby, code, name, now)`, used by `createRoom` (with `newCode`) and by `joinRoom` (D1). When no room matches a valid code, `joinRoom` opens one, after checking the nickname and then the room limit (D3). Codes that aren't exactly 4 letters from `CODE_LETTERS` get `room_not_found`, with a message saying what a room code looks like (D2). In `test/rooms.test.ts`, replace "unknown code is refused with room_not_found" with tests for the spec scenarios:
+- [x] 1.1 In `server/game.ts`, move room setup into an internal `openRoom(lobby, code, name, now)`, used by `createRoom` (with `newCode`) and by `joinRoom` (D1). When no room matches a valid code, `joinRoom` opens one, after checking the nickname and then the room limit (D3). Codes that aren't exactly 4 letters from `CODE_LETTERS` get `room_not_found`, with a message saying what a room code looks like (D2). In `test/rooms.test.ts`, replace "unknown code is refused with room_not_found" with tests for the spec scenarios:
   - **Unused code opens the room:** `abcd` opens `ABCD`, and the visitor is host in the lobby.
   - **Link to a room that was deleted:** a room left empty for 10 minutes is deleted by `tick`. Joining its code opens a new room with the joiner as host, and a second visitor then joins that room.
   - **Invalid code:** `ABC`, `ABCO`, `AB1D`, `ABCDE` and an empty code each get `room_not_found`, the message mentions 4 letters, and no room is created.

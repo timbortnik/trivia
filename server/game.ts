@@ -123,14 +123,27 @@ function addPlayer(room: Room, nickname: string, now: number): Player {
   return player;
 }
 
+// The code in canonical form if it can be a room code (4 letters from CODE_LETTERS), else null.
+function normalizeCode(code: string): string | null {
+  const upper = String(code).trim().toUpperCase();
+  if (upper.length !== CODE_LENGTH || [...upper].some((letter) => !CODE_LETTERS.includes(letter))) return null;
+  return upper;
+}
+
 export function createRoom(lobby: Lobby, nickname: string, now: number): Entered | Failure {
+  return openRoom(lobby, null, nickname, now);
+}
+
+// Shared by createRoom (a new random code) and joinRoom (reopening a code whose room is gone):
+// checks the nickname and the room limit, then opens the room with the visitor as host.
+function openRoom(lobby: Lobby, code: string | null, nickname: string, now: number): Entered | Failure {
   const name = normalizeNickname(nickname);
   if (!name) return fail('nickname_invalid', `Please enter a nickname of 1–${NICKNAME_MAX} characters.`);
   if (lobby.rooms.size >= lobby.config.MAX_ROOMS) {
     return fail('server_full', 'The server is full right now. Please try again later.');
   }
   const room: Room = {
-    code: newCode(lobby),
+    code: code ?? newCode(lobby),
     version: 0,
     phase: 'lobby',
     players: new Map(),
@@ -155,9 +168,17 @@ export function findRoom(lobby: Lobby, code: string): Room | null {
   return lobby.rooms.get(String(code).trim().toUpperCase()) ?? null;
 }
 
+// Joins the room with this code. If no room has it, a valid code opens a fresh room with the
+// visitor as host, so a shared code or link keeps working after its room was deleted or lost.
 export function joinRoom(lobby: Lobby, code: string, nickname: string, now: number): Entered | Failure {
   const room = findRoom(lobby, code);
-  if (!room) return fail('room_not_found', `Room ${String(code).trim().toUpperCase()} does not exist.`);
+  if (!room) {
+    const valid = normalizeCode(code);
+    if (valid) return openRoom(lobby, valid, nickname, now);
+    const shown = String(code).trim().toUpperCase();
+    return fail('room_not_found',
+      `${shown ? `Room ${shown} does not exist.` : 'Enter a room code.'} Room codes are 4 letters, without I or O.`);
+  }
   const name = normalizeNickname(nickname);
   if (!name) return fail('nickname_invalid', `Please enter a nickname of 1–${NICKNAME_MAX} characters.`);
   if (room.players.size >= lobby.config.MAX_PLAYERS) {
