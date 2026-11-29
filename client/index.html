@@ -19,6 +19,7 @@
       <button id="reload-btn" type="button" hidden>Play in this tab</button>
     </div>
     <p id="error" class="error" role="alert" hidden></p>
+    <p id="info" class="info" role="status" hidden></p>
 
     <section id="screen-home" hidden>
       <h2 tabindex="-1">Play trivia with friends</h2>
@@ -28,11 +29,10 @@
 
         <label for="code">Room code</label>
         <input id="code" class="code-input" type="text" maxlength="4"
-               autocomplete="off" autocapitalize="characters" spellcheck="false">
-        <button id="join-btn" class="primary" type="submit" value="join">Join room</button>
-
-        <p class="or">or</p>
-        <button id="create-btn" type="submit" value="create">Create a new room</button>
+               autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="code-hint">
+        <p id="code-hint" class="hint">Leave empty for a new room with a random code.</p>
+        <!-- One action: the label follows the code field (one-button-home-form D1). -->
+        <button id="enter-btn" class="primary" type="submit">Create a new room</button>
       </form>
       <p id="home-status" class="status" role="status"></p>
     </section>

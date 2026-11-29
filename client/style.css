@@ -100,11 +100,11 @@ button.primary {
 button:disabled { cursor: default; opacity: 0.6; }
 
 form button, button.wide { width: 100%; margin-top: 0.75rem; }
-.or { text-align: center; color: var(--muted); margin: 0.75rem 0 0; }
+.hint { color: var(--muted); font-size: 0.875rem; margin: 0.35rem 0 0; }
 
 /* Messages */
 
-.notice, .error {
+.notice, .error, .info {
   padding: 0.75rem 1rem;
   border-radius: 0.5rem;
   margin: 0 0 1rem;
@@ -121,6 +121,8 @@ form button, button.wide { width: 100%; margin-top: 0.75rem; }
 }
 
 .error { background: var(--error-bg); color: var(--error-text); }
+/* Information, not a problem (one-button-home-form D4): neutral, in both themes. */
+.info { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
 .status { color: var(--muted); min-height: 1.45em; }
 
 /* Lobby */
