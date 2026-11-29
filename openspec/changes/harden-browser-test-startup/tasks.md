@@ -27,10 +27,15 @@
 
 ## 3. Ship
 
-- [ ] 3.1 Push to `main`. Only CI runs. Verify:
+- [x] 3.1 Push to `main`. Only CI runs. Verify:
   - CI passes on the new commit.
   - The commit has no deployments, neither `github-pages` nor `main - trivia-server`.
   - Run 46248254505 is no longer in progress (cancelled by the push, or by hand). If its log shows more than the `✖` line, record the start-up error here.
+
+  Shipped on 2026-11-29 as 5f214c2.
+  - CI run 46251137017 passed in 30 s: 152 unit tests and the 10 browser test steps.
+  - The commit has no deployments.
+  - The push cancelled run 46248254505 at 10:12 UTC, after 35 minutes in the browser test step. Its log ends at the `✖` line and `The operation was canceled.`, with no error text. The text, `Chrome did not open its debugging port within 15 s`, came from the local reproduction in 1.1.
 
 ## Workflow follow-up
 
