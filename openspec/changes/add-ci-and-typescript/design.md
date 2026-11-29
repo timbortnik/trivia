@@ -87,6 +87,13 @@ If TypeScript 7's native compiler hits a blocker, fall back to `typescript` 6.0.
 
 This supersedes Dependabot PRs #1–#4. I expect Dependabot to close them once `main` has the newer versions; that's unverified, and if it doesn't, close them by hand.
 
+*Update 2026-11-29:* the workflow is now two jobs.
+- **Why:** deploying straight after uploading, in the same job, failed twice in a row on 2026-11-29 with "No artifacts named github-pages". It's a known lag in GitHub's artifact listing (actions/deploy-pages#451). Re-running doesn't help, because the re-run uploads a second artifact with the same name.
+- **The two jobs:**
+  - `build`: checkout, setup-node, `npm ci`, `build:client`, configure-pages, upload-pages-artifact.
+  - `deploy` (`needs: build`): deploy-pages. If that fails, it waits 60 s and tries once more.
+- **Why this works:** the second job starts later, which gives the listing time to catch up, and the retry covers the long tail of the reported lags.
+
 ### D8. CI workflow
 `.github/workflows/ci.yml`:
 - **Triggers:** pushes to `main` and all pull requests.

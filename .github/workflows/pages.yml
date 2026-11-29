@@ -23,11 +23,12 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  # Upload in one job and deploy in another, as GitHub's multi-job Pages starters do: an artifact
+  # can take seconds to show up in the run's artifact list, so deploying right after uploading in
+  # the same job fails intermittently (actions/deploy-pages#451). Re-running such a run can't
+  # recover it, because the re-run uploads a second artifact with the same name.
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -40,5 +41,20 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist/client
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment-retry.outputs.page_url }}
+    steps:
       - id: deployment
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+      # If the artifact still isn't listed, wait and try once more (lags of up to ~60 s are reported).
+      - if: steps.deployment.outcome == 'failure'
+        run: sleep 60
+      - id: deployment-retry
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v5

@@ -126,11 +126,27 @@ async function connectCdp(url: string): Promise<Cdp> {
   };
 }
 
+// Killing only the main process leaves Chrome's helpers (renderer, network, crash handler) writing
+// to the profile for a moment, so deleting it failed with ENOTEMPTY about half the time. Chrome
+// runs in its own process group (detached), so kill the whole group; fall back to the main process.
+function killChrome(chrome: ChildProcess): void {
+  if (chrome.pid !== undefined && process.platform !== 'win32') {
+    try {
+      process.kill(-chrome.pid, 'SIGKILL');
+      return;
+    } catch {
+      // The group is already gone; kill the main process below in case it isn't.
+    }
+  }
+  chrome.kill('SIGKILL');
+}
+
 async function launchChrome(profile: string): Promise<{ chrome: ChildProcess; port: number }> {
   const chrome = spawn(CHROME, [
     '--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`,
     '--no-first-run', '--no-default-browser-check', '--disable-gpu', 'about:blank',
-  ], { stdio: 'ignore' });
+    // Its own process group, so cleanup can kill Chrome's helper processes too (see killChrome).
+  ], { stdio: 'ignore', detached: process.platform !== 'win32' });
   const failed = new Promise<never>((_, reject) => {
     chrome.once('error', (err) => reject(new Error(
       `Chrome not found at "${CHROME}". Install Google Chrome or set CHROME_PATH. (${err.message})`)));
@@ -267,11 +283,11 @@ test('two players play a game in headless Chrome', { timeout: 180_000 }, async (
       if (chrome.exitCode !== null || chrome.signalCode !== null) resolve();
       else chrome.once('exit', () => resolve());
     });
-    chrome.kill('SIGKILL');
+    killChrome(chrome);
     await exited;
     await game?.close();
     await new Promise<void>((resolve) => site.server.close(() => resolve()));
-    rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
+    rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
   });
   const { webSocketDebuggerUrl } = (await (await fetch(`http://127.0.0.1:${port}/json/version`)).json()) as {
     webSocketDebuggerUrl: string;
