@@ -9,7 +9,7 @@ Play at **https://trivia.bortnik.org**.
 - **Page**: the browser client, served by GitHub Pages at `trivia.bortnik.org`.
 - **Game server**: one Node process on Render's free plan at `trivia-server.bortnik.org`. It holds every room in memory and decides everything: phases, timers, scores.
 - **Rooms and links**: a room exists only in the server's memory. It closes 10 minutes after its last player leaves, and whenever the server sleeps or restarts. Its code and link keep working anyway: the first person to join a code whose room has closed opens it again as host, and the others join as usual. Any 4 letters work as a code, so you can share a memorable link like `?room=CORE`; anything else is refused. Codes the server picks for a new room leave out I and O, which are easy to misread as 1 and 0. A game in progress isn't kept across a restart, only the room's code.
-- **Players who leave**: a player who has been disconnected for a minute leaves the lobby. During a game they keep their place and score, and they can come back from any device by joining with the same nickname.
+- **Players who leave**: a player who has been disconnected for a minute leaves the lobby. During a game they keep their place and score, and they can come back from any device by joining with the same nickname. The page remembers the last nickname you played with, and pressing Join for a room you're already in takes you back in as the same player.
 - **Connection**: each browser opens one outgoing secure WebSocket to the server. That works from behind home routers and firewalls without any setup.
 - **Code**: TypeScript compiled with plain `tsc`, with no bundler and no frameworks. The only runtime dependency is [`ws`](https://github.com/websockets/ws).
 - **One shared contract**: client and server share the message types in `shared/protocol.ts`, so if they disagree about a message, the build fails.
@@ -49,7 +49,7 @@ npm run test:browser   # build, then play a game in headless Chrome
 ```
 
 - `npm test` runs on Node's built-in test runner. It covers the game rules with a fake clock, the network protocol, the question file checks, and a whole game over real WebSockets. It also holds the shipped `data/questions.json` to the bank's rules: at least 1,000 questions, every category at its target, the difficulty mix, the length limits, and the wording rules (see Questions below).
-- `npm run test:browser` runs two players in headless Google Chrome against the real server. It checks the wake-up notice, joining by link, a full game, refreshing mid-question, a second tab, and a server restart.
+- `npm run test:browser` runs two players in headless Google Chrome against the real server. It checks the wake-up notice, joining by link, a full game, refreshing mid-question, coming back from another device by nickname, the remembered nickname, a second tab, and a server restart.
   - It needs `google-chrome` on your `PATH`, or set `CHROME_PATH=/path/to/chrome`.
   - It uses port 3000, so stop `npm start` first.
   - If it fails, it saves a screenshot of each page to `test-results/`.

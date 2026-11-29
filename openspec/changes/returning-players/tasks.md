@@ -42,7 +42,7 @@
   - In `onClose`, a lost rejoin that has a fallback puts the join back in the queue.
 
   Verify that `npm run typecheck` passes.
-- [ ] 2.3 Browser test and README (D7). In `test/browser/game.browser.ts`:
+- [x] 2.3 Browser test and README (D7). In `test/browser/game.browser.ts`:
   - start the game server with `PLAYER_AWAY_MS: 2000`;
   - add a takeover step: during the final results, Bob's page closes; after the away time, a fresh browser context opens the room link and joins as `bob`; it sees the final results with Bob's score, and Alice sees one Bob, connected;
   - change the second-tab step to open the plain home page, check that "Alice" is prefilled, type the room code and press Join, so Alice is the same player and the first tab is replaced;

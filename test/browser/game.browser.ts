@@ -25,6 +25,9 @@ const QUESTIONS_FILE = fileURLToPath(new URL('../../../data/questions.json', imp
 const RESULTS_DIR = fileURLToPath(new URL('../../../test-results/', import.meta.url));
 const GAME_PORT = 3000; // the address the client uses on localhost (add-multiplayer-trivia D15)
 const CHROME = process.env.CHROME_PATH ?? 'google-chrome';
+// Short, so the takeover step doesn't wait a minute (returning-players D7). Removal only happens in
+// the lobby, where every player is connected in this test or the server has just restarted.
+const PLAYER_AWAY_MS = 2000;
 // Chrome's own log line when the server is down; expected during the cold-start and restart steps.
 const EXPECTED_LOG = /WebSocket connection to 'ws:\/\/localhost:3000\/ws' failed/;
 
@@ -71,7 +74,7 @@ async function assertGamePortFree(): Promise<void> {
 }
 
 async function startGameServer(): Promise<GameServer> {
-  const config = makeConfig({ QUESTIONS_PER_GAME: 2, QUESTION_MS: 8000, REVEAL_MS: 2500 });
+  const config = makeConfig({ QUESTIONS_PER_GAME: 2, QUESTION_MS: 8000, REVEAL_MS: 2500, PLAYER_AWAY_MS });
   const bank = loadQuestions(QUESTIONS_FILE);
   const draw = (exclude: ReadonlySet<number>) => drawQuestions(bank, { count: config.QUESTIONS_PER_GAME, exclude });
   const server = createGameServer({ config, draw, log: quiet });
@@ -420,7 +423,7 @@ test('two players play a game in headless Chrome', { timeout: 180_000 }, async (
     assert.match(standings, /Bob/);
   });
 
-  await step('question 2, final results, play again', async () => {
+  await step('question 2 and final results', async () => {
     await alice.waitFor(`${shown('screen-question')} && /2 of 2/.test(document.getElementById('q-heading').innerText)`,
       'question 2', 6000);
     await alice.clickOption(2);
@@ -430,15 +433,52 @@ test('two players play a game in headless Chrome', { timeout: 180_000 }, async (
     await bob.waitFor(shown('screen-final'), 'Bob sees final results', 8000);
     assert.equal(await alice.visible('again-btn'), true);
     assert.equal(await bob.visible('again-btn'), false);
+  });
+
+  await step('an away player comes back from another device by nickname', async () => {
+    // Bob's rows in the final standings as a page shows them.
+    const bobRows = (page: Page) => page.evaluate<{ count: number; score: string; connected: boolean }>(`(() => {
+      const rows = [...document.querySelectorAll('#final-standings tr')]
+        .filter((row) => row.querySelector('.name').innerText === 'Bob');
+      return { count: rows.length, score: rows[0]?.lastElementChild.innerText,
+        connected: !!rows[0] && !rows[0].querySelector('.dot.off') };
+    })()`);
+    const before = await bobRows(alice);
+    assert.equal(before.count, 1);
+    await bob.close();
+    pages.splice(pages.indexOf(bob), 1);
+    await alice.waitFor(`/disconnected/.test(document.getElementById('final-standings').innerText)`, 'Bob disconnected');
+    await sleep(PLAYER_AWAY_MS + 500);
+
+    bob = await open('bob-device2'); // a new browser context: no token, no remembered nickname
+    await bob.goto(`${site.url}/?room=${code}`);
+    await bob.waitFor(shown('screen-home'), 'home');
+    assert.equal(await bob.evaluate(`document.getElementById('nickname').value`), '', 'nothing remembered here');
+    await bob.type('nickname', 'bob');
+    await bob.click('enter-btn');
+    await bob.waitFor(shown('screen-final'), 'Bob is back, on the final results');
+    assert.deepEqual(await bobRows(bob), { ...before, connected: true }, 'same Bob, same score');
+    await alice.waitFor(`!document.querySelector('#final-standings .dot.off')`, 'Alice sees Bob connected again');
+    assert.deepEqual(await bobRows(alice), { ...before, connected: true }, 'one Bob, not two');
+  });
+
+  await step('play again', async () => {
     await alice.click('again-btn');
     await alice.waitFor(shown('screen-lobby'), 'Alice back in the lobby');
     await bob.waitFor(shown('screen-lobby'), 'Bob back in the lobby');
   });
 
-  await step('a second tab takes over; the first stops', async () => {
+  await step('a second tab: the remembered nickname, and Join rejoins with the saved token; the first tab stops', async () => {
     aliceTab2 = await open('alice-tab2', alice.contextId);
-    await aliceTab2.goto(`${site.url}/?room=${code}`);
-    await aliceTab2.waitFor(shown('screen-lobby'), 'second tab rejoins');
+    await aliceTab2.goto(`${site.url}/`);
+    await aliceTab2.waitFor(shown('screen-home'), 'home');
+    assert.equal(await aliceTab2.evaluate(`document.getElementById('nickname').value`), 'Alice', 'nickname remembered');
+    await aliceTab2.type('code', code);
+    await aliceTab2.click('enter-btn');
+    await aliceTab2.waitFor(shown('screen-lobby'), 'second tab is in the lobby');
+    assert.equal(await aliceTab2.visible('error'), false, 'not refused as a taken nickname');
+    assert.equal(await aliceTab2.visible('start-btn'), true, 'the same Alice: still host');
+    assert.equal(await aliceTab2.evaluate(`document.querySelectorAll('#lobby-players li').length`), 2, 'no second Alice');
     await alice.waitFor(noticeMatches('another tab'), 'first tab is told');
   });
 
@@ -448,8 +488,8 @@ test('two players play a game in headless Chrome', { timeout: 180_000 }, async (
     await bob.waitFor(noticeMatches('reconnect'), 'reconnecting notice');
     game = await startGameServer();
     await bob.waitFor(`${shown('screen-home')} && ${shown('info')} && ` +
-      `/closed while it was empty/i.test(document.getElementById('info').innerText)`, 'room-closed message', 20_000);
-    assert.match(await bob.text('info'), /Join to open it again\.$/);
+      `/no longer in room/i.test(document.getElementById('info').innerText)`, 'no-longer-in-room message', 20_000);
+    assert.equal(await bob.text('info'), `You're no longer in room ${code}. Press Join to go back in.`);
     assert.equal(await bob.visible('error'), false, 'shown as information, not as an error');
     assert.equal(await bob.text('enter-btn'), `Join room ${code}`);
     assert.equal(await bob.evaluate(`document.getElementById('code').value`), code, 'code kept in the form');
