@@ -20,7 +20,9 @@
 
 ## 2. Ship
 
-- [ ] 2.1 Push to `main`. The Pages workflow redeploys, and Render doesn't restart because only `client/` and `test/` changed. Verify:
+- [x] 2.1 Push to `main`. The Pages workflow redeploys, and Render doesn't restart because only `client/` and `test/` changed. Verify:
   - CI passes.
   - The Pages deploy succeeds, and no Render deployment appears for the commit.
   - Screenshots of the live page at 400 px show one button: "Create a new room" at `https://trivia.bortnik.org/`, and "Join room CORE" at `https://trivia.bortnik.org/?room=CORE`.
+
+  Note on 2.1 (2026-11-29): 264eabf was pushed to `main`. CI passed and the Pages deploy succeeded. The only deployment for the commit is `github-pages`, so Render did not restart. Live screenshots at 400 px show one button: "Create a new room" at `/`, and "Join room CORE" at `/?room=CORE`, with the hint under the code field.
