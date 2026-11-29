@@ -1,6 +1,6 @@
 # Trivia
 
-A multiplayer trivia game for friends in different places. One player creates a room and shares the link; everyone answers the same timed multiple-choice questions, and the fastest correct answers score the most.
+A multiplayer trivia game for friends in different places. One player creates a room and shares the link; everyone answers the same timed multiple-choice questions, and the fastest correct answers score the most. Each game draws 10 questions from a bank of over 1,000 fact-checked questions in 11 categories.
 
 Play at **https://trivia.bortnik.org**.
 
@@ -17,7 +17,8 @@ server/    game server (Node)          → dist/server/
 client/    browser page (HTML, CSS, TS) → dist/client/   (what Pages serves)
 shared/    message types used by both (types only)
 test/      unit, network and end-to-end tests; test/browser/ has the Chrome test
-data/      questions.json
+tools/     question report and the rules for the shipped question bank
+data/      questions.json, GUIDELINES.md (rules for questions), fact-checks.jsonl (check log)
 ```
 
 The full plan (requirements, design decisions, tasks) is in `openspec/`.
@@ -45,7 +46,7 @@ npm test               # build, then run the unit, network and end-to-end tests
 npm run test:browser   # build, then play a game in headless Chrome
 ```
 
-- `npm test` runs on Node's built-in test runner. It covers the game rules with a fake clock, the network protocol, the question file checks, and a whole game over real WebSockets.
+- `npm test` runs on Node's built-in test runner. It covers the game rules with a fake clock, the network protocol, the question file checks, and a whole game over real WebSockets. It also holds the shipped `data/questions.json` to the bank's rules: at least 1,000 questions, every category at its target, the difficulty mix, the length limits, and the wording rules (see Questions below).
 - `npm run test:browser` runs two players in headless Google Chrome against the real server. It checks the wake-up notice, joining by link, a full game, refreshing mid-question, a second tab, and a server restart.
   - It needs `google-chrome` on your `PATH`, or set `CHROME_PATH=/path/to/chrome`.
   - It uses port 3000, so stop `npm start` first.
@@ -75,6 +76,14 @@ Questions live in `data/questions.json`, an array of entries like this:
 - `difficulty` is optional; if present, it is `easy`, `medium` or `hard`. The game doesn't use it yet, and players never see it.
 - No other fields are allowed, and no two entries may have the same question text (ignoring case and extra spaces).
 - The file needs at least 10 questions; each game uses 10.
+
+The shipped file is held to more than that. The tests require:
+- at least 1,000 questions;
+- every question to have a category from the 11 in the guidelines, and a difficulty;
+- each category to reach its target;
+- 20–30% easy, 45–55% medium and 20–30% hard questions;
+- question text of at most 120 characters, and options of at most 40;
+- no options like "All of the above", and no "not" or "except" in the question.
 
 The server checks the whole file at startup. If anything is wrong, it refuses to start and lists every problem by entry number. To try a different file, run `npm run build` and then `QUESTIONS_FILE=/path/to/file.json npm start`.
 
@@ -109,14 +118,16 @@ Pushes to `main` deploy automatically: client changes go to Pages, and server ch
 2. In DNS, add `CNAME trivia → timbortnik.github.io`.
 3. Once GitHub offers it, turn on **Enforce HTTPS**.
 
-`.github/workflows/pages.yml` runs `npm run build:client` and publishes `dist/client/`. It runs whenever `client/` or `shared/` changes, or by hand from the Actions tab.
+`.github/workflows/pages.yml` builds the page and publishes `dist/client/`. It runs whenever `client/`, `shared/`, `package*.json` or the workflow itself changes, or by hand from the Actions tab.
+- **Two jobs.** One job builds and uploads, and a second deploys. Deploying straight after uploading in the same job fails now and then, because GitHub's artifact list can take a moment to show the upload (actions/deploy-pages#451).
+- **One retry.** If the deploy still can't find the upload, it waits 60 seconds and tries once more.
 
 **Game server (Render)**, set up once:
 1. In Render, create a new Blueprint from this repository. It reads `render.yaml`: free plan, Node, health check on `/healthz`.
 2. In DNS, add the CNAME Render shows for `trivia-server.bortnik.org`, then wait for the TLS certificate.
 
-Render installs the dev dependencies, runs `npm run build:server`, removes the dev dependencies again, and starts `node dist/server/index.js`. The build filter in `render.yaml` means a push that only changes the page doesn't restart the server, so games in progress aren't interrupted.
+Render installs the dev dependencies, runs `npm run build:server`, removes the dev dependencies again, and starts `node dist/server/index.js`. The build filter in `render.yaml` means a push that only changes the page doesn't restart the server, so games in progress aren't interrupted. Changes under `data/` do restart it, so update the questions when nobody is playing. Render takes the Node version from `.node-version`, and the first lines of each deploy log show it ("Using Node.js version …").
 
 **Cold starts:** Render's free plan puts the server to sleep after 15 minutes without players, and waking it takes about a minute. The page shows a "game server is starting" message meanwhile, so open the link a minute before you want to play.
 
-**Dependency updates:** Dependabot opens weekly pull requests for npm packages and GitHub Actions. CI tests each one, and merging redeploys automatically.
+**Dependency updates:** Dependabot opens weekly pull requests for npm packages and GitHub Actions. CI tests each one, and merging redeploys automatically. Keep `@types/node` on the same major version as `.node-version`. Newer types would let the code use Node features the server doesn't have, so bump both together.
