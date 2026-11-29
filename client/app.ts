@@ -1,5 +1,5 @@
 // Trivia browser client. It speaks the wire contract in design D17
-// (openspec/changes/add-multiplayer-trivia/design.md); the server owns all game state.
+// (openspec/changes/archive/2026-11-29-add-multiplayer-trivia/design.md); the server owns all game state.
 // Types come from shared/protocol.ts with `import type`, so the compiled file has no imports.
 
 import type {

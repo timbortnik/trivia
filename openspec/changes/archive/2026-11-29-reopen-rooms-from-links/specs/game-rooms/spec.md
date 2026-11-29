@@ -13,7 +13,7 @@ The system SHALL let a visitor join a room by entering its code, or by opening a
 - **WHEN** a visitor opens the room link for `ABCD`
 - **THEN** the join form appears with the code already filled in, asking only for a nickname
 
-#### Scenario: Unused code opens the room
+#### Scenario: Unknown code
 - **WHEN** a visitor joins with code `abcd` and a nickname, and no room `ABCD` exists
 - **THEN** the system creates room `ABCD`
 - **AND** the visitor becomes a player in that room with the host role

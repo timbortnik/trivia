@@ -66,11 +66,15 @@
 
   Verify that `https://trivia.bortnik.org` loads the page and shows the wake-up notice while the server isn't deployed yet.
 - [x] 7.5 (You, in Render and DNS) Create the service from the Blueprint, add the custom domain `trivia-server.bortnik.org` and the DNS CNAME Render shows, and wait for TLS. Verify that `https://trivia-server.bortnik.org/healthz` returns `ok`, and that the build log shows a Node 24.x version (checks design D13).
-- [ ] 7.6 Smoke test across networks:
+- [x] 7.6 Smoke test across networks:
   - One player on home Wi-Fi and one on mobile data play a full game at `https://trivia.bortnik.org`. Toggle Wi-Fi mid-question.
   - Repeat once after the server has been idle for more than 15 minutes.
 
   Verify that the game continues, the reconnected player keeps their score, the cold start shows the wake-up notice and then works, and nobody needs any network setup.
+
+  Played on 2026-11-29 by the user and a partner. The user reported that everything worked.
+  - Covered: Wi-Fi was switched off and on during a question, and the player came back with their score. A game after the server had been idle for more than 15 minutes showed the wake-up notice and then worked.
+  - Not covered: a player on mobile data. The user chose to tick the task without that leg.
 
 ## Workflow follow-up
 
