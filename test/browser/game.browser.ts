@@ -406,13 +406,41 @@ test('two players play a game in headless Chrome', { timeout: 180_000 }, async (
     await alice.waitFor(noticeMatches('another tab'), 'first tab is told');
   });
 
-  await step('server restart: reconnecting, then the room no longer exists', async () => {
+  await step('server restart: the room is gone, the code is kept, and Join opens it again', async () => {
     await game?.close();
     game = null;
     await bob.waitFor(noticeMatches('reconnect'), 'reconnecting notice');
     game = await startGameServer();
-    await bob.waitFor(`${shown('screen-home')} && /no longer exists/i.test(document.body.innerText)`,
-      'room-gone message', 20_000);
+    await bob.waitFor(`${shown('screen-home')} && /closed while it was empty/i.test(document.body.innerText)`,
+      'room-closed message', 20_000);
+    assert.equal(await bob.evaluate(`document.getElementById('code').value`), code, 'code kept in the form');
+    assert.equal(await bob.evaluate('location.search'), `?room=${code}`, 'link kept in the URL');
+    await bob.type('nickname', 'Bob');
+    await bob.click('join-btn');
+    await bob.waitFor(shown('screen-lobby'), 'Bob reopens the room');
+    assert.equal(await bob.text('lobby-code'), code);
+    assert.equal(await bob.visible('start-btn'), true, 'Bob is host of the reopened room');
+  });
+
+  await step('a link to an unused code opens that room; the next visitor joins it', async () => {
+    const unused = code === 'KMNP' ? 'QRST' : 'KMNP';
+    const dana = await open('dana');
+    await dana.goto(`${site.url}/?room=${unused}`);
+    await dana.waitFor(shown('screen-home'), 'home');
+    assert.equal(await dana.evaluate(`document.getElementById('code').value`), unused, 'link pre-fills the code');
+    await dana.type('nickname', 'Dana');
+    await dana.click('join-btn');
+    await dana.waitFor(shown('screen-lobby'), 'Dana opens the room');
+    assert.equal(await dana.text('lobby-code'), unused);
+    assert.equal(await dana.visible('start-btn'), true, 'Dana is host');
+    const erin = await open('erin');
+    await erin.goto(`${site.url}/?room=${unused}`);
+    await erin.waitFor(shown('screen-home'), 'home');
+    await erin.type('nickname', 'Erin');
+    await erin.click('join-btn');
+    await erin.waitFor(shown('screen-lobby'), 'Erin joins the same room');
+    assert.equal(await erin.visible('start-btn'), false, 'Erin is not host');
+    await dana.waitFor(`document.querySelectorAll('#lobby-players li').length === 2`, 'Dana sees two players');
   });
 
   await step('no page errors and no unexpected requests', async () => {

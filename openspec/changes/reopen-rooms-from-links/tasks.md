@@ -13,7 +13,7 @@
 
 ## 2. Client, browser test and docs
 
-- [ ] 2.1 In `client/app.ts`, when a rejoin gets `room_not_found`, forget the token but keep the code in the form and `?room=CODE` in the URL. Show "Room CODE closed while it was empty. Enter a nickname and press Join to open it again." and focus the nickname box (D4). In `test/browser/game.browser.ts`:
+- [x] 2.1 In `client/app.ts`, when a rejoin gets `room_not_found`, forget the token but keep the code in the form and `?room=CODE` in the URL. Show "Room CODE closed while it was empty. Enter a nickname and press Join to open it again." and focus the nickname box (D4). In `test/browser/game.browser.ts`:
   - **Change the server-restart step:** after the restart, the home screen shows that message with the code still filled in and still in the URL. When Bob presses Join, he becomes host of a room with the same code.
   - **Add a step:** a fresh page opens a link to an unused code and joins as host, and a second page that opens the same link joins that room.
 

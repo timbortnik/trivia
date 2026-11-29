@@ -176,11 +176,10 @@ function onError(msg: ErrorMessage): void {
     state = null;
     shownVersion = -1;
     if (msg.code === 'room_not_found') {
-      roomCode = '';
-      $<HTMLInputElement>('code').value = '';
-      history.replaceState(null, '', location.pathname);
+      // Keep the code and the link: joining it opens the room again (reopen-rooms-from-links D4).
+      $<HTMLInputElement>('code').value = failed.code;
       render(state);
-      showError(`Room ${failed.code} no longer exists. Enter a nickname to create a new room.`);
+      showError(`Room ${failed.code} closed while it was empty. Enter a nickname and press Join to open it again.`);
       $('nickname').focus();
       return;
     }
