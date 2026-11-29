@@ -22,11 +22,13 @@
 
 ## 3. Ship
 
-- [ ] 3.1 Run `npm run typecheck && npm test && npm run test:browser` locally, then push to `main` when nobody is playing. That restarts the Render server and redeploys Pages. Verify:
+- [x] 3.1 Run `npm run typecheck && npm test && npm run test:browser` locally, then push to `main` when nobody is playing. That restarts the Render server and redeploys Pages. Verify:
   - CI passes.
   - The Render deployment for the commit reaches success, and `/healthz` returns `ok`.
   - The Pages deploy succeeds.
   - On the live server, a `join` with a random unused code gets `joined`, with a `state` showing the joiner as host.
+
+  Note on 3.1 (2026-11-29): locally, the type check passes, 143 of 143 unit tests and 10 of 10 browser tests pass. `main` was fast-forwarded to 46b7b58 and pushed. CI passed, the Pages deploy succeeded, Render deployment 8142569313 reached success, and `/healthz` returns ok. On the live server, `join` with the unused code `txmx` got `joined` for room TXMX, with a lobby `state` where the joiner is host and the only player. `join` with `AB1D` got `room_not_found`: "Room AB1D does not exist. Room codes are 4 letters, without I or O." The live page serves the new "closed while it was empty" message.
 
 ## Workflow follow-up
 
