@@ -42,6 +42,8 @@ let stopped = false; // set by `replaced`: never reconnect automatically
 let roomCode = (new URLSearchParams(location.search).get('room') || '').trim().toUpperCase();
 let queued: CreateMessage | JoinMessage | null = null; // chosen while not connected; sent on open
 let awaiting: RoomRequest | null = null; // sent and not yet answered
+// The join the player chose, when enterRoom sent a rejoin with a stored token instead (returning-players D5).
+let rejoinFallback: JoinMessage | null = null;
 let shownVersion = -1; // version of the snapshot on screen
 let state: StateMessage | null = null; // the snapshot on screen
 let clockOffset = 0; // server clock minus device clock, in ms
@@ -87,15 +89,18 @@ function onOpen(): void {
   if (token) {
     request({ type: 'rejoin', code: roomCode, token });
   } else if (queued) {
-    request(queued);
+    enterRoom(queued);
   }
 }
 
 function onClose(event: CloseEvent): void {
   ws = null;
-  // A create or join that got no answer is sent again after reconnecting.
-  if (awaiting && awaiting.type !== 'rejoin') queued = awaiting;
+  // A create or join that got no answer is sent again after reconnecting, including a join that
+  // was waiting on its rejoin-with-token first (D5).
+  const lost = awaiting?.type === 'rejoin' ? rejoinFallback : awaiting;
+  if (lost) queued = lost;
   awaiting = null;
+  rejoinFallback = null;
   if (event.code === CLOSE_REPLACED) stopped = true;
   if (stopped) {
     setNotice(NOTICE_REPLACED, true);
@@ -107,12 +112,22 @@ function onClose(event: CloseEvent): void {
   render(state);
 }
 
-// Sends a create, join or rejoin; the reply is `joined` or `error`.
-function request(msg: RoomRequest): void {
+// Sends a create, join or rejoin; the reply is `joined` or `error`. `fallback` is the join to send
+// instead if this rejoin fails.
+function request(msg: RoomRequest, fallback: JoinMessage | null = null): void {
   queued = null;
   awaiting = msg;
+  rejoinFallback = fallback;
   send(msg);
   render(state);
+}
+
+// Sends the create or join the player chose. For a room this device holds a token for, it rejoins
+// with the token first, so the player isn't refused because of their own nickname (D5).
+function enterRoom(msg: CreateMessage | JoinMessage): void {
+  const token = msg.type === 'join' ? readStored(tokenKey(msg.code)) : null;
+  if (msg.type === 'join' && token) request({ type: 'rejoin', code: msg.code, token }, msg);
+  else request(msg);
 }
 
 // Sends start, playAgain or answer. Returns whether it was sent.
@@ -155,6 +170,7 @@ function onJoined(msg: JoinedMessage): void {
   if (awaiting && awaiting.type !== 'rejoin') writeStored(NICKNAME_KEY, awaiting.nickname.trim());
   history.replaceState(null, '', `${location.pathname}?room=${encodeURIComponent(msg.code)}`);
   awaiting = null;
+  rejoinFallback = null;
   queued = null;
   shownVersion = -1; // a new room, or a restarted server, counts versions from 0 again
   sentAnswer = null;
@@ -172,20 +188,29 @@ function onState(msg: StateMessage): void {
 
 function onError(msg: ErrorMessage): void {
   const failed = awaiting;
+  const fallback = rejoinFallback;
   awaiting = null;
+  rejoinFallback = null;
   if (failed && failed.type === 'rejoin') {
-    // The stored token is no good any more: forget it and fall back to the home form.
+    // The stored token is no good any more: forget it.
     removeStored(tokenKey(failed.code));
+    if (fallback) {
+      // The player pressed Join, so join with their nickname, without a message (D5).
+      request(fallback);
+      return;
+    }
+    // An automatic rejoin failed: back to the home form.
     state = null;
     shownVersion = -1;
     if (msg.code === 'room_not_found') {
-      // Keep the code and the link: joining it opens the room again (reopen-rooms-from-links D4).
-      // It's information, not a problem, so it uses the neutral box (one-button-home-form D4).
+      // The room is gone or no longer has this player; either way, Join gets them back in, so keep
+      // the code and the link (reopen-rooms-from-links D4, returning-players D5). It's information,
+      // not a problem, so it uses the neutral box (one-button-home-form D4).
       $<HTMLInputElement>('code').value = failed.code;
       render(state);
       const needsNickname = $<HTMLInputElement>('nickname').value.trim() === '';
-      showInfo(`Room ${failed.code} closed while it was empty. ` +
-        `${needsNickname ? 'Enter a nickname and press' : 'Press'} Join to open it again.`);
+      showInfo(`You're no longer in room ${failed.code}. ` +
+        `${needsNickname ? 'Enter a nickname and press' : 'Press'} Join to go back in.`);
       $(needsNickname ? 'nickname' : 'enter-btn').focus();
       return;
     }
@@ -211,7 +236,7 @@ function onHomeSubmit(event: SubmitEvent): void {
   // An empty code creates a room with a random code; any code joins or reopens that room (D2).
   const msg: CreateMessage | JoinMessage = code ? { type: 'join', code, nickname } : { type: 'create', nickname };
   if (isOpen()) {
-    request(msg);
+    enterRoom(msg);
   } else {
     queued = msg; // sent by onOpen
     render(state);

@@ -36,7 +36,7 @@
   Verify:
   - `npm run typecheck` passes.
   - `npm run test:browser` passes, with no test changed.
-- [ ] 2.2 Join with a saved token, and the new message (D5):
+- [x] 2.2 Join with a saved token, and the new message (D5):
   - Add `enterRoom(msg)` and `rejoinFallback`, and use `enterRoom` from both `onHomeSubmit` and `onOpen`'s queued path.
   - In `onError`, a failed rejoin that has a fallback forgets the token and sends the join. One without a fallback shows "You're no longer in room CODE. Press Join to go back in.", or "Enter a nickname and press Join to go back in." when the field is empty.
   - In `onClose`, a lost rejoin that has a fallback puts the join back in the queue.
