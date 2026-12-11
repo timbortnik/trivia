@@ -19,7 +19,9 @@ try {
   process.exit(1);
 }
 
-const draw = (exclude: ReadonlySet<number>) => drawQuestions(bank, { count: config.QUESTIONS_PER_GAME, exclude });
+// A custom QUESTIONS_FILE may hold fewer questions than the host asked for: play them all.
+const draw = (exclude: ReadonlySet<number>, count: number) =>
+  drawQuestions(bank, { count: Math.min(count, bank.length), exclude });
 const { http, close } = createGameServer({ config, draw });
 
 http.listen(port, () => {

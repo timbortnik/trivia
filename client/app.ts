@@ -313,6 +313,7 @@ function renderLobby(s: StateMessage): void {
   $('lobby-code').textContent = s.code;
   $<HTMLInputElement>('share-link').value = location.origin + location.pathname + '?room=' + s.code;
   renderPlayers($('lobby-players'), s, false);
+  $('game-settings').hidden = !s.you.isHost;
   $('start-btn').hidden = !s.you.isHost;
   $('lobby-wait').hidden = s.you.isHost;
 }
@@ -511,7 +512,11 @@ function removeStored(key: string): void {
 $<HTMLFormElement>('home-form').addEventListener('submit', onHomeSubmit);
 $('code').addEventListener('input', updateEnterLabel);
 optionButtons.forEach((button, i) => button.addEventListener('click', () => answer(i)));
-$('start-btn').addEventListener('click', () => sendAction({ type: 'start' }));
+$('start-btn').addEventListener('click', () => sendAction({
+  type: 'start',
+  questionCount: Number($<HTMLSelectElement>('question-count').value),
+  questionSeconds: Number($<HTMLSelectElement>('question-seconds').value),
+}));
 $('again-btn').addEventListener('click', () => sendAction({ type: 'playAgain' }));
 $('copy-btn').addEventListener('click', () => void copyLink());
 $('reload-btn').addEventListener('click', () => location.reload());

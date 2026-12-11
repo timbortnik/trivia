@@ -42,6 +42,47 @@ test('non-host cannot start; a started game cannot be started again', () => {
   assert.equal(failure(startGame(lobby, room, host.id, T0)).code, 'wrong_phase');
 });
 
+test('host settings: chosen number of questions and time per question', () => {
+  const { lobby } = makeLobby();
+  const { room, host } = makeRoom(lobby);
+  assert.deepEqual(startGame(lobby, room, host.id, T0, { questionSeconds: 45, questionCount: 5 }), {});
+  assert.equal(room.questions.length, 5);
+  assert.equal(room.deadline, T0 + 45_000);
+  tick(lobby, room, T0 + 45_000); // reveal
+  tick(lobby, room, nextWake(lobby, room)!); // next question keeps the chosen time
+  assert.equal(room.questionIndex, 1);
+  assert.equal(room.deadline! - room.questionOpenedAt!, 45_000);
+});
+
+test('host settings: values outside the choices are rejected and the game stays in the lobby', () => {
+  const { lobby } = makeLobby();
+  const { room, host } = makeRoom(lobby);
+  for (const settings of [{ questionSeconds: 25 }, { questionCount: 7 }, { questionSeconds: '20' }, { questionCount: 0 }]) {
+    assert.equal(failure(startGame(lobby, room, host.id, T0, settings)).code, 'bad_message', JSON.stringify(settings));
+    assert.equal(room.phase, 'lobby');
+  }
+});
+
+test('host settings: omitted settings use the defaults (10 questions, 20 s)', () => {
+  const { lobby } = makeLobby();
+  const { room, host } = makeRoom(lobby);
+  ok(startGame(lobby, room, host.id, T0, {}));
+  assert.equal(room.questions.length, 10);
+  assert.equal(room.deadline, T0 + 20_000);
+});
+
+test('host settings: a later game can use different settings', () => {
+  const { lobby } = makeLobby();
+  const { room, host } = makeRoom(lobby);
+  ok(startGame(lobby, room, host.id, T0, { questionSeconds: 10, questionCount: 5 }));
+  let now = T0;
+  while (room.phase !== 'final') tick(lobby, room, (now = nextWake(lobby, room)!));
+  ok(playAgain(lobby, room, host.id, now));
+  ok(startGame(lobby, room, host.id, now, { questionSeconds: 60, questionCount: 15 }));
+  assert.equal(room.questions.length, 15);
+  assert.equal(room.deadline, now + 60_000);
+});
+
 test('time runs out: reveal after 20 s, non-answering players get 0', () => {
   const { lobby } = makeLobby();
   const { room, host, players: [bob, carol] } = makeRoom(lobby, 'Bob', 'Carol');

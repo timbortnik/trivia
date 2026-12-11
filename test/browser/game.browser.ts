@@ -74,9 +74,10 @@ async function assertGamePortFree(): Promise<void> {
 }
 
 async function startGameServer(): Promise<GameServer> {
-  const config = makeConfig({ QUESTIONS_PER_GAME: 2, QUESTION_MS: 8000, REVEAL_MS: 2500, PLAYER_AWAY_MS });
+  // Questions per game and time per question come from the host's choices in the lobby.
+  const config = makeConfig({ REVEAL_MS: 2500, PLAYER_AWAY_MS });
   const bank = loadQuestions(QUESTIONS_FILE);
-  const draw = (exclude: ReadonlySet<number>) => drawQuestions(bank, { count: config.QUESTIONS_PER_GAME, exclude });
+  const draw = (exclude: ReadonlySet<number>, count: number) => drawQuestions(bank, { count, exclude });
   const server = createGameServer({ config, draw, log: quiet });
   await listen(server.http, GAME_PORT);
   return server;
@@ -373,7 +374,7 @@ test('two players play a game in headless Chrome', { timeout: 180_000 }, async (
     assert.equal(await alice.visible('notice'), false, 'wake-up notice cleared');
   });
 
-  await step('join by link; host-only Start', async () => {
+  await step('join by link; host-only Start and game settings', async () => {
     bob = await open('bob');
     await bob.goto(`${site.url}/?room=${code}`);
     await bob.waitFor(shown('screen-home'), 'home');
@@ -385,6 +386,12 @@ test('two players play a game in headless Chrome', { timeout: 180_000 }, async (
     await alice.waitFor(`document.querySelectorAll('#lobby-players li').length === 2`, 'Alice sees two players');
     assert.equal(await alice.visible('start-btn'), true);
     assert.equal(await bob.visible('start-btn'), false);
+    assert.equal(await alice.visible('game-settings'), true);
+    assert.equal(await bob.visible('game-settings'), false);
+    assert.equal(await alice.evaluate(`document.getElementById('question-count').value`), '10', 'default count');
+    assert.equal(await alice.evaluate(`document.getElementById('question-seconds').value`), '20', 'default time');
+    await alice.type('question-count', '5');
+    await alice.type('question-seconds', '10');
   });
 
   await step('duplicate nickname is refused', async () => {
@@ -403,7 +410,8 @@ test('two players play a game in headless Chrome', { timeout: 180_000 }, async (
     await alice.waitFor(shown('screen-question'), 'Alice on question 1');
     await bob.waitFor(shown('screen-question'), 'Bob on question 1');
     const seconds = Number(await alice.evaluate(`document.querySelector('#screen-question .seconds').innerText`));
-    assert.ok(seconds >= 5 && seconds <= 8, `countdown shows ${seconds} s of 8`);
+    assert.ok(seconds >= 7 && seconds <= 10, `countdown shows ${seconds} s of the chosen 10`);
+    assert.match(await bob.text('q-heading'), /1 of 5/, 'Bob sees the chosen number of questions');
     await alice.clickOption(0);
     await bob.waitFor(`/answered/.test(document.getElementById('q-players').innerText)`, "Bob sees Alice's answer");
     await alice.reload();
@@ -423,12 +431,14 @@ test('two players play a game in headless Chrome', { timeout: 180_000 }, async (
     assert.match(standings, /Bob/);
   });
 
-  await step('question 2 and final results', async () => {
-    await alice.waitFor(`${shown('screen-question')} && /2 of 2/.test(document.getElementById('q-heading').innerText)`,
-      'question 2', 6000);
-    await alice.clickOption(2);
-    await bob.waitFor(shown('screen-question'), 'Bob on question 2');
-    await bob.clickOption(3);
+  await step('questions 2–5 and final results', async () => {
+    for (let n = 2; n <= 5; n++) {
+      const onQuestion = `${shown('screen-question')} && /${n} of 5/.test(document.getElementById('q-heading').innerText)`;
+      await alice.waitFor(onQuestion, `Alice on question ${n}`, 6000);
+      await alice.clickOption(2);
+      await bob.waitFor(onQuestion, `Bob on question ${n}`);
+      await bob.clickOption(3);
+    }
     await alice.waitFor(shown('screen-final'), 'final results', 8000);
     await bob.waitFor(shown('screen-final'), 'Bob sees final results', 8000);
     assert.equal(await alice.visible('again-btn'), true);

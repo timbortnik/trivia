@@ -21,8 +21,8 @@ export function portOf(server: GameServer): number {
 
 export async function startServer(overrides: Partial<Config> = {}): Promise<TestServer> {
   const config = makeConfig(overrides);
-  const draw = (exclude: ReadonlySet<number>) =>
-    QUESTIONS.filter((q) => !exclude.has(q.id)).slice(0, config.QUESTIONS_PER_GAME);
+  const draw = (exclude: ReadonlySet<number>, count: number) =>
+    QUESTIONS.filter((q) => !exclude.has(q.id)).slice(0, count);
   const server = createGameServer({ config, draw, log: quiet });
   await new Promise<void>((resolve) => server.http.listen(0, '127.0.0.1', resolve));
   const port = portOf(server);

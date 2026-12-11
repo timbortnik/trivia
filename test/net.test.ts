@@ -5,6 +5,7 @@ import { setTimeout as sleep } from 'node:timers/promises';
 import WsClient from 'ws';
 import { startServer, connect, enter } from './ws-client.js';
 import type { WebSocketConstructor } from './ws-client.js';
+import type { ClientMessage } from '../shared/protocol.js';
 
 test('malformed and invalid messages get bad_message and change no state', async (t) => {
   const server = await startServer();
@@ -89,6 +90,22 @@ test('snapshot on join, and every change reaches every player with a higher vers
   assert.equal(hostSees.players.length, 2);
   host.client.close();
   bob.client.close();
+});
+
+test('start with host settings: chosen count reaches every player; bad settings get bad_message', async (t) => {
+  const server = await startServer();
+  t.after(() => server.close());
+  const host = await enter(server.url, { type: 'create', nickname: 'Host' });
+  host.client.send({ type: 'start', questionSeconds: 'soon', questionCount: 5 } as unknown as ClientMessage);
+  const refused = await host.client.next('error');
+  assert.equal(refused.code, 'bad_message');
+  assert.match(refused.message, /Time per question/);
+  host.client.send({ type: 'start', questionSeconds: 10, questionCount: 5 });
+  const question = await host.client.nextState((s) => s.phase === 'question');
+  assert.equal(question.questionCount, 5);
+  const msLeft = question.deadline! - question.serverNow; // snapshot may be built a few ms after the start
+  assert.ok(msLeft > 9_000 && msLeft <= 10_000, `${msLeft} ms left`);
+  host.client.close();
 });
 
 test('rejoin mid-reveal shows the reveal immediately', async (t) => {

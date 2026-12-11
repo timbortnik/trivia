@@ -14,6 +14,10 @@ export const DEFAULTS = Object.freeze({
   MAX_MESSAGE_BYTES: 4_096,
 });
 
+// What the host may choose when starting a game (host-game-settings D1).
+export const QUESTION_SECONDS_CHOICES: readonly number[] = Object.freeze([10, 15, 20, 30, 45, 60]);
+export const QUESTION_COUNT_CHOICES: readonly number[] = Object.freeze([5, 10, 15, 20, 30]);
+
 export type ConfigKey = keyof typeof DEFAULTS;
 export type Config = Readonly<Record<ConfigKey, number>>;
 
