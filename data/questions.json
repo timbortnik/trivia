@@ -7236,5 +7236,705 @@
     "correct": 0,
     "category": "Sports",
     "difficulty": "hard"
+  },
+  {
+    "text": "Which actor played Jack Dawson in the 1997 film \"Titanic\"?",
+    "options": ["Leonardo DiCaprio", "Brad Pitt", "Matt Damon", "Johnny Depp"],
+    "correct": 0,
+    "category": "Film & TV",
+    "difficulty": "easy"
+  },
+  {
+    "text": "In the \"Star Wars\" films, what is the name of Han Solo's spaceship?",
+    "options": ["Star Destroyer", "Millennium Falcon", "Death Star", "X-wing Fighter"],
+    "correct": 1,
+    "category": "Film & TV",
+    "difficulty": "easy"
+  },
+  {
+    "text": "In Disney's \"The Lion King\" (1994), what is the name of Simba's father?",
+    "options": ["Scar", "Rafiki", "Mufasa", "Zazu"],
+    "correct": 2,
+    "category": "Film & TV",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which fictional secret agent has the code number 007?",
+    "options": ["Jason Bourne", "Ethan Hunt", "Jack Ryan", "James Bond"],
+    "correct": 3,
+    "category": "Film & TV",
+    "difficulty": "easy"
+  },
+  {
+    "text": "In Pixar's \"Finding Nemo\" (2003), what kind of fish is Nemo?",
+    "options": ["Clownfish", "Pufferfish", "Angelfish", "Goldfish"],
+    "correct": 0,
+    "category": "Film & TV",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which director made both \"Titanic\" (1997) and \"Avatar\" (2009)?",
+    "options": ["Ridley Scott", "James Cameron", "Peter Jackson", "Steven Spielberg"],
+    "correct": 1,
+    "category": "Film & TV",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which green ogre is the title character of a 2001 DreamWorks animated film?",
+    "options": ["Grinch", "Hulk", "Shrek", "Yoda"],
+    "correct": 2,
+    "category": "Film & TV",
+    "difficulty": "easy"
+  },
+  {
+    "text": "In \"Jurassic Park\" (1993), scientists bring back which kind of animals?",
+    "options": ["Mammoths", "Dragons", "Sabre-toothed cats", "Dinosaurs"],
+    "correct": 3,
+    "category": "Film & TV",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which superhero is also known as the Dark Knight?",
+    "options": ["Batman", "Superman", "Spider-Man", "Iron Man"],
+    "correct": 0,
+    "category": "Film & TV",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which superhero has the secret identity Clark Kent?",
+    "options": ["Batman", "Superman", "The Flash", "Green Lantern"],
+    "correct": 1,
+    "category": "Film & TV",
+    "difficulty": "easy"
+  },
+  {
+    "text": "In \"The Matrix\" (1999), what color is the pill Neo takes to learn the truth?",
+    "options": ["Blue", "Green", "Red", "White"],
+    "correct": 2,
+    "category": "Film & TV",
+    "difficulty": "easy"
+  },
+  {
+    "text": "In which city is the TV series \"Friends\" set?",
+    "options": ["Chicago", "Los Angeles", "Boston", "New York"],
+    "correct": 3,
+    "category": "Film & TV",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which actor played the title role in \"Forrest Gump\" (1994)?",
+    "options": ["Tom Hanks", "Kevin Costner", "Robin Williams", "Bill Murray"],
+    "correct": 0,
+    "category": "Film & TV",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which Disney animated film features the ice queen Elsa and her sister Anna?",
+    "options": ["Tangled", "Frozen", "Brave", "Moana"],
+    "correct": 1,
+    "category": "Film & TV",
+    "difficulty": "easy"
+  },
+  {
+    "text": "In \"Back to the Future\" (1985), which car is turned into a time machine?",
+    "options": ["Ford Mustang", "Chevrolet Corvette", "DeLorean", "Volkswagen Beetle"],
+    "correct": 2,
+    "category": "Film & TV",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which actor plays Captain Jack Sparrow in \"Pirates of the Caribbean\"?",
+    "options": ["Johnny Depp", "Orlando Bloom", "Russell Crowe", "Hugh Jackman"],
+    "correct": 0,
+    "category": "Film & TV",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which actor played the title role in \"The Terminator\" (1984)?",
+    "options": ["Sylvester Stallone", "Arnold Schwarzenegger", "Jean-Claude Van Damme", "Dolph Lundgren"],
+    "correct": 1,
+    "category": "Film & TV",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which small yellow characters work for the villain Gru in \"Despicable Me\"?",
+    "options": ["Smurfs", "Oompa Loompas", "Minions", "Gremlins"],
+    "correct": 2,
+    "category": "Film & TV",
+    "difficulty": "easy"
+  },
+  {
+    "text": "In \"Mary Poppins\" (1964), what does Mary Poppins use to fly?",
+    "options": ["A broomstick", "A kite", "A carpet", "An umbrella"],
+    "correct": 3,
+    "category": "Film & TV",
+    "difficulty": "easy"
+  },
+  {
+    "text": "In Disney's \"The Little Mermaid\" (1989), what is the mermaid's name?",
+    "options": ["Ariel", "Belle", "Jasmine", "Aurora"],
+    "correct": 0,
+    "category": "Film & TV",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which cartoon cat is forever chasing the mouse Jerry?",
+    "options": ["Sylvester", "Tom", "Garfield", "Felix"],
+    "correct": 1,
+    "category": "Film & TV",
+    "difficulty": "easy"
+  },
+  {
+    "text": "What kind of animal is Bambi in the 1942 Disney film?",
+    "options": ["Rabbit", "Fox", "Squirrel", "Deer"],
+    "correct": 3,
+    "category": "Film & TV",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which actor played Harry in the \"Harry Potter\" films?",
+    "options": ["Daniel Radcliffe", "Rupert Grint", "Tom Felton", "Elijah Wood"],
+    "correct": 0,
+    "category": "Film & TV",
+    "difficulty": "easy"
+  },
+  {
+    "text": "In the \"Indiana Jones\" films, which animals is Indy afraid of?",
+    "options": ["Spiders", "Snakes", "Rats", "Bats"],
+    "correct": 1,
+    "category": "Film & TV",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which actor played the boxer Rocky Balboa in \"Rocky\" (1976)?",
+    "options": ["Arnold Schwarzenegger", "Bruce Willis", "Sylvester Stallone", "Mel Gibson"],
+    "correct": 2,
+    "category": "Film & TV",
+    "difficulty": "easy"
+  },
+  {
+    "text": "In Disney's \"Aladdin\" (1992), who grants Aladdin three wishes?",
+    "options": ["Jafar", "Abu", "Iago", "The Genie"],
+    "correct": 3,
+    "category": "Film & TV",
+    "difficulty": "easy"
+  },
+  {
+    "text": "In \"The Sound of Music\" (1965), in which country does the von Trapp family live?",
+    "options": ["Austria", "Switzerland", "Germany", "Italy"],
+    "correct": 0,
+    "category": "Film & TV",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which actor plays Ethan Hunt in the \"Mission: Impossible\" films?",
+    "options": ["Matt Damon", "Tom Cruise", "Keanu Reeves", "Brad Pitt"],
+    "correct": 1,
+    "category": "Film & TV",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which giant monster first appeared in a 1954 Japanese film?",
+    "options": ["King Kong", "Mothra", "Godzilla", "Gamera"],
+    "correct": 2,
+    "category": "Film & TV",
+    "difficulty": "easy"
+  },
+  {
+    "text": "In \"Star Trek\", what is the name of the starship commanded by Captain Kirk?",
+    "options": ["Voyager", "Defiant", "Discovery", "Enterprise"],
+    "correct": 3,
+    "category": "Film & TV",
+    "difficulty": "easy"
+  },
+  {
+    "text": "In the original \"Star Wars\" films, who is Luke Skywalker's father?",
+    "options": ["Darth Vader", "Obi-Wan Kenobi", "Han Solo", "Emperor Palpatine"],
+    "correct": 0,
+    "category": "Film & TV",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which TV comedy series follows the physicists Sheldon Cooper and Leonard Hofstadter?",
+    "options": ["How I Met Your Mother", "The Big Bang Theory", "Seinfeld", "Frasier"],
+    "correct": 1,
+    "category": "Film & TV",
+    "difficulty": "easy"
+  },
+  {
+    "text": "In the \"Popeye\" cartoons, which vegetable makes Popeye strong?",
+    "options": ["Broccoli", "Carrots", "Spinach", "Peas"],
+    "correct": 2,
+    "category": "Film & TV",
+    "difficulty": "easy"
+  },
+  {
+    "text": "What is the name of the yellow electric Pokémon that travels with Ash?",
+    "options": ["Charmander", "Bulbasaur", "Squirtle", "Pikachu"],
+    "correct": 3,
+    "category": "Film & TV",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which actor played Neo in \"The Matrix\" (1999)?",
+    "options": ["Keanu Reeves", "Tom Cruise", "Brad Pitt", "Will Smith"],
+    "correct": 0,
+    "category": "Film & TV",
+    "difficulty": "easy"
+  },
+  {
+    "text": "In the 1937 Disney film, which princess falls into a deep sleep after biting a poisoned apple?",
+    "options": ["Cinderella", "Snow White", "Sleeping Beauty", "Rapunzel"],
+    "correct": 1,
+    "category": "Film & TV",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which Pixar film follows a small robot cleaning up an abandoned Earth?",
+    "options": ["Up", "Cars", "WALL-E", "Inside Out"],
+    "correct": 2,
+    "category": "Film & TV",
+    "difficulty": "easy"
+  },
+  {
+    "text": "What kind of animal is the cartoon detective Scooby-Doo?",
+    "options": ["Cat", "Bear", "Lion", "Dog"],
+    "correct": 3,
+    "category": "Film & TV",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which actor played Iron Man in the Marvel films that began in 2008?",
+    "options": ["Robert Downey Jr.", "Chris Evans", "Chris Hemsworth", "Mark Ruffalo"],
+    "correct": 0,
+    "category": "Film & TV",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which actor played Marty McFly in \"Back to the Future\" (1985)?",
+    "options": ["Matthew Broderick", "Tom Cruise", "Michael J. Fox", "Christopher Lloyd"],
+    "correct": 2,
+    "category": "Film & TV",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which actress played the title role in \"Mary Poppins\" (1964)?",
+    "options": ["Audrey Hepburn", "Judy Garland", "Debbie Reynolds", "Julie Andrews"],
+    "correct": 3,
+    "category": "Film & TV",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In \"Game of Thrones\", what is the continent where most of the story takes place?",
+    "options": ["Westeros", "Narnia", "Middle-earth", "Earthsea"],
+    "correct": 0,
+    "category": "Film & TV",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Who directed \"The Lord of the Rings\" film trilogy (2001–2003)?",
+    "options": ["Guillermo del Toro", "Peter Jackson", "Ridley Scott", "Sam Raimi"],
+    "correct": 1,
+    "category": "Film & TV",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which actor plays Rick Blaine in \"Casablanca\" (1942)?",
+    "options": ["Cary Grant", "Clark Gable", "Humphrey Bogart", "James Stewart"],
+    "correct": 2,
+    "category": "Film & TV",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which actress played Holly Golightly in \"Breakfast at Tiffany's\" (1961)?",
+    "options": ["Grace Kelly", "Marilyn Monroe", "Elizabeth Taylor", "Audrey Hepburn"],
+    "correct": 3,
+    "category": "Film & TV",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Who wrote and directed \"Pulp Fiction\" (1994)?",
+    "options": ["Quentin Tarantino", "Martin Scorsese", "David Fincher", "Guy Ritchie"],
+    "correct": 0,
+    "category": "Film & TV",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which actor played the Joker in \"The Dark Knight\" (2008)?",
+    "options": ["Jack Nicholson", "Heath Ledger", "Joaquin Phoenix", "Jared Leto"],
+    "correct": 1,
+    "category": "Film & TV",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which 1939 film, starring Vivien Leigh, is set during the American Civil War?",
+    "options": ["Casablanca", "Ben-Hur", "Gone with the Wind", "Citizen Kane"],
+    "correct": 2,
+    "category": "Film & TV",
+    "difficulty": "medium"
+  },
+  {
+    "text": "What is the name of the fictional African nation in Marvel's \"Black Panther\" (2018)?",
+    "options": ["Zamunda", "Genovia", "Latveria", "Wakanda"],
+    "correct": 3,
+    "category": "Film & TV",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which actress played Ellen Ripley in \"Alien\" (1979)?",
+    "options": ["Sigourney Weaver", "Jodie Foster", "Linda Hamilton", "Jamie Lee Curtis"],
+    "correct": 0,
+    "category": "Film & TV",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In \"The Sopranos\", what is the first name of the mob boss Soprano?",
+    "options": ["Paulie", "Tony", "Christopher", "Silvio"],
+    "correct": 1,
+    "category": "Film & TV",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which film studio's logo features a roaring lion?",
+    "options": ["Paramount Pictures", "Universal Pictures", "Metro-Goldwyn-Mayer", "Columbia Pictures"],
+    "correct": 2,
+    "category": "Film & TV",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which long-running British science fiction series introduced the Daleks in 1963?",
+    "options": ["Star Trek", "The Twilight Zone", "Thunderbirds", "Doctor Who"],
+    "correct": 3,
+    "category": "Film & TV",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which actor first played James Bond in a feature film, \"Dr. No\" (1962)?",
+    "options": ["Sean Connery", "Roger Moore", "George Lazenby", "David Niven"],
+    "correct": 0,
+    "category": "Film & TV",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which anime and manga series follows the martial artist Goku?",
+    "options": ["Naruto", "Dragon Ball", "One Piece", "Sailor Moon"],
+    "correct": 1,
+    "category": "Film & TV",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which band released the 1967 album \"Sgt. Pepper's Lonely Hearts Club Band\"?",
+    "options": ["The Rolling Stones", "The Beach Boys", "The Beatles", "The Kinks"],
+    "correct": 2,
+    "category": "Music",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which singer was known as the \"King of Rock and Roll\"?",
+    "options": ["Chuck Berry", "Little Richard", "Buddy Holly", "Elvis Presley"],
+    "correct": 3,
+    "category": "Music",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which reggae singer recorded \"No Woman, No Cry\" with the Wailers?",
+    "options": ["Bob Marley", "Peter Tosh", "Jimmy Cliff", "Desmond Dekker"],
+    "correct": 0,
+    "category": "Music",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which band recorded \"Smells Like Teen Spirit\" (1991)?",
+    "options": ["Pearl Jam", "Nirvana", "Soundgarden", "Metallica"],
+    "correct": 1,
+    "category": "Music",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which singer is often called the \"Queen of Pop\"?",
+    "options": ["Cher", "Whitney Houston", "Madonna", "Cyndi Lauper"],
+    "correct": 2,
+    "category": "Music",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which instrument was Jimi Hendrix famous for playing?",
+    "options": ["Drums", "Saxophone", "Piano", "Electric guitar"],
+    "correct": 3,
+    "category": "Music",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which singer had a 1998 hit with \"...Baby One More Time\"?",
+    "options": ["Christina Aguilera", "Britney Spears", "Mariah Carey", "Jessica Simpson"],
+    "correct": 1,
+    "category": "Music",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which singer recorded \"I Will Always Love You\" for the film \"The Bodyguard\" (1992)?",
+    "options": ["Mariah Carey", "Celine Dion", "Whitney Houston", "Toni Braxton"],
+    "correct": 2,
+    "category": "Music",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which band had a 1985 hit with \"Take On Me\"?",
+    "options": ["Europe", "Alphaville", "Tears for Fears", "a-ha"],
+    "correct": 3,
+    "category": "Music",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which former Beatle recorded the 1971 song \"Imagine\"?",
+    "options": ["John Lennon", "Paul McCartney", "George Harrison", "Ringo Starr"],
+    "correct": 0,
+    "category": "Music",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which Irish rock band has Bono as its lead singer?",
+    "options": ["The Cranberries", "U2", "Thin Lizzy", "The Pogues"],
+    "correct": 1,
+    "category": "Music",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which singer released the 2011 album \"21\", with the song \"Rolling in the Deep\"?",
+    "options": ["Amy Winehouse", "Duffy", "Adele", "Florence Welch"],
+    "correct": 2,
+    "category": "Music",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which group had a 1996 hit with \"Wannabe\"?",
+    "options": ["All Saints", "Destiny's Child", "TLC", "Spice Girls"],
+    "correct": 3,
+    "category": "Music",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which singer released the 1984 album and film \"Purple Rain\"?",
+    "options": ["Prince", "David Bowie", "Michael Jackson", "George Michael"],
+    "correct": 0,
+    "category": "Music",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which singer had a 2006 hit with \"Hips Don't Lie\"?",
+    "options": ["Jennifer Lopez", "Shakira", "Beyoncé", "Rihanna"],
+    "correct": 1,
+    "category": "Music",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which composer wrote the music for the \"Star Wars\" films?",
+    "options": ["Hans Zimmer", "Ennio Morricone", "John Williams", "Howard Shore"],
+    "correct": 2,
+    "category": "Music",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which singer recorded \"Like a Rolling Stone\" (1965)?",
+    "options": ["Bruce Springsteen", "Neil Young", "Leonard Cohen", "Bob Dylan"],
+    "correct": 3,
+    "category": "Music",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which band recorded \"Stairway to Heaven\" (1971)?",
+    "options": ["Led Zeppelin", "Deep Purple", "Black Sabbath", "The Who"],
+    "correct": 0,
+    "category": "Music",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which band recorded the 1976 song \"Hotel California\"?",
+    "options": ["Fleetwood Mac", "Eagles", "The Doobie Brothers", "Lynyrd Skynyrd"],
+    "correct": 1,
+    "category": "Music",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which rapper starred in the 2002 film \"8 Mile\"?",
+    "options": ["50 Cent", "Dr. Dre", "Eminem", "Snoop Dogg"],
+    "correct": 2,
+    "category": "Music",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Who recorded the 1958 rock and roll song \"Johnny B. Goode\"?",
+    "options": ["Little Richard", "Fats Domino", "Bo Diddley", "Chuck Berry"],
+    "correct": 3,
+    "category": "Music",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which singer from Iceland released the album \"Debut\" in 1993?",
+    "options": ["Björk", "Sinéad O'Connor", "Annie Lennox", "Kate Bush"],
+    "correct": 0,
+    "category": "Music",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Reginald Dwight, singer of \"Rocket Man\", is better known by which stage name?",
+    "options": ["Rod Stewart", "Elton John", "George Michael", "Phil Collins"],
+    "correct": 1,
+    "category": "Music",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which band recorded the 1979 album \"Highway to Hell\"?",
+    "options": ["Iron Maiden", "Motörhead", "AC/DC", "Def Leppard"],
+    "correct": 2,
+    "category": "Music",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In David Bowie's song \"Space Oddity\", what is the astronaut called?",
+    "options": ["Ziggy Stardust", "Captain Kirk", "Rocket Man", "Major Tom"],
+    "correct": 3,
+    "category": "Music",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which Swedish pop duo recorded \"The Look\" (1989) and \"Joyride\" (1991)?",
+    "options": ["Roxette", "Eurythmics", "Ace of Base", "Yazoo"],
+    "correct": 0,
+    "category": "Music",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which singer was born Stefani Germanotta?",
+    "options": ["Katy Perry", "Lady Gaga", "Pink", "Gwen Stefani"],
+    "correct": 1,
+    "category": "Music",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which band recorded \"Wonderwall\" (1995)?",
+    "options": ["Blur", "Pulp", "Oasis", "Radiohead"],
+    "correct": 2,
+    "category": "Music",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which singer had hits with \"Hello\" (1984) and \"All Night Long\" (1983)?",
+    "options": ["Stevie Wonder", "Marvin Gaye", "Luther Vandross", "Lionel Richie"],
+    "correct": 3,
+    "category": "Music",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Sting was the lead singer of which band in the late 1970s and 1980s?",
+    "options": ["The Police", "Dire Straits", "The Clash", "Duran Duran"],
+    "correct": 0,
+    "category": "Music",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which composer wrote the score for the Western \"The Good, the Bad and the Ugly\" (1966)?",
+    "options": ["John Williams", "Ennio Morricone", "Nino Rota", "Jerry Goldsmith"],
+    "correct": 1,
+    "category": "Music",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Who composed the score for both \"The Lion King\" (1994) and \"Gladiator\" (2000)?",
+    "options": ["James Horner", "John Williams", "Hans Zimmer", "Danny Elfman"],
+    "correct": 2,
+    "category": "Music",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Which James Bond theme did Shirley Bassey sing in 1964?",
+    "options": ["Skyfall", "Thunderball", "Moonraker", "Goldfinger"],
+    "correct": 3,
+    "category": "Music",
+    "difficulty": "medium"
+  },
+  {
+    "text": "The musical \"Cats\" is based on a poetry book by which poet?",
+    "options": ["T. S. Eliot", "W. H. Auden", "Dylan Thomas", "Ted Hughes"],
+    "correct": 0,
+    "category": "Music",
+    "difficulty": "medium"
+  },
+  {
+    "text": "In which sport would a player perform a slam dunk?",
+    "options": ["Volleyball", "Basketball", "Handball", "Netball"],
+    "correct": 1,
+    "category": "Sports",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which sprinter won the Olympic 100 m in 2008, 2012 and 2016?",
+    "options": ["Yohan Blake", "Asafa Powell", "Usain Bolt", "Justin Gatlin"],
+    "correct": 2,
+    "category": "Sports",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which Brazilian footballer, known by one name, won three FIFA World Cups as a player?",
+    "options": ["Ronaldo", "Zico", "Garrincha", "Pelé"],
+    "correct": 3,
+    "category": "Sports",
+    "difficulty": "easy"
+  },
+  {
+    "text": "In J. K. Rowling's books, which school of magic does Harry Potter attend?",
+    "options": ["Hogwarts", "Durmstrang", "Beauxbatons", "Ilvermorny"],
+    "correct": 0,
+    "category": "Arts & Literature",
+    "difficulty": "easy"
+  },
+  {
+    "text": "In the \"Harry Potter\" books, what is the name of Harry's owl?",
+    "options": ["Errol", "Hedwig", "Pigwidgeon", "Fawkes"],
+    "correct": 1,
+    "category": "Arts & Literature",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which comic-book reporter travels the world with his dog Snowy?",
+    "options": ["Asterix", "Spirou", "Tintin", "Lucky Luke"],
+    "correct": 2,
+    "category": "Arts & Literature",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which boy who never grows up lives in Neverland?",
+    "options": ["Pinocchio", "Oliver Twist", "Tom Sawyer", "Peter Pan"],
+    "correct": 3,
+    "category": "Arts & Literature",
+    "difficulty": "easy"
+  },
+  {
+    "text": "In the comic strip \"Peanuts\", what is the name of Charlie Brown's dog?",
+    "options": ["Snoopy", "Odie", "Pluto", "Scooby-Doo"],
+    "correct": 0,
+    "category": "Arts & Literature",
+    "difficulty": "easy"
+  },
+  {
+    "text": "Which comic-book company created Spider-Man in 1962?",
+    "options": ["DC", "Marvel", "Image", "Dark Horse"],
+    "correct": 1,
+    "category": "Arts & Literature",
+    "difficulty": "easy"
+  },
+  {
+    "text": "In the \"Asterix\" comics, who is Asterix's big friend who delivers menhirs?",
+    "options": ["Getafix", "Vitalstatistix", "Obelix", "Dogmatix"],
+    "correct": 2,
+    "category": "Arts & Literature",
+    "difficulty": "medium"
+  },
+  {
+    "text": "Who created the comic strip \"Calvin and Hobbes\"?",
+    "options": ["Charles M. Schulz", "Jim Davis", "Gary Larson", "Bill Watterson"],
+    "correct": 3,
+    "category": "Arts & Literature",
+    "difficulty": "medium"
   }
 ]
