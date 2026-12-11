@@ -25,9 +25,11 @@
 
 ## 3. Ship
 
-- [ ] 3.1 Open a PR from the fork to `timbortnik/trivia`. Merging to `main` restarts the Render server and redeploys Pages, so merge when nobody is playing. Verify:
+- [x] 3.1 Open a PR from the fork to `timbortnik/trivia`. Merging to `main` restarts the Render server and redeploys Pages, so merge when nobody is playing. Verify:
   - CI passes.
   - On the live page, the host sees the choices and a 5-question game shows "Question 1 of 5".
+
+  Note on 3.1 (2026-12-11): #9 was merged. CI passed, and the Render and Pages deploys succeeded. The game was then checked by hand on the live page.
 
 ## 4. Follow-up from the review of PR #9
 
