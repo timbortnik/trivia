@@ -25,6 +25,18 @@
 
 ## 3. Ship
 
-- [ ] 3.1 Open a PR from the fork to `timbortnik/trivia`. Merging to `main` restarts the Render server and redeploys Pages, so merge when nobody is playing. Verify:
+- [x] 3.1 Open a PR from the fork to `timbortnik/trivia`. Merging to `main` restarts the Render server and redeploys Pages, so merge when nobody is playing. Verify:
   - CI passes.
   - On the live page, the host sees the choices and a 5-question game shows "Question 1 of 5".
+
+  Note on 3.1 (2026-12-11): #9 was merged. CI passed, and the Render and Pages deploys succeeded. The game was then checked by hand on the live page.
+
+## 4. Follow-up from the review of PR #9
+
+- [x] 4.1 In `server/questions.ts`, add `makeDraw(bank)`, the production draw that caps the count at the bank size (D5). Use it in `server/index.ts`, `test/e2e.test.ts` and `test/browser/game.browser.ts`. In `test/questions.test.ts`, test the scenario "Bank smaller than the chosen number of questions".
+- [x] 4.2 Add a unit test that reads `client/index.html` and checks that both selects offer exactly `QUESTION_COUNT_CHOICES` and `QUESTION_SECONDS_CHOICES`, with the `DEFAULTS` preselected (D1).
+- [x] 4.3 Tidy-ups:
+  - The comments in `shared/protocol.ts` point to `server/config.ts` instead of listing the values (D1).
+  - The `MESSAGE_FIELDS` comment in `server/net.ts` says that the optional `start` fields are checked in `startGame` (D2).
+  - `startGame` uses a type guard instead of `as number` casts.
+- [x] 4.4 Verify that `npm run typecheck`, `npm test` and `npm run test:browser` pass.

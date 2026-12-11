@@ -30,6 +30,8 @@ None.
   - **Game phases** and **Timed questions:** they use the chosen values instead of a fixed 10 and 20 seconds.
 - `scoring`:
   - **Points per answer:** the bonus scales with the chosen answer window.
+- `question-bank`:
+  - **Drawing questions for a game:** a game draws as many questions as the host chose, or the whole bank if it holds fewer, instead of a fixed 10.
 
 ## Impact
 
@@ -37,8 +39,9 @@ None.
 - **Server:**
   - `server/config.ts` gets the two lists of choices.
   - `server/game.ts`: `startGame` checks and stores the choices, and `Room` gets `questionMs`. `Draw` takes the number of questions.
-  - `server/net.ts` passes the fields through, and `server/index.ts` caps the draw at the bank size.
+  - `server/net.ts` passes the fields through.
+  - `server/questions.ts` gets `makeDraw`, the production draw, which caps the count at the bank size.
 - **Client:** two selects in the lobby (`client/index.html`, `client/app.ts`, `client/style.css`).
-- **Tests:** unit, network and browser tests for the choices. The browser test now sets its game length through the selects.
+- **Tests:** unit, network and browser tests for the choices, and a check that the lobby's choices match the server's. The browser test now sets its game length through the selects.
 - **Docs:** the README describes the choices.
 - **Deployment:** both server and client change. Merging to `main` restarts the Render server and redeploys Pages, so merge when nobody is playing.

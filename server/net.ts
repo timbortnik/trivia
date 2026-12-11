@@ -14,7 +14,8 @@ const CLOSE_REPLACED = 4001;
 
 type FieldKind = 'string' | 'integer';
 
-// Required fields per client message type (D17). Extra fields are ignored.
+// Required fields per client message type (D17). Other fields are ignored here: the optional
+// questionCount and questionSeconds of `start` are checked in game.startGame (host-game-settings D2).
 const MESSAGE_FIELDS: Record<ClientMessage['type'], Record<string, FieldKind>> = {
   create: { nickname: 'string' },
   join: { code: 'string', nickname: 'string' },

@@ -26,10 +26,12 @@ See proposal.md for the motivation and the spec deltas for the behavior.
 - **The lists:** `QUESTION_COUNT_CHOICES = [5, 10, 15, 20, 30]` and `QUESTION_SECONDS_CHOICES = [10, 15, 20, 30, 45, 60]`, in `server/config.ts`.
 - **Why lists:** a list is easy to choose from on a phone, and easy to check: `includes` also rejects strings, fractions and `null` without separate type checks.
 - **The client:** the lists are written once more as `<option>`s in `client/index.html`. The client has no runtime imports from the server, so the server's list is the one that counts.
+- **Keeping the copies in step:** a unit test reads `client/index.html` and checks that its options and preselected values match the server's lists and `DEFAULTS`. `shared/protocol.ts` names `server/config.ts` instead of repeating the lists.
 
 ### D2. The choices ride on `start`
 - **The fields:** `start` carries optional `questionCount` and `questionSeconds`. `startGame` checks them and, if both are acceptable, stores the time as `room.questionMs` and passes the count to `draw`.
 - **The checks:** each check runs after the host and phase checks. A refused value fails with `bad_message`, and its message names the allowed values. Nothing changes in the room.
+- **Where they're checked:** `parseMessage` in `server/net.ts` checks only required fields. The optional `start` fields are checked in `startGame`, next to the lists.
 - **Why not separate messages:** there's no settings state to keep in sync, and nothing to show other players before the game starts.
 - *Alternative: a `settings` message that updates the lobby for everyone.* This would add a message type and state. It also isn't needed, because the game screens already show the count and the countdown.
 
@@ -44,7 +46,8 @@ See proposal.md for the motivation and the spec deltas for the behavior.
 
 ### D5. `draw` takes the count
 - **The signature:** `Draw` becomes `(exclude, count)`.
-- **The production draw:** `server/index.ts` caps `count` at the bank size. A custom `QUESTIONS_FILE` with fewer than 30 questions then gives a shorter game instead of a `RangeError` in the middle of a message handler.
+- **The production draw:** `makeDraw(bank)` in `server/questions.ts` caps `count` at the bank size. A custom `QUESTIONS_FILE` with fewer than 30 questions then gives a shorter game instead of a `RangeError` in the middle of a message handler.
+- **Who uses it:** `server/index.ts`, the e2e test and the browser test, so these tests run the same draw as production.
 - **The minimum bank size:** it stays at 10, as the question-bank spec says.
 
 ## Risks / Trade-offs

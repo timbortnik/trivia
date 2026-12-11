@@ -4,6 +4,7 @@
 
 import { readFileSync } from 'node:fs';
 import { DEFAULTS } from './config.js';
+import type { Draw } from './game.js';
 
 const OPTION_COUNT = 4;
 // The bank must hold at least one full game's worth of questions.
@@ -93,6 +94,12 @@ export function drawQuestions(
   ];
   // Shuffle again so that any repeated questions are not always at the end of the game.
   return shuffle(chosen, random).map((id) => drawQuestion(bank[id]!, id, random));
+}
+
+// The game's draw (host-game-settings D5). A bank smaller than the host's chosen count,
+// such as a custom QUESTIONS_FILE, gives a game of the whole bank.
+export function makeDraw(bank: readonly Question[]): Draw {
+  return (exclude, count) => drawQuestions(bank, { count: Math.min(count, bank.length), exclude });
 }
 
 function readEntries(path: string): unknown[] {

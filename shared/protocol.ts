@@ -45,9 +45,9 @@ export interface RejoinMessage {
 
 export interface StartMessage {
   type: 'start';
-  /** Seconds per question, one of 10, 15, 20, 30, 45, 60. Omitted: the server default. */
+  /** Seconds per question, one of QUESTION_SECONDS_CHOICES in server/config.ts. Omitted: the server default. */
   questionSeconds?: number;
-  /** Questions in the game, one of 5, 10, 15, 20, 30. Omitted: the server default. */
+  /** Questions in the game, one of QUESTION_COUNT_CHOICES in server/config.ts. Omitted: the server default. */
   questionCount?: number;
 }
 
