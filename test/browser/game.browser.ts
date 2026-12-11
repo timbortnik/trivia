@@ -14,7 +14,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { makeConfig } from '../../server/config.js';
-import { drawQuestions, loadQuestions } from '../../server/questions.js';
+import { loadQuestions, makeDraw } from '../../server/questions.js';
 import { createGameServer } from '../../server/net.js';
 import type { GameServer } from '../../server/net.js';
 import { quiet } from '../ws-client.js';
@@ -76,9 +76,7 @@ async function assertGamePortFree(): Promise<void> {
 async function startGameServer(): Promise<GameServer> {
   // Questions per game and time per question come from the host's choices in the lobby.
   const config = makeConfig({ REVEAL_MS: 2500, PLAYER_AWAY_MS });
-  const bank = loadQuestions(QUESTIONS_FILE);
-  const draw = (exclude: ReadonlySet<number>, count: number) => drawQuestions(bank, { count, exclude });
-  const server = createGameServer({ config, draw, log: quiet });
+  const server = createGameServer({ config, draw: makeDraw(loadQuestions(QUESTIONS_FILE)), log: quiet });
   await listen(server.http, GAME_PORT);
   return server;
 }

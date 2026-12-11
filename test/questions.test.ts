@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { drawQuestions, loadQuestions, QuestionFileError } from '../server/questions.js';
+import { drawQuestions, loadQuestions, makeDraw, QuestionFileError } from '../server/questions.js';
 import type { DrawnQuestion } from '../server/questions.js';
 import {
   CATEGORY_TARGETS,
@@ -594,6 +594,22 @@ describe('drawQuestions', () => {
   test('defaults to Math.random and an empty exclude set', () => {
     const drawn = ids(drawQuestions(makeBank(50), { count: 10 }));
     assert.equal(new Set(drawn).size, 10);
+  });
+});
+
+describe('makeDraw', () => {
+  test('draws the chosen number of questions, avoiding the previous game', () => {
+    const draw = makeDraw(makeBank(50));
+    const first = ids(draw(new Set(), 20));
+    const second = ids(draw(new Set(first), 30));
+    assert.equal(new Set(first).size, 20);
+    assert.equal(new Set(second).size, 30);
+    assert.deepEqual(second.filter((id) => first.includes(id)), []);
+  });
+
+  test('bank smaller than the chosen number of questions: the game has the whole bank (scenario)', () => {
+    const drawn = ids(makeDraw(makeBank(12))(new Set(), 30));
+    assert.deepEqual([...drawn].sort((a, b) => a - b), [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
   });
 });
 

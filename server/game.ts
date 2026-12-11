@@ -284,6 +284,11 @@ function currentQuestion(room: Room): DrawnQuestion {
   return question;
 }
 
+/** True if `value` is one of `choices`; this also rejects strings, fractions and null (host-game-settings D1). */
+function isChoice(choices: readonly number[], value: unknown): value is number {
+  return choices.includes(value as number);
+}
+
 export function startGame(
   lobby: Lobby,
   room: Room,
@@ -294,14 +299,14 @@ export function startGame(
   if (playerId !== room.hostId) return fail('not_host', 'Only the host can start the game.');
   if (room.phase !== 'lobby') return fail('wrong_phase', 'The game has already started.');
   const { questionSeconds, questionCount } = settings;
-  if (questionSeconds !== undefined && !QUESTION_SECONDS_CHOICES.includes(questionSeconds as number)) {
+  if (questionSeconds !== undefined && !isChoice(QUESTION_SECONDS_CHOICES, questionSeconds)) {
     return fail('bad_message', `Time per question must be one of ${QUESTION_SECONDS_CHOICES.join(', ')} seconds.`);
   }
-  if (questionCount !== undefined && !QUESTION_COUNT_CHOICES.includes(questionCount as number)) {
+  if (questionCount !== undefined && !isChoice(QUESTION_COUNT_CHOICES, questionCount)) {
     return fail('bad_message', `Number of questions must be one of ${QUESTION_COUNT_CHOICES.join(', ')}.`);
   }
-  room.questionMs = questionSeconds === undefined ? lobby.config.QUESTION_MS : (questionSeconds as number) * 1000;
-  const count = questionCount === undefined ? lobby.config.QUESTIONS_PER_GAME : (questionCount as number);
+  room.questionMs = questionSeconds === undefined ? lobby.config.QUESTION_MS : questionSeconds * 1000;
+  const count = questionCount === undefined ? lobby.config.QUESTIONS_PER_GAME : questionCount;
   room.questions = lobby.draw(room.previousIds, count);
   room.previousIds = new Set(room.questions.map((q) => q.id));
   openQuestion(lobby, room, 0, now);

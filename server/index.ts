@@ -1,7 +1,7 @@
 // Entry point: load questions, start the game server (design D8, D18).
 import { fileURLToPath } from 'node:url';
 import { makeConfig } from './config.js';
-import { loadQuestions, drawQuestions } from './questions.js';
+import { loadQuestions, makeDraw } from './questions.js';
 import type { Question } from './questions.js';
 import { createGameServer } from './net.js';
 
@@ -19,10 +19,7 @@ try {
   process.exit(1);
 }
 
-// A custom QUESTIONS_FILE may hold fewer questions than the host asked for: play them all.
-const draw = (exclude: ReadonlySet<number>, count: number) =>
-  drawQuestions(bank, { count: Math.min(count, bank.length), exclude });
-const { http, close } = createGameServer({ config, draw });
+const { http, close } = createGameServer({ config, draw: makeDraw(bank) });
 
 http.listen(port, () => {
   console.log(`Trivia server listening on port ${port} with ${bank.length} questions`);

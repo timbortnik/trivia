@@ -1,9 +1,14 @@
 // game-flow spec scenarios.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { DEFAULTS, QUESTION_COUNT_CHOICES, QUESTION_SECONDS_CHOICES } from '../server/config.js';
 import { startGame, submitAnswer, playAgain, tick, disconnect, joinRoom, nextWake } from '../server/game.js';
 import { T0, currentQuestion, failure, makeLobby, makeRoom, ok } from './helpers.js';
 import type { Room } from '../server/game.js';
+
+// Compiled to dist/test/, so the page source is two levels up (add-ci-and-typescript D1).
+const LOBBY_PAGE = readFileSync(new URL('../../client/index.html', import.meta.url), 'utf8');
 
 const right = (room: Room): number => currentQuestion(room).correct;
 const wrong = (room: Room): number => (right(room) + 1) % 4;
@@ -81,6 +86,27 @@ test('host settings: a later game can use different settings', () => {
   ok(startGame(lobby, room, host.id, now, { questionSeconds: 60, questionCount: 15 }));
   assert.equal(room.questions.length, 15);
   assert.equal(room.deadline, now + 60_000);
+});
+
+// The lobby page lists the choices again, as <option>s (host-game-settings D1).
+function lobbyOptions(id: string): { values: number[]; selected: number[] } {
+  const select = LOBBY_PAGE.match(new RegExp(`<select id="${id}">([\\s\\S]*?)</select>`));
+  assert.ok(select, `client/index.html has <select id="${id}">`);
+  const options = [...select[1]!.matchAll(/<option( selected)?>(\d+)<\/option>/g)];
+  assert.equal(options.length, select[1]!.split('<option').length - 1, `every option of #${id} is a plain number`);
+  return {
+    values: options.map((option) => Number(option[2])),
+    selected: options.filter((option) => option[1]).map((option) => Number(option[2])),
+  };
+}
+
+test("host settings: the lobby page offers exactly the server's choices, with the defaults preselected", () => {
+  const count = lobbyOptions('question-count');
+  assert.deepEqual(count.values, QUESTION_COUNT_CHOICES);
+  assert.deepEqual(count.selected, [DEFAULTS.QUESTIONS_PER_GAME]);
+  const seconds = lobbyOptions('question-seconds');
+  assert.deepEqual(seconds.values, QUESTION_SECONDS_CHOICES);
+  assert.deepEqual(seconds.selected, [DEFAULTS.QUESTION_MS / 1000]);
 });
 
 test('time runs out: reveal after 20 s, non-answering players get 0', () => {
