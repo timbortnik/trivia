@@ -113,10 +113,10 @@ test('blank, too long, or 1-20 character nicknames', () => {
   assert.equal(ok(joinRoom(lobby, room.code, `  ${'y'.repeat(20)}  `, T0)).player.nickname, 'y'.repeat(20));
 });
 
-test('room is full at 20 players', () => {
+test('room is full at 30 players', () => {
   const { lobby } = makeLobby();
-  const { room } = makeRoom(lobby, ...Array.from({ length: 19 }, (_, i) => `P${i}`));
-  assert.equal(room.players.size, 20);
+  const { room } = makeRoom(lobby, ...Array.from({ length: 29 }, (_, i) => `P${i}`));
+  assert.equal(room.players.size, 30);
   assert.equal(failure(joinRoom(lobby, room.code, 'Extra', T0)).code, 'room_full');
 });
 
@@ -348,15 +348,15 @@ test('taking over an away host keeps the host role', () => {
   assert.equal(room.hostLostAt, null);
 });
 
-test('full room: taking over an away player works, and the room still has 20 players (scenario)', () => {
+test('full room: taking over an away player works, and the room still has 30 players (scenario)', () => {
   const { lobby } = makeLobby({ QUESTION_MS: 600_000 });
-  const { room, host, players } = makeRoom(lobby, ...Array.from({ length: 19 }, (_, i) => `P${i}`));
+  const { room, host, players } = makeRoom(lobby, ...Array.from({ length: 29 }, (_, i) => `P${i}`));
   ok(startGame(lobby, room, host.id, T0));
   const p5 = players[5]!;
   disconnect(lobby, room, p5.id, T0);
   assert.equal(failure(joinRoom(lobby, room.code, 'Extra', T0 + AWAY_MS)).code, 'room_full');
   assert.equal(ok(joinRoom(lobby, room.code, 'p5', T0 + AWAY_MS)).player, p5);
-  assert.equal(room.players.size, 20);
+  assert.equal(room.players.size, 30);
 });
 
 test('nickname of a player who only just dropped is still taken (scenario)', () => {
