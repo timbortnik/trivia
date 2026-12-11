@@ -3,6 +3,7 @@
 // changes by broadcasting, and to nextWake(room) by scheduling one timer.
 
 import { randomUUID } from 'node:crypto';
+import { QUESTION_COUNT_CHOICES, QUESTION_SECONDS_CHOICES } from './config.js';
 import type { Config } from './config.js';
 import type { DrawnQuestion } from './questions.js';
 import type { ErrorCode, Phase, StateMessage } from '../shared/protocol.js';
@@ -44,6 +45,8 @@ export interface Room {
   previousIds: Set<number>;
   questionIndex: number | null;
   questionOpenedAt: number | null;
+  /** Time per question in the current or last game, chosen by the host at start. */
+  questionMs: number;
   deadline: number | null;
   /** playerId -> answer to the current question. */
   answers: Map<string, Answer>;
@@ -51,8 +54,14 @@ export interface Room {
   gained: Map<string, number>;
 }
 
-/** Draws the questions for a new game, avoiding ids from the previous one. */
-export type Draw = (exclude: ReadonlySet<number>) => DrawnQuestion[];
+/** Draws `count` questions for a new game, avoiding ids from the previous one. */
+export type Draw = (exclude: ReadonlySet<number>, count: number) => DrawnQuestion[];
+
+/** What the host chose when starting; an omitted field means the server default. */
+export interface GameSettings {
+  questionSeconds?: unknown;
+  questionCount?: unknown;
+}
 
 export interface Lobby {
   rooms: Map<string, Room>;
@@ -158,6 +167,7 @@ function openRoom(lobby: Lobby, code: string | null, nickname: string, now: numb
     previousIds: new Set(),
     questionIndex: null,
     questionOpenedAt: null,
+    questionMs: lobby.config.QUESTION_MS,
     deadline: null,
     answers: new Map(),
     gained: new Map(),
@@ -274,10 +284,25 @@ function currentQuestion(room: Room): DrawnQuestion {
   return question;
 }
 
-export function startGame(lobby: Lobby, room: Room, playerId: string, now: number): object | Failure {
+export function startGame(
+  lobby: Lobby,
+  room: Room,
+  playerId: string,
+  now: number,
+  settings: GameSettings = {},
+): object | Failure {
   if (playerId !== room.hostId) return fail('not_host', 'Only the host can start the game.');
   if (room.phase !== 'lobby') return fail('wrong_phase', 'The game has already started.');
-  room.questions = lobby.draw(room.previousIds);
+  const { questionSeconds, questionCount } = settings;
+  if (questionSeconds !== undefined && !QUESTION_SECONDS_CHOICES.includes(questionSeconds as number)) {
+    return fail('bad_message', `Time per question must be one of ${QUESTION_SECONDS_CHOICES.join(', ')} seconds.`);
+  }
+  if (questionCount !== undefined && !QUESTION_COUNT_CHOICES.includes(questionCount as number)) {
+    return fail('bad_message', `Number of questions must be one of ${QUESTION_COUNT_CHOICES.join(', ')}.`);
+  }
+  room.questionMs = questionSeconds === undefined ? lobby.config.QUESTION_MS : (questionSeconds as number) * 1000;
+  const count = questionCount === undefined ? lobby.config.QUESTIONS_PER_GAME : (questionCount as number);
+  room.questions = lobby.draw(room.previousIds, count);
   room.previousIds = new Set(room.questions.map((q) => q.id));
   openQuestion(lobby, room, 0, now);
   return {};
@@ -287,7 +312,7 @@ function openQuestion(lobby: Lobby, room: Room, index: number, now: number): voi
   room.phase = 'question';
   room.questionIndex = index;
   room.questionOpenedAt = now;
-  room.deadline = now + lobby.config.QUESTION_MS;
+  room.deadline = now + room.questionMs;
   room.answers = new Map();
   room.gained = new Map();
   room.version++;
@@ -334,7 +359,7 @@ function closeQuestion(lobby: Lobby, room: Room, now: number): void {
     const player = room.players.get(playerId);
     if (!player || option !== correct) continue;
     const elapsed = at - openedAt;
-    const points = pointsFor(elapsed, lobby.config.QUESTION_MS);
+    const points = pointsFor(elapsed, room.questionMs);
     player.score += points;
     player.correctMs += elapsed;
     room.gained.set(playerId, points);

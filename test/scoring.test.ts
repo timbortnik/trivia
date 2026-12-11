@@ -15,6 +15,14 @@ test('bonus is rounded down', () => {
   assert.equal(pointsFor(1, 20_000), 999); // 500 + floor(499.975)
 });
 
+test('speed bonus scales with the time the host chose', () => {
+  const { lobby } = makeLobby();
+  const { room, host } = makeRoom(lobby);
+  ok(startGame(lobby, room, host.id, T0, { questionSeconds: 60, questionCount: 5 }));
+  submitAnswer(lobby, room, host.id, 0, room.questions[0]!.correct, T0 + 30_000); // halfway through 60 s
+  assert.equal(host.score, 750);
+});
+
 test('correct answer scores by server receive time; wrong answer scores 0', () => {
   const { lobby } = makeLobby();
   const { room, host, players: [bob] } = makeRoom(lobby, 'Bob');

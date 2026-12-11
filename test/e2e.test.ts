@@ -15,7 +15,7 @@ test('two players play a 2-question game from lobby to final', async (t) => {
   const config = makeConfig({ QUESTIONS_PER_GAME: 2, QUESTION_MS: 3000, REVEAL_MS: 300 });
   // Compiled to dist/test/, so the data file is two levels up (add-ci-and-typescript D1).
   const bank = loadQuestions(fileURLToPath(new URL('../../data/questions.json', import.meta.url)));
-  const draw = (exclude: ReadonlySet<number>) => drawQuestions(bank, { count: config.QUESTIONS_PER_GAME, exclude });
+  const draw = (exclude: ReadonlySet<number>, count: number) => drawQuestions(bank, { count, exclude });
   const server = createGameServer({ config, draw, log: quiet });
   await new Promise<void>((resolve) => server.http.listen(0, '127.0.0.1', resolve));
   t.after(() => server.close());

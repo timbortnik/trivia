@@ -53,6 +53,29 @@
       <h3>Players</h3>
       <ul id="lobby-players" class="players"></ul>
 
+      <div id="game-settings" class="settings" hidden>
+        <div>
+          <label for="question-count">Questions</label>
+          <select id="question-count">
+            <option>5</option>
+            <option selected>10</option>
+            <option>15</option>
+            <option>20</option>
+            <option>30</option>
+          </select>
+        </div>
+        <div>
+          <label for="question-seconds">Seconds per question</label>
+          <select id="question-seconds">
+            <option>10</option>
+            <option>15</option>
+            <option selected>20</option>
+            <option>30</option>
+            <option>45</option>
+            <option>60</option>
+          </select>
+        </div>
+      </div>
       <button id="start-btn" class="primary wide" type="button" hidden>Start game</button>
       <p id="lobby-wait" class="status" hidden>Waiting for the host to start the game.</p>
     </section>

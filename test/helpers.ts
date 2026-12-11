@@ -32,10 +32,10 @@ export function failure(result: object): GameError {
 export function makeLobby(overrides: Partial<Config> = {}): { lobby: Lobby; draws: Set<number>[]; config: Config } {
   const config = makeConfig(overrides);
   const draws: Set<number>[] = [];
-  const draw = (exclude: ReadonlySet<number>): DrawnQuestion[] => {
+  const draw = (exclude: ReadonlySet<number>, count: number): DrawnQuestion[] => {
     draws.push(new Set(exclude));
     const fresh = QUESTIONS.filter((q) => !exclude.has(q.id));
-    return fresh.slice(0, config.QUESTIONS_PER_GAME);
+    return fresh.slice(0, count);
   };
   return { lobby: createLobby({ config, draw }), draws, config };
 }

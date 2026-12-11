@@ -158,7 +158,12 @@ export function createGameServer({ config, draw, now = Date.now, log = console }
     if (!room || !playerId) return sendError(conn, { code: 'not_in_room', message: 'Join a room first.' });
     const before = room.version;
     let result: object;
-    if (msg.type === 'start') result = game.startGame(lobby, room, playerId, t);
+    if (msg.type === 'start') {
+      result = game.startGame(lobby, room, playerId, t, {
+        questionSeconds: msg.questionSeconds,
+        questionCount: msg.questionCount,
+      });
+    }
     else if (msg.type === 'answer') result = game.submitAnswer(lobby, room, playerId, msg.questionIndex, msg.option, t);
     else result = game.playAgain(lobby, room, playerId, t);
     if (game.isFailure(result)) sendError(conn, result.error);

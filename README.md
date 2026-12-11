@@ -1,6 +1,6 @@
 # Trivia
 
-A multiplayer trivia game for friends in different places. One player creates a room and shares the link; everyone answers the same timed multiple-choice questions, and the fastest correct answers score the most. Each game draws 10 questions from a bank of over 1,000 fact-checked questions in 11 categories.
+A multiplayer trivia game for friends in different places. One player creates a room and shares the link; everyone answers the same timed multiple-choice questions, and the fastest correct answers score the most. Before each game the host picks how many questions to play (5, 10, 15, 20 or 30; 10 by default) and how long each one lasts (10, 15, 20, 30, 45 or 60 seconds; 20 by default). The questions come from a bank of over 1,000 fact-checked questions in 11 categories.
 
 Play at **https://trivia.bortnik.org**.
 
@@ -77,7 +77,7 @@ Questions live in `data/questions.json`, an array of entries like this:
 - `category` is optional.
 - `difficulty` is optional; if present, it is `easy`, `medium` or `hard`. The game doesn't use it yet, and players never see it.
 - No other fields are allowed, and no two entries may have the same question text (ignoring case and extra spaces).
-- The file needs at least 10 questions; each game uses 10.
+- The file needs at least 10 questions. A game uses as many as the host chose, or the whole file if it holds fewer.
 
 The shipped file is held to more than that. The tests require:
 - at least 1,000 questions;
