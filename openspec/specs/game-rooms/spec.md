@@ -75,10 +75,10 @@ The system SHALL require a nickname of 1–20 characters after trimming whitespa
 - **THEN** the system refuses with an error saying a nickname is required
 
 ### Requirement: Room capacity
-The system SHALL allow at most 20 players in a room.
+The system SHALL allow at most 30 players in a room.
 
 #### Scenario: Room is full
-- **WHEN** a visitor tries to join a room that has 20 players
+- **WHEN** a visitor tries to join a room that has 30 players
 - **THEN** the system refuses with an error saying the room is full
 
 ### Requirement: Player identity survives reconnects
@@ -166,8 +166,8 @@ When a visitor joins a room with the nickname of a player who has been disconnec
 - **THEN** the system refuses, saying the room no longer has that player
 
 #### Scenario: Full room
-- **WHEN** room `ABCD` has 20 players, one of them `Alice`, disconnected for 60 seconds or more, and a visitor joins as `Alice`
-- **THEN** the visitor takes over `Alice`, and the room still has 20 players
+- **WHEN** room `ABCD` has 30 players, one of them `Alice`, disconnected for 60 seconds or more, and a visitor joins as `Alice`
+- **THEN** the visitor takes over `Alice`, and the room still has 30 players
 
 ### Requirement: Remembered nickname
 The client SHALL remember on the device the last nickname the server accepted, and SHALL fill it into the nickname field when the page loads, if the field is empty. A nickname the server refused SHALL NOT be remembered. If the device doesn't allow the client to store data, the game SHALL work without this.

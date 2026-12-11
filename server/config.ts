@@ -3,7 +3,7 @@
 
 export const DEFAULTS = Object.freeze({
   MAX_ROOMS: 100,
-  MAX_PLAYERS: 20,
+  MAX_PLAYERS: 30,
   QUESTIONS_PER_GAME: 10,
   QUESTION_MS: 20_000,
   REVEAL_MS: 8_000,
