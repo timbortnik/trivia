@@ -20,7 +20,7 @@
     "client": "npm run build:client && python3 -m http.server 8080 --directory dist/client"
   },
   "dependencies": {
-    "ws": "^8.23.1"
+    "ws": "^8.23.3"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
