@@ -202,6 +202,7 @@ export function createGameServer({
 
     const { room, player } = result;
     if (msg.type === 'create') log.info(`Room ${room.code} created (${lobby.rooms.size} rooms)`);
+    if (result.keyAdopted) historyLoaded.delete(room); // what was read belongs to the old key
     if (result.opened || result.keyAdopted) void loadHistory(room);
     const key = keyOf(room, player.id);
     const previous = connections.get(key);

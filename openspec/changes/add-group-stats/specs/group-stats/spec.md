@@ -3,7 +3,7 @@
 ## ADDED Requirements
 
 ### Requirement: Group key
-Each room SHALL have a random group key of at least 128 bits, and the system SHALL store the group's results under that key, not under the room code. The share link SHALL carry the key. Joining a room that is open SHALL give the joiner its key. Opening a room with a key SHALL load that group's results; opening it without a key SHALL start a new group.
+Each room SHALL have a random group key of at least 128 bits, and the system SHALL store the group's results under that key, not under the room code. The share link SHALL carry the key in a part that browsers don't send to the web host. Joining a room that is open SHALL give the joiner its key. Opening a room with a key SHALL load that group's results; opening it without a key SHALL start a new group.
 
 #### Scenario: Guessed code
 - **WHEN** a stranger enters `CORE` without the group's link, and no room `CORE` is open
@@ -12,6 +12,14 @@ Each room SHALL have a random group key of at least 128 bits, and the system SHA
 #### Scenario: New random code
 - **WHEN** "Create a new room" picks a code another group used before
 - **THEN** the new room shows none of that group's stats
+
+### Requirement: The group's key replaces a stranger's
+If a room was opened by code alone and no counted game has finished in it, the first joiner who brings a group key SHALL give it to the room and become its host.
+
+#### Scenario: Stranger opens the code first
+- **WHEN** a stranger opens `CORE` without the link, and then Ann joins with the group's link
+- **THEN** the room shows the group's stats and Ann is its host
+- **AND** the stranger can't delete the stats
 
 ### Requirement: Pick a known name
 When a visitor opens a group's link, or enters a code whose group key the device has, the client SHALL list the players who finished a counted game in that group before, most recent first. Without the key the system SHALL NOT list any names. Choosing a name SHALL join the room with that nickname, even if the device holds a token for another player in that room. A name that is in the room and can't be taken over SHALL be shown but not selectable. Typing a new nickname SHALL stay possible.

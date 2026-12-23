@@ -252,22 +252,25 @@ export function joinRoom(
     // The visitor becomes that player. A new token makes it final: the old one stops working.
     namesake.token = randomUUID();
     bringBack(lobby, room, namesake, now);
-    return { room, player: namesake, ...adoptKey(room, groupKey) };
+    return { room, player: namesake, ...adoptKey(room, namesake, groupKey) };
   }
   if (room.players.size >= lobby.config.MAX_PLAYERS) {
     return fail('room_full', `Room ${room.code} is full (${lobby.config.MAX_PLAYERS} players).`);
   }
   const player = addPlayer(room, name, now);
   playerConnected(lobby, room, now);
-  return { room, player, ...adoptKey(room, groupKey) };
+  return { room, player, ...adoptKey(room, player, groupKey) };
 }
 
 // Someone without the link may open the code first. Until the room has a key worth keeping, the
-// first joiner who brings the group's key gives it to the room, so the group isn't split (D5).
-function adoptKey(room: Room, key: string | null): { keyAdopted?: true } {
+// first joiner who brings the group's key gives it to the room, so the group isn't split. They become
+// host too: whoever opened the room without the link must not be able to delete the group's stats (D5).
+function adoptKey(room: Room, player: Player, key: string | null): { keyAdopted?: true } {
   if (key === null || room.keyKept || key === room.groupKey) return {};
   room.groupKey = key;
   room.keyKept = true;
+  room.hostId = player.id;
+  room.hostLostAt = null;
   room.historyEpoch++;
   room.version++;
   return { keyAdopted: true };

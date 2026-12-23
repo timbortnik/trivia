@@ -693,10 +693,31 @@ function clearError(): void {
 }
 
 // The page's address for a room. The group's key rides along, so the link opens the group's names
-// and stats (group-stats D5).
+// and stats. It comes after `#`, which browsers don't send to the web host (group-stats D5).
 function roomPath(code: string, key = readStored(groupKeyKey(code))): string {
   const query = `?room=${encodeURIComponent(code)}`;
-  return location.pathname + (key ? `${query}&key=${encodeURIComponent(key)}` : query);
+  return location.pathname + (key ? `${query}#key=${encodeURIComponent(key)}` : query);
+}
+
+// Keeps the group key of the link this page was opened with, for the name list and for reopening the
+// room (D5). The first links had `&key=` instead of `#key=`; they still work, and the address is
+// updated. A damaged key is ignored, so it can't replace a good one.
+function keepLinkKey(): void {
+  const oldKey = new URLSearchParams(location.search).get('key');
+  const key = new URLSearchParams(location.hash.slice(1)).get('key') ?? oldKey;
+  if (!roomCode || !key || !/^[A-Za-z0-9_-]{22}$/.test(key)) return;
+  writeStored(groupKeyKey(roomCode), key);
+  if (oldKey) history.replaceState(null, '', roomPath(roomCode, key));
+}
+
+// Opening the group's link in a tab that already shows the same room code only changes the part
+// after `#`, so the page isn't loaded again.
+function onHashChange(): void {
+  if (state) return; // in a room, the room's own key counts
+  keepLinkKey();
+  group = null;
+  lookedUp = null;
+  render(state);
 }
 
 // ---- Storage: player tokens (design D17) and the last nickname (returning-players D6) ----
@@ -748,11 +769,10 @@ $('start-btn').addEventListener('click', () => sendAction({
 $('again-btn').addEventListener('click', () => sendAction({ type: 'playAgain' }));
 $('copy-btn').addEventListener('click', () => void copyLink());
 $('reload-btn').addEventListener('click', () => location.reload());
+window.addEventListener('hashchange', onHashChange);
 
 $<HTMLInputElement>('code').value = roomCode;
-// A link's group key is kept for its room code, for the name list and for reopening the room (D5).
-const linkKey = new URLSearchParams(location.search).get('key');
-if (roomCode && linkKey) writeStored(groupKeyKey(roomCode), linkKey);
+keepLinkKey();
 // Offer the last accepted nickname, unless the browser has already filled the field (D6).
 const nicknameInput = $<HTMLInputElement>('nickname');
 if (!nicknameInput.value) nicknameInput.value = readStored(NICKNAME_KEY) ?? '';

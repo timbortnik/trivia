@@ -20,8 +20,11 @@
 - [x] 3.2 Store history under a group key carried in the link; `lookup` and loading need it (D5).
 - [x] 3.3 The host can delete the group's results (D8).
 - [x] 3.4 Spec, design, README and tests.
+- [x] 3.5 Whoever brings the group's key to an open room becomes its host (D5).
+- [x] 3.6 Read the history again if reading failed when the room took a key.
+- [x] 3.7 Carry the key after `#` in the link, and still take the first links (D5).
 
 ## 4. Ship
 
-- [ ] 4.1 The owner agrees to storing stats, creates the Turso database and sets both variables in Render.
+- [x] 4.1 The owner agrees to storing stats, creates the Turso database and sets both variables in Render.
 - [ ] 4.2 Merge when nobody is playing. Then play a game on the live page, restart the server, and check that names and stats are still there.

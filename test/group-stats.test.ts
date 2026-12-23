@@ -125,6 +125,38 @@ test("someone without the link opens the code first: the group's key replaces th
   assert.equal(catNow.stats?.players.length, 2, "Cat's page gets the group's key and stats too");
   const late = await enter(url, { type: 'join', code: 'CORE', nickname: 'Dan', key: OTHER_KEY });
   assert.equal(late.state.groupKey, key, 'a kept key is not replaced again');
+  assert.equal(late.state.you.isHost, false);
+
+  // Cat opened the room, but must not be able to delete the group's stats.
+  assert.equal(ann.state.you.isHost, true, 'whoever brings the key becomes host');
+  assert.equal(catNow.you.isHost, false);
+  cat.client.send({ type: 'deleteHistory' });
+  assert.equal((await cat.client.next('error')).code, 'not_host');
+  assert.equal((await store.load(key)).length, 2, 'nothing is deleted');
+});
+
+test("if reading fails when the room takes the group's key, the history is read again after the next save", async (t) => {
+  const memory = memoryStore();
+  const first = await startServer(FAST, durable(memory));
+  const key = (await play(first.url)).final.groupKey;
+  await first.close();
+
+  let failures = 1;
+  const flaky: StatsStore = {
+    ...durable(memory),
+    load: (group) => (group === key && failures-- > 0 ? Promise.reject(new Error('blip')) : memory.load(group)),
+  };
+  const { url } = await start(t, flaky);
+  const cat = await enter(url, { type: 'join', code: 'CORE', nickname: 'Cat' });
+  await new Promise((resolve) => setTimeout(resolve, 50)); // the history of Cat's own key is read
+  const ann = await enter(url, { type: 'join', code: 'CORE', nickname: 'Ann', key });
+  ann.client.send({ type: 'start' });
+  await ann.client.nextState((s) => s.phase === 'question');
+  await cat.client.nextState((s) => s.phase === 'question');
+  ann.client.send({ type: 'answer', questionIndex: 0, option: 0 });
+  cat.client.send({ type: 'answer', questionIndex: 0, option: 1 });
+  const final = await ann.client.nextState((s) => s.phase === 'final' && s.stats?.games === 2);
+  assert.equal(final.stats?.saved, true);
 });
 
 test('the host deletes the group stats; they are gone from the room and the store', async (t) => {

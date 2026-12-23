@@ -373,7 +373,7 @@ test('two players play a game in headless Chrome', { timeout: 180_000 }, async (
     code = await alice.text('lobby-code');
     assert.match(code, /^[A-HJ-NP-Z]{4}$/);
     link = await alice.evaluate<string>(`document.getElementById('share-link').value`);
-    assert.match(link, new RegExp(`^${site.url}/\\?room=${code}&key=[A-Za-z0-9_-]{22}$`), 'the link carries the group key');
+    assert.match(link, new RegExp(`^${site.url}/\\?room=${code}#key=[A-Za-z0-9_-]{22}$`), 'the link carries the group key');
     assert.equal(await alice.evaluate('location.href'), link);
     assert.equal(await alice.visible('notice'), false, 'wake-up notice cleared');
   });
@@ -529,6 +529,15 @@ test('two players play a game in headless Chrome', { timeout: 180_000 }, async (
     await stranger.goto(`${site.url}/?room=${code}`);
     await stranger.waitFor(shown('picker-hint'), 'the hint to use the link');
     assert.equal(await stranger.visible('picker'), false, 'the code alone shows no names');
+    await stranger.evaluate(`location.href = ${JSON.stringify(link)}`); // same page, only the # part is new
+    await stranger.waitFor(shown('picker'), 'the link opened in the same tab shows the names');
+
+    const oldLink = await open('old-link'); // the first links had &key= instead of #key=
+    await oldLink.goto(link.replace('#', '&'));
+    await oldLink.waitFor(shown('picker'), 'an old link shows the names');
+    assert.equal(await oldLink.evaluate('location.href'), link, 'and the address is updated');
+    await oldLink.close();
+    pages.splice(pages.indexOf(oldLink), 1);
 
     const phone = await open('phone');
     await phone.goto(link);
@@ -608,7 +617,8 @@ test('two players play a game in headless Chrome', { timeout: 180_000 }, async (
   await step('no page errors and no unexpected requests', async () => {
     assert.deepEqual(pages.flatMap((page) => page.problems), []);
     // Only the page and the game WebSocket: a request for app.js or style.css means the page isn't one file.
-    const allowed = new RegExp(`^${site.url}/(\\?room=[A-Z]{4}(&key=[A-Za-z0-9_-]{22})?)?$|^ws://localhost:3000/ws$`);
+    // A request with a key would send the group's secret to the web host (group-stats D5).
+    const allowed = new RegExp(`^${site.url}/(\\?room=[A-Z]{4})?$|^ws://localhost:3000/ws$`);
     const unexpected = [...new Set(pages.flatMap((page) => page.requests))].filter((url) => !allowed.test(url));
     assert.deepEqual(unexpected, []);
   });
