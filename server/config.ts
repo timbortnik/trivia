@@ -12,6 +12,8 @@ export const DEFAULTS = Object.freeze({
   PLAYER_AWAY_MS: 60_000, // disconnected this long: removed in the lobby, nickname can be taken over
   ROOM_IDLE_MS: 600_000,
   MAX_MESSAGE_BYTES: 4_096,
+  MAX_LOOKUPS: 30, // name lookups per connection (group-stats D5)
+  SAVE_RETRY_MS: 2_000, // wait before saving a game's results again (group-stats D7)
 });
 
 // What the host may choose when starting a game (host-game-settings D1).

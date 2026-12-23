@@ -9,6 +9,9 @@ Play at **https://trivia.bortnik.org**.
 - **Page**: the browser client, served by GitHub Pages at `trivia.bortnik.org`.
 - **Game server**: one Node process on Render's free plan at `trivia-server.bortnik.org`. It holds every room in memory and decides everything: phases, timers, scores.
 - **Rooms and links**: a room exists only in the server's memory. It closes 10 minutes after its last player leaves, and whenever the server sleeps or restarts. Its code and link keep working anyway: the first person to join a code whose room has closed opens it again as host, and the others join as usual. Any 4 letters work as a code, so you can share a memorable link like `?room=CORE`; anything else is refused. Codes the server picks for a new room leave out I and O, which are easy to misread as 1 and 0. A game in progress isn't kept across a restart, only the room's code.
+- **Coming back**: a room's share link also carries a secret group key, and that key, not the 4-letter code, is what keeps your group's history. Open the same link next time and the page lists everyone who has played in the group; tap your name to join. The code alone shows no names, so guessing codes reveals nothing about past games. There are no passwords, so anyone with the link can see the names and pick one. On the plain address, the page offers the last room you played in, with its group.
+- **Deleting stats**: results are kept until the group deletes them. The host can delete all of the group's stats from the stats box in the lobby or on the final screen.
+- **Stats**: after each question you see who was fastest, streaks, and places gained or lost. A finished game hands out awards such as Lightning Fingers and Comeback Kid, and adds to the group's all-time stats, shown there and in the lobby. A game counts once at least two players have answered something.
 - **Players who leave**: a player who has been disconnected for a minute leaves the lobby. During a game they keep their place and score, and they can come back from any device by joining with the same nickname. The page remembers the last nickname you played with, and pressing Join for a room you're already in takes you back in as the same player.
 - **Connection**: each browser opens one outgoing secure WebSocket to the server. That works from behind home routers and firewalls without any setup.
 - **Code**: TypeScript compiled with plain `tsc`, with no bundler and no frameworks. The only runtime dependency is [`ws`](https://github.com/websockets/ws).
@@ -33,6 +36,7 @@ You need Node.js 22 to 26 and Python 3 (used only to serve the page locally). Pr
 npm install
 npm run build      # compile everything into dist/
 npm start          # game server on http://localhost:3000 (health check: /healthz)
+                   # or: npm run start:local, which keeps stats in stats.local.json
 npm run client     # in a second terminal: builds the page and serves it on http://localhost:8080
 ```
 
@@ -128,6 +132,10 @@ Pushes to `main` deploy automatically: client changes go to Pages, and server ch
 **Game server (Render)**, set up once:
 1. In Render, create a new Blueprint from this repository. It reads `render.yaml`: free plan, Node, health check on `/healthz`.
 2. In DNS, add the CNAME Render shows for `trivia-server.bortnik.org`, then wait for the TLS certificate.
+
+3. For stats that survive a restart, create a free [Turso](https://turso.tech) database (no card needed) and set two environment variables on the Render service. The server creates its table itself. Without them everything works, but a restart loses the stats, and the page says so.
+   - `TURSO_DATABASE_URL`: from `turso db show <name> --url`
+   - `TURSO_AUTH_TOKEN`: from `turso db tokens create <name>`. It's a secret, so set it only in Render, never in the repository.
 
 Render installs the dev dependencies, runs `npm run build:server`, removes the dev dependencies again, and starts `node dist/server/index.js`. The build filter in `render.yaml` means a push that only changes the page doesn't restart the server, so games in progress aren't interrupted. Changes under `data/`, or to `package.json` or `package-lock.json` (Dependabot updates included), do restart it, so push them when nobody is playing. The full list of paths is in `render.yaml`. Render takes the Node version from `.node-version`, and the first lines of each deploy log show it ("Using Node.js version …").
 

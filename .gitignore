@@ -3,3 +3,4 @@ node_modules/
 dist/
 test-results/
 data/staging/
+stats.local.json*

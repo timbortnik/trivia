@@ -24,13 +24,20 @@
     <section id="screen-home" hidden>
       <h2 tabindex="-1">Play trivia with friends</h2>
       <form id="home-form" novalidate>
+        <div id="picker" class="picker" role="group" aria-labelledby="picker-title" hidden>
+          <h3 id="picker-title">Played here before? Pick your name</h3>
+          <div id="picker-names" class="picker-names"></div>
+          <p class="hint">New here? Enter a nickname below.</p>
+        </div>
         <label for="nickname">Your nickname</label>
         <input id="nickname" type="text" maxlength="20" autocomplete="nickname">
 
         <label for="code">Room code</label>
         <input id="code" class="code-input" type="text" maxlength="4"
                autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="code-hint">
-        <p id="code-hint" class="hint">Leave empty for a new room with a random code.</p>
+        <p id="code-hint" class="hint">Leave empty for a new room with a random code. Use the same link every time to keep your group's stats.</p>
+        <p id="picker-hint" class="hint" hidden>Played here before? Open your group's link to pick your name and see its stats.</p>
+        <button id="recent-btn" class="link" type="button" hidden></button>
         <!-- One action: the label follows the code field (one-button-home-form D1). -->
         <button id="enter-btn" class="primary" type="submit">Create a new room</button>
       </form>
@@ -78,6 +85,8 @@
       </div>
       <button id="start-btn" class="primary wide" type="button" hidden>Start game</button>
       <p id="lobby-wait" class="status" hidden>Waiting for the host to start the game.</p>
+
+      <div id="lobby-stats" hidden></div>
     </section>
 
     <section id="screen-question" hidden>
@@ -85,6 +94,7 @@
         <h2 id="q-heading" tabindex="-1"></h2>
         <p class="timer" role="timer"><span class="seconds"></span> s left</p>
       </div>
+      <div class="timebar" aria-hidden="true"><div id="q-timebar"></div></div>
       <p id="q-category" class="category"></p>
       <p id="q-text" class="question-text"></p>
       <div id="q-options" class="options">
@@ -107,6 +117,7 @@
       <p id="r-text" class="question-text"></p>
       <ol id="r-options" class="options"></ol>
       <p id="r-you" class="result"></p>
+      <p id="r-round" class="round" hidden></p>
 
       <h3>Standings</h3>
       <div class="table-wrap">
@@ -121,6 +132,8 @@
 
     <section id="screen-final" hidden>
       <h2 tabindex="-1">Final results</h2>
+      <!-- Decoration: the table below says the same. -->
+      <div id="podium" class="podium" aria-hidden="true" hidden></div>
       <div class="table-wrap">
         <table>
           <thead>
@@ -131,6 +144,12 @@
       </div>
       <button id="again-btn" class="primary wide" type="button" hidden>Play again</button>
       <p id="final-wait" class="status" hidden>Waiting for the host to start a new game.</p>
+
+      <div id="awards-box" hidden>
+        <h3>Awards</h3>
+        <ul id="awards" class="awards"></ul>
+      </div>
+      <div id="final-stats" hidden></div>
     </section>
   </main>
 </body>

@@ -14,6 +14,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p client/tsconfig.json --noEmit",
     "start": "node dist/server/index.js",
     "pretest": "npm run build",
+    "start:local": "STATS_FILE=stats.local.json node dist/server/index.js",
     "test": "node --test \"dist/test/*.test.js\"",
     "test:browser": "npm run build && node --test \"dist/test/browser/*.js\"",
     "questions:report": "npm run build:server && node dist/tools/question-report.js",

@@ -4,6 +4,8 @@ import { makeConfig } from './config.js';
 import { loadQuestions, makeDraw } from './questions.js';
 import type { Question } from './questions.js';
 import { createGameServer } from './net.js';
+import { storeFromEnv } from './store.js';
+import type { StatsStore } from './store.js';
 
 const config = makeConfig();
 const port = Number(process.env.PORT ?? 3000);
@@ -19,7 +21,17 @@ try {
   process.exit(1);
 }
 
-const { http, close } = createGameServer({ config, draw: makeDraw(bank) });
+let store: StatsStore;
+try {
+  const chosen = storeFromEnv(process.env);
+  store = chosen.store;
+  console.log(`Stats are kept ${chosen.description}`);
+} catch (err) {
+  console.error(`Cannot start: problem with the stats settings\n${err instanceof Error ? err.message : err}`);
+  process.exit(1);
+}
+
+const { http, close } = createGameServer({ config, draw: makeDraw(bank), store });
 
 http.listen(port, () => {
   console.log(`Trivia server listening on port ${port} with ${bank.length} questions`);

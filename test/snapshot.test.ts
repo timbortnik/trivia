@@ -20,6 +20,7 @@ test('lobby snapshot has the D17 shape and no tokens', () => {
     version: room.version,
     serverNow: T0 + 5,
     code: room.code,
+    groupKey: room.groupKey,
     phase: 'lobby',
     questionIndex: null,
     questionCount: 10,

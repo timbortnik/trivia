@@ -22,5 +22,12 @@ services:
         - tsconfig.json
         - .node-version
         - render.yaml
+    # Where players' stats are kept (group-stats D6). Set the values in the Render dashboard.
+    # Without them the game works, but a restart loses the stats.
+    envVars:
+      - key: TURSO_DATABASE_URL
+        sync: false
+      - key: TURSO_AUTH_TOKEN
+        sync: false
     domains:
       - trivia-server.bortnik.org

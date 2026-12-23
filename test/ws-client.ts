@@ -5,6 +5,7 @@ import { makeConfig } from '../server/config.js';
 import type { Config } from '../server/config.js';
 import { createGameServer } from '../server/net.js';
 import type { GameServer, Logger } from '../server/net.js';
+import type { StatsStore } from '../server/store.js';
 import { QUESTIONS } from './helpers.js';
 import type { ClientMessage, ServerMessage, StateMessage } from '../shared/protocol.js';
 
@@ -19,11 +20,11 @@ export function portOf(server: GameServer): number {
   return (server.http.address() as AddressInfo).port;
 }
 
-export async function startServer(overrides: Partial<Config> = {}): Promise<TestServer> {
+export async function startServer(overrides: Partial<Config> = {}, store?: StatsStore): Promise<TestServer> {
   const config = makeConfig(overrides);
   const draw = (exclude: ReadonlySet<number>, count: number) =>
     QUESTIONS.filter((q) => !exclude.has(q.id)).slice(0, count);
-  const server = createGameServer({ config, draw, log: quiet });
+  const server = createGameServer({ config, draw, log: quiet, ...(store && { store }) });
   await new Promise<void>((resolve) => server.http.listen(0, '127.0.0.1', resolve));
   const port = portOf(server);
   return { ...server, port, url: `ws://127.0.0.1:${port}/ws` };

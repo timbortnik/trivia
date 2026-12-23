@@ -8,6 +8,7 @@ const valid = {
   version: 1,
   serverNow: 0,
   code: 'ABCD',
+  groupKey: 'abcdefghijklmnopqrstuv',
   phase: 'lobby',
   questionIndex: null,
   questionCount: 10,
