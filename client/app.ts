@@ -555,18 +555,6 @@ function renderStats(box: HTMLElement, s: StateMessage): void {
   }));
   box.replaceChildren(el('h3', '', `All-time stats of ${s.code}: ${plural(stats.games, 'game')}`), list);
   if (!stats.saved) box.append(el('p', 'hint', 'These stats may be lost when the room closes.'));
-  if (s.you.isHost) {
-    // Results are kept until the group deletes them (group-stats D8).
-    const remove = el('button', 'link danger', "Delete this group's stats");
-    remove.type = 'button';
-    remove.addEventListener('click', deleteHistory);
-    box.append(remove);
-  }
-}
-
-function deleteHistory(): void {
-  const question = "Delete all stats and names of this group, for everyone? This can't be undone.";
-  if (window.confirm(question)) sendAction({ type: 'deleteHistory' });
 }
 
 function statFacts(p: PlayerStats): string[] {

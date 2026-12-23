@@ -1,4 +1,4 @@
-// Stats over the network: name lookup, the group key, saving, deleting, and a store that fails
+// Stats over the network: name lookup, the group key, saving, and a store that fails
 // (group-stats spec).
 import { test } from 'node:test';
 import type { TestContext } from 'node:test';
@@ -125,14 +125,7 @@ test("someone without the link opens the code first: the group's key replaces th
   assert.equal(catNow.stats?.players.length, 2, "Cat's page gets the group's key and stats too");
   const late = await enter(url, { type: 'join', code: 'CORE', nickname: 'Dan', key: OTHER_KEY });
   assert.equal(late.state.groupKey, key, 'a kept key is not replaced again');
-  assert.equal(late.state.you.isHost, false);
-
-  // Cat opened the room, but must not be able to delete the group's stats.
-  assert.equal(ann.state.you.isHost, true, 'whoever brings the key becomes host');
-  assert.equal(catNow.you.isHost, false);
-  cat.client.send({ type: 'deleteHistory' });
-  assert.equal((await cat.client.next('error')).code, 'not_host');
-  assert.equal((await store.load(key)).length, 2, 'nothing is deleted');
+  assert.equal(catNow.you.isHost, true, 'joining with the key takes the host role from nobody');
 });
 
 test("if reading fails when the room takes the group's key, the history is read again after the next save", async (t) => {
@@ -150,7 +143,7 @@ test("if reading fails when the room takes the group's key, the history is read 
   const cat = await enter(url, { type: 'join', code: 'CORE', nickname: 'Cat' });
   await new Promise((resolve) => setTimeout(resolve, 50)); // the history of Cat's own key is read
   const ann = await enter(url, { type: 'join', code: 'CORE', nickname: 'Ann', key });
-  ann.client.send({ type: 'start' });
+  cat.client.send({ type: 'start' });
   await ann.client.nextState((s) => s.phase === 'question');
   await cat.client.nextState((s) => s.phase === 'question');
   ann.client.send({ type: 'answer', questionIndex: 0, option: 0 });
@@ -159,40 +152,12 @@ test("if reading fails when the room takes the group's key, the history is read 
   assert.equal(final.stats?.saved, true);
 });
 
-test('the host deletes the group stats; they are gone from the room and the store', async (t) => {
-  const store = durable(memoryStore());
-  const { url } = await start(t, store);
-  const { ann, bob, final } = await play(url);
-  await new Promise((resolve) => setTimeout(resolve, 50)); // saved
-  assert.equal((await store.load(final.groupKey)).length, 2);
-
-  bob.send({ type: 'deleteHistory' });
-  assert.equal((await bob.next('error')).code, 'not_host');
-  ann.send({ type: 'deleteHistory' });
-  const cleared = await bob.nextState((s) => s.phase === 'final' && !s.stats);
-  assert.equal(cleared.groupKey, final.groupKey, 'the group keeps its key');
-  assert.deepEqual(await store.load(final.groupKey), []);
-  assert.deepEqual(await lookup(url, 'CORE', final.groupKey), []);
-});
-
-test('deleting the stats while the store is down changes nothing, and the host is told', async (t) => {
-  const memory = memoryStore();
-  const { url } = await start(t, { ...durable(memory), remove: () => Promise.reject(new Error('down')) });
-  const { ann, final } = await play(url);
-  ann.send({ type: 'deleteHistory' });
-  assert.equal((await ann.next('error')).code, 'delete_failed');
-  await new Promise((resolve) => setTimeout(resolve, 50));
-  assert.equal(final.stats?.games, 1);
-  assert.equal(ann.inbox.some((m) => m.type === 'state' && m.phase === 'final' && !m.stats), false, 'the stats are still shown');
-});
-
 test('a store that is down: the game works, and players are told the stats may be lost', async (t) => {
   let saves = 0;
   const down: StatsStore = {
     durable: true,
     load: () => Promise.reject(new Error('down')),
     save: () => (saves++, Promise.reject(new Error('down'))),
-    remove: () => Promise.reject(new Error('down')),
   };
   const { url } = await start(t, down);
   assert.deepEqual(await lookup(url, 'CORE', OTHER_KEY), []);
@@ -210,7 +175,6 @@ test('a save that fails once is tried again', async (t) => {
     durable: true,
     load: memory.load,
     save: (group, results) => (failures-- > 0 ? Promise.reject(new Error('blip')) : memory.save(group, results)),
-    remove: memory.remove,
   };
   const { url } = await start(t, flaky);
   const { final } = await play(url);

@@ -14,12 +14,11 @@ Each room SHALL have a random group key of at least 128 bits, and the system SHA
 - **THEN** the new room shows none of that group's stats
 
 ### Requirement: The group's key replaces a stranger's
-If a room was opened by code alone and no counted game has finished in it, the first joiner who brings a group key SHALL give it to the room and become its host.
+If a room was opened by code alone and no counted game has finished in it, the first joiner who brings a group key SHALL give it to the room. The host SHALL stay the same.
 
 #### Scenario: Stranger opens the code first
 - **WHEN** a stranger opens `CORE` without the link, and then Ann joins with the group's link
-- **THEN** the room shows the group's stats and Ann is its host
-- **AND** the stranger can't delete the stats
+- **THEN** the room shows the group's stats and the stranger is still its host
 
 ### Requirement: Pick a known name
 When a visitor opens a group's link, or enters a code whose group key the device has, the client SHALL list the players who finished a counted game in that group before, most recent first. Without the key the system SHALL NOT list any names. Choosing a name SHALL join the room with that nickname, even if the device holds a token for another player in that room. A name that is in the room and can't be taken over SHALL be shown but not selectable. Typing a new nickname SHALL stay possible.
@@ -83,10 +82,3 @@ With a database configured, the system SHALL keep results across server restarts
 - **WHEN** the database can't be reached during a game
 - **THEN** the game runs to the end and shows its awards and stats
 - **AND** the page says that the stats may be lost
-
-### Requirement: Delete a group's results
-Results SHALL be kept until the group deletes them. The host SHALL be able to delete all of the group's results between games, after a confirmation. Afterwards the stats and the name list SHALL be empty for everyone. If the delete fails, nothing SHALL change and the host SHALL be told.
-
-#### Scenario: Host deletes
-- **WHEN** the host of `CORE` deletes the group's stats in the lobby
-- **THEN** every player's stats box disappears, and the group's link lists no names

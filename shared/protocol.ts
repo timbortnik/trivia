@@ -19,8 +19,7 @@ export type ErrorCode =
   | 'already_in_room'
   | 'not_host'
   | 'wrong_phase'
-  | 'answer_rejected'
-  | 'delete_failed';
+  | 'answer_rejected';
 
 /** Index of an answer option, 0–3. */
 export type OptionIndex = number;
@@ -72,11 +71,6 @@ export interface LookupMessage {
   key: string;
 }
 
-/** Deletes the group's stored results. Host only, in `lobby` and `final` (group-stats D8). */
-export interface DeleteHistoryMessage {
-  type: 'deleteHistory';
-}
-
 export type ClientMessage =
   | CreateMessage
   | JoinMessage
@@ -84,8 +78,7 @@ export type ClientMessage =
   | StartMessage
   | AnswerMessage
   | PlayAgainMessage
-  | LookupMessage
-  | DeleteHistoryMessage;
+  | LookupMessage;
 
 // ---------- server → client ----------
 

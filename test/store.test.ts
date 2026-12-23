@@ -34,13 +34,7 @@ async function checkStore(store: StatsStore, code: string): Promise<void> {
   assert.equal(loaded.length, 3, 'saving twice adds nothing');
   assert.deepEqual(loaded.find((r) => r.nickname === "O'Neil 🎲"), first[0]);
   assert.equal(loaded.at(-1)!.gameId, 'g2', 'oldest first');
-  const other = code === 'ZZZZ' ? 'YYYY' : 'ZZZZ';
-  assert.deepEqual(await store.load(other), [], 'groups are separate');
-  await store.save(other, first);
-  await store.remove(code);
-  assert.deepEqual(await store.load(code), [], 'removed');
-  assert.equal((await store.load(other)).length, 2, 'only that group is removed');
-  await store.remove(other);
+  assert.deepEqual(await store.load(code === 'ZZZZ' ? 'YYYY' : 'ZZZZ'), [], 'groups are separate');
 }
 
 test('memory store', () => checkStore(memoryStore(), 'CORE'));
@@ -48,8 +42,7 @@ test('memory store', () => checkStore(memoryStore(), 'CORE'));
 test('file store keeps results across restarts', async (t) => {
   const file = tempFile(t);
   await checkStore(fileStore(file), 'CORE');
-  await fileStore(file).save('KEPT', [result('g1', 1, 'Ann')]);
-  assert.equal((await fileStore(file).load('KEPT')).length, 1);
+  assert.equal((await fileStore(file).load('CORE')).length, 3);
   assert.ok(!existsSync(`${file}.tmp`));
 });
 

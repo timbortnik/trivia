@@ -18,11 +18,10 @@
 
 - [x] 3.1 A tapped name joins as that name, even where the device holds another player's token.
 - [x] 3.2 Store history under a group key carried in the link; `lookup` and loading need it (D5).
-- [x] 3.3 The host can delete the group's results (D8).
+- [x] 3.3 No deleting in the game: the host's delete button was built and removed again.
 - [x] 3.4 Spec, design, README and tests.
-- [x] 3.5 Whoever brings the group's key to an open room becomes its host (D5).
-- [x] 3.6 Read the history again if reading failed when the room took a key.
-- [x] 3.7 Carry the key after `#` in the link, and still take the first links (D5).
+- [x] 3.5 Read the history again if reading failed when the room took a key.
+- [x] 3.6 Carry the key after `#` in the link, and still take the first links (D5).
 
 ## 4. Ship
 

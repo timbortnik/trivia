@@ -580,18 +580,6 @@ test('two players play a game in headless Chrome', { timeout: 180_000 }, async (
     assert.equal(await bob.evaluate(`document.querySelectorAll('#lobby-players li').length`), 2);
   });
 
-  await step("the host deletes the group's stats", async () => {
-    assert.equal(await bob.visible('lobby-stats'), true);
-    await bob.evaluate(`window.confirm = () => true`);
-    await bob.evaluate(`document.querySelector('#lobby-stats button.danger').click()`);
-    await bob.waitFor(`document.getElementById('lobby-stats').hidden`, 'the stats are gone');
-    const fresh = await open('after-delete');
-    await fresh.goto(link);
-    await fresh.waitFor(shown('screen-home'), 'home');
-    await sleep(500); // time for the name list to arrive, if there were one
-    assert.equal(await fresh.visible('picker'), false, 'no names any more');
-  });
-
   await step('a link to an unused code opens that room; the next visitor joins it', async () => {
     const unused = code === 'KMNP' ? 'QRST' : 'KMNP';
     const dana = await open('dana');
