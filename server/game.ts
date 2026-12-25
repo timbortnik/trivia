@@ -39,10 +39,8 @@ export interface Room {
   code: string;
   /** The group's secret: history is stored under it, and the share link carries it (group-stats D5). */
   groupKey: string;
-  /** False while the key is one the server made up and no game has finished: a joiner's key may replace it. */
+  /** False while the room was opened by code and its key has no results: a joiner's key may replace it. */
   keyKept: boolean;
-  /** Goes up when the group deletes its history, so reads and saves started before don't bring it back (D8). */
-  historyEpoch: number;
   version: number;
   phase: Phase;
   /** Insertion order = join order. */
@@ -196,7 +194,6 @@ function openRoom(lobby: Lobby, code: string | null, nickname: string, now: numb
     code: code ?? newCode(lobby),
     groupKey: key ?? newGroupKey(),
     keyKept: key !== null || code === null, // a new room's key travels in its link from the start
-    historyEpoch: 0,
     version: 0,
     phase: 'lobby',
     players: new Map(),
@@ -262,23 +259,24 @@ export function joinRoom(
   return { room, player, ...adoptKey(room, groupKey) };
 }
 
-// Someone without the link may open the code first. Until the room has a key worth keeping, the
-// first joiner who brings the group's key gives it to the room, so the group isn't split (D5).
+// Someone without the link may open the code first. Until the room has a key worth keeping, a
+// joiner who brings another key gives it to the room, so the group isn't split (D5).
 function adoptKey(room: Room, key: string | null): { keyAdopted?: true } {
   if (key === null || room.keyKept || key === room.groupKey) return {};
   room.groupKey = key;
   room.keyKept = true;
-  room.historyEpoch++;
   room.version++;
   return { keyAdopted: true };
 }
 
-export function rejoinRoom(lobby: Lobby, code: string, token: string, now: number): Entered | Failure {
+export function rejoinRoom(
+  lobby: Lobby, code: string, token: string, now: number, key?: unknown,
+): Entered | Failure {
   const room = findRoom(lobby, code);
   const player = room && [...room.players.values()].find((p) => p.token === token);
   if (!room || !player) return fail('room_not_found', `Room ${String(code).trim().toUpperCase()} no longer exists.`);
   bringBack(lobby, room, player, now);
-  return { room, player };
+  return { room, player, ...adoptKey(room, normalizeGroupKey(key)) };
 }
 
 // The one way back into a room for an existing player: a rejoin with the token, or a takeover
@@ -473,24 +471,6 @@ export function addHistory(room: Room, results: readonly GameResult[]): void {
   if (results.length === 0) return;
   room.history = mergeResults(room.history, results);
   room.stats = groupStats(room.history);
-  room.version++;
-}
-
-/** Checks that this player may delete the group's history now (group-stats D8). */
-export function canDeleteHistory(room: Room, playerId: string): object | Failure {
-  if (playerId !== room.hostId) return fail('not_host', "Only the host can delete the group's stats.");
-  if (room.phase !== 'lobby' && room.phase !== 'final') {
-    return fail('wrong_phase', "The group's stats can be deleted between games.");
-  }
-  return {};
-}
-
-/** Forgets the group's history in the room, after the store has deleted it (group-stats D8). */
-export function clearHistory(room: Room): void {
-  room.history = [];
-  room.unsaved = [];
-  room.stats = null;
-  room.historyEpoch++;
   room.version++;
 }
 

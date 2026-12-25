@@ -12,7 +12,7 @@ Rooms live only in the server's memory. Render Free restarts at any time and has
 
 **Non-Goals:**
 - Proof of identity. Anyone with the group's link can see its names and pick one, as nicknames already work.
-- Expiry. Results are kept until the group deletes them (D8).
+- Deleting or expiry in the game. Results are kept; on request, the owner deletes a group's rows in the database, by the key in its link. A delete button for the host was built and removed: it is rarely needed, can't be undone, and any friend with the link can become host.
 
 ## Decisions
 
@@ -35,11 +35,11 @@ Rooms live only in the server's memory. Render Free restarts at any time and has
 
 ### D5. A secret group key, carried in the link
 - A 4-letter code is easy to guess (about 457,000 of them, and words like `CORE` come first), so it can't guard a permanent record. History is stored under a group key instead: 128 random bits in base64url, made when a room opens. The code still joins or opens a room, as before.
-- The share link carries both: `?room=CORE&key=…`. The page keeps the key per code, so "Play in room CORE again" and typing the code on the same device still find the group. Every `state` carries the key, so a player who joined by code alone gets it too.
+- The share link carries both: `?room=CORE#key=…`. Browsers don't send the part after `#`, so the key doesn't reach the web host or its logs. The first links had `&key=…`; the page still takes them and updates the address. A key that isn't well-formed is ignored. Opening a link that differs only after `#` reloads the page, so it works in a tab that already shows the room code. The page keeps the key per code, so "Play in room CORE again" and typing the code on the same device still find the group. Every `state` carries the key, so a player who joined by code alone gets it too.
 - Opening a code with a key reads that group's history. Opening it without one starts a new group with a new key. So a guessed code, or a new random code that another group used before, shows no history.
 - `lookup` needs the key. A wrong or missing key gets an empty list, and the answer only says who is in the room when the room has that key. Guessing a key is hopeless, so the per-connection limit of 30 reads is only there to cap the database work one page can cause.
-- Someone without the link may open the code before the group arrives. Until a game has finished in that room, the first joiner who brings a key gives it to the room, and everyone in it gets the new key. After that the room's key is kept: a joiner with another key joins and takes the room's key.
-- What a guessed code still gives: if the room is open, joining it and seeing what it shows, the group's stats included. That is no worse than any live game today.
+- Someone without the link may open the code before the group arrives. Until the room's key has results, a player who joins or rejoins with another key gives it to the room, and everyone in it gets the new key. The same goes for a room opened with a key that has no results: it may be one the server made up for an earlier room. If the results can't be read, the key stays. A room made with "Create a new room" also keeps its key, because its link may already be shared. The host stays the same. Two keys without results can replace each other this way, for example when a player reconnects with the old one. We accept that, because keeping the first one could refuse the group's real key. Once the key has results it is kept: a joiner with another key joins and takes the room's key.
+- What a guessed code still gives: if the room is open, joining it and seeing what it shows, the group's stats included. The page also gets the key, so that person can open the group's history later. We accept this, because friends who join by code alone should belong to the group too.
 - *Alternative: accounts.* Out of proportion for a game among friends.
 - *Alternative: the room code as the group.* Simpler, but anyone could read a group's names by trying codes, and a new random code could land on another group's history.
 
@@ -53,15 +53,11 @@ Rooms live only in the server's memory. Render Free restarts at any time and has
 - Saving is tried three times, then again with the room's next game. Requests stop after 5 seconds.
 - While results aren't safe, `stats.saved` is false and the page says the stats may be lost.
 
-### D8. Results are kept until the group deletes them
-- There is no expiry. The host can delete the group's results from the stats box in the lobby or on the final screen, after a confirmation.
-- The server waits for a save on its way, deletes the group's rows in the store, and only then clears the stats in the room. If the store fails, nothing changes and the host is told to try again.
-- The key stays the same, so the group plays on with empty stats. Reads and failed saves that started before the delete don't bring the old results back.
-
 ## Risks / Trade-offs
 
-- **[Someone with the link]** → The link opens the group's names and stats, so it is as private as the group keeps it. The host can delete the history.
+- **[Someone with the link]** → The link opens the group's names and stats, so it is as private as the group keeps it.
 - **[Typing the code on a new device]** → Without the link the page shows no names, and says to open the group's link. If the room is open, joining it gives the key anyway.
+- **[A guesser joins an open room]** → They get the group's key, so they can see its names and stats later too. Accepted for a game among friends.
 - **[Someone opens the code first without the link]** → The group's key replaces theirs when a group member joins, as long as no game has finished there yet (D5).
 - **[A random code starts a new group]** → The form says to use the same link every time, and offers the last room.
 - **[Two people with the same nickname]** → Their stats are added together, as the group sees one name.

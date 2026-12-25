@@ -7,7 +7,7 @@ The same friends play together again and again, but every game is forgotten when
 ## What Changes
 
 - **Names:** the group's link lists the players who were in the group before. One tap on a name joins as that player. The plain address offers the last room played on this device.
-- **Privacy:** a group is a random key carried in its link, not the guessable room code. The host can delete the group's results; nothing expires on its own.
+- **Privacy:** a group is a random key carried in its link, not the guessable room code.
 - **After each question:** the fastest correct player, streaks, and places gained or lost.
 - **After each game:** awards with a light tone, at least one for everyone who took part, and the group's all-time stats. The lobby shows those stats too.
 - **Storage:** results are kept in a Turso database (free plan, no card), called with `fetch`. Without it the server runs as before and keeps stats in memory.
@@ -15,7 +15,7 @@ The same friends play together again and again, but every game is forgotten when
 
 This reverses "persistent stats" being out of scope in add-multiplayer-trivia. Accounts stay out of scope.
 
-Out of scope: accounts or passwords, deleting or renaming one player, expiry of old results, stats across groups, and stats per question.
+Out of scope: accounts or passwords, deleting or renaming a player, deleting results in the game, expiry of old results, stats across groups, and stats per question.
 
 ## Capabilities
 
@@ -29,7 +29,7 @@ None.
 
 ## Impact
 
-- **Protocol:** new `lookup` and `deleteHistory` messages, the `group` answer, an optional `key` on `join`, `groupKey` on `state`, and optional fields on `state`. Older pages keep working with the new server, and the new page with an older server.
+- **Protocol:** a new `lookup` message and its `group` answer, an optional `key` on `join`, `groupKey` on `state`, and optional fields on `state`. Older pages keep working with the new server, and the new page with an older server.
 - **Server:** new `server/stats.ts` and `server/store.ts`; `game.ts` records each question; `net.ts` loads and saves.
 - **Client:** `client/index.html`, `client/app.ts` and `client/style.css`.
 - **Dependencies:** none added.

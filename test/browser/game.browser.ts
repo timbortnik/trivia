@@ -373,7 +373,7 @@ test('two players play a game in headless Chrome', { timeout: 180_000 }, async (
     code = await alice.text('lobby-code');
     assert.match(code, /^[A-HJ-NP-Z]{4}$/);
     link = await alice.evaluate<string>(`document.getElementById('share-link').value`);
-    assert.match(link, new RegExp(`^${site.url}/\\?room=${code}&key=[A-Za-z0-9_-]{22}$`), 'the link carries the group key');
+    assert.match(link, new RegExp(`^${site.url}/\\?room=${code}#key=[A-Za-z0-9_-]{22}$`), 'the link carries the group key');
     assert.equal(await alice.evaluate('location.href'), link);
     assert.equal(await alice.visible('notice'), false, 'wake-up notice cleared');
   });
@@ -508,7 +508,22 @@ test('two players play a game in headless Chrome', { timeout: 180_000 }, async (
     await game?.close();
     game = null;
     await bob.waitFor(noticeMatches('reconnect'), 'reconnecting notice');
+
+    const waiting = await open('waiting'); // joins by code while the server is down, then opens the link
+    await waiting.goto(`${site.url}/?room=${code}`);
+    await waiting.waitFor(shown('screen-home'), 'home');
+    await waiting.type('nickname', 'Wes');
+    await waiting.click('enter-btn');
+    await waiting.waitFor(`/Waiting for the game server/.test(document.getElementById('home-status').innerText)`, 'the join waits');
+    await waiting.evaluate(`location.href = ${JSON.stringify(link)}`);
+    const stored = `localStorage['trivia:group:${code}']`;
+    await waiting.waitFor(`${stored} === ${JSON.stringify(link.split('#key=')[1])}`, "the link's key is stored");
+    await waiting.evaluate(`${stored} = '${'X'.repeat(22)}'`); // as another tab in the room would
+
     game = await startGameServer();
+    await waiting.waitFor(shown('picker'), "the link's key is used, not a join without it", 20_000);
+    await waiting.close();
+    pages.splice(pages.indexOf(waiting), 1);
     await bob.waitFor(`${shown('screen-home')} && ${shown('info')} && ` +
       `/no longer in room/i.test(document.getElementById('info').innerText)`, 'no-longer-in-room message', 20_000);
     assert.equal(await bob.text('info'), `You're no longer in room ${code}. Press Join to go back in.`);
@@ -529,6 +544,19 @@ test('two players play a game in headless Chrome', { timeout: 180_000 }, async (
     await stranger.goto(`${site.url}/?room=${code}`);
     await stranger.waitFor(shown('picker-hint'), 'the hint to use the link');
     assert.equal(await stranger.visible('picker'), false, 'the code alone shows no names');
+    await stranger.evaluate(`location.href = ${JSON.stringify(link)}`); // same page, only the # part is new
+    await stranger.waitFor(shown('picker'), 'the link opened in the same tab shows the names');
+    await stranger.evaluate(`window.beforeReload = true; location.hash = 'key=damaged'`);
+    await stranger.waitFor(`!window.beforeReload && ${shown('picker')}`, 'the names again, after the page reloads');
+    assert.equal(await stranger.evaluate(`localStorage.getItem('trivia:group:${code}')`), link.split('#key=')[1],
+      "a damaged key doesn't replace a good one");
+
+    const oldLink = await open('old-link'); // the first links had &key= instead of #key=
+    await oldLink.goto(link.replace('#', '&'));
+    await oldLink.waitFor(shown('picker'), 'an old link shows the names');
+    assert.equal(await oldLink.evaluate('location.href'), link, 'and the address is updated');
+    await oldLink.close();
+    pages.splice(pages.indexOf(oldLink), 1);
 
     const phone = await open('phone');
     await phone.goto(link);
@@ -571,18 +599,6 @@ test('two players play a game in headless Chrome', { timeout: 180_000 }, async (
     assert.equal(await bob.evaluate(`document.querySelectorAll('#lobby-players li').length`), 2);
   });
 
-  await step("the host deletes the group's stats", async () => {
-    assert.equal(await bob.visible('lobby-stats'), true);
-    await bob.evaluate(`window.confirm = () => true`);
-    await bob.evaluate(`document.querySelector('#lobby-stats button.danger').click()`);
-    await bob.waitFor(`document.getElementById('lobby-stats').hidden`, 'the stats are gone');
-    const fresh = await open('after-delete');
-    await fresh.goto(link);
-    await fresh.waitFor(shown('screen-home'), 'home');
-    await sleep(500); // time for the name list to arrive, if there were one
-    assert.equal(await fresh.visible('picker'), false, 'no names any more');
-  });
-
   await step('a link to an unused code opens that room; the next visitor joins it', async () => {
     const unused = code === 'KMNP' ? 'QRST' : 'KMNP';
     const dana = await open('dana');
@@ -603,12 +619,21 @@ test('two players play a game in headless Chrome', { timeout: 180_000 }, async (
     await erin.waitFor(shown('screen-lobby'), 'Erin joins the same room');
     assert.equal(await erin.visible('start-btn'), false, 'Erin is not host');
     await dana.waitFor(`document.querySelectorAll('#lobby-players li').length === 2`, 'Dana sees two players');
+
+    // Erin joined by code; now she opens her group's link in a new tab, which rejoins with her token.
+    const groupLink = `${site.url}/?room=${unused}#key=${'E'.repeat(22)}`;
+    const erinTab2 = await open('erin-tab2', erin.contextId);
+    await erinTab2.goto(groupLink);
+    await erinTab2.waitFor(shown('screen-lobby'), 'Erin rejoins');
+    assert.equal(await erinTab2.evaluate(`document.getElementById('share-link').value`), groupLink, "the room takes the link's key");
+    await dana.waitFor(`document.getElementById('share-link').value === ${JSON.stringify(groupLink)}`, 'Dana gets it too');
   });
 
   await step('no page errors and no unexpected requests', async () => {
     assert.deepEqual(pages.flatMap((page) => page.problems), []);
     // Only the page and the game WebSocket: a request for app.js or style.css means the page isn't one file.
-    const allowed = new RegExp(`^${site.url}/(\\?room=[A-Z]{4}(&key=[A-Za-z0-9_-]{22})?)?$|^ws://localhost:3000/ws$`);
+    // A request with a key would send the group's secret to the web host (group-stats D5).
+    const allowed = new RegExp(`^${site.url}/(\\?room=[A-Z]{4})?$|^ws://localhost:3000/ws$`);
     const unexpected = [...new Set(pages.flatMap((page) => page.requests))].filter((url) => !allowed.test(url));
     assert.deepEqual(unexpected, []);
   });

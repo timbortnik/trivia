@@ -44,6 +44,9 @@ let stopped = false; // set by `replaced`: never reconnect automatically
 
 // Room and requests
 let roomCode = (new URLSearchParams(location.search).get('room') || '').trim().toUpperCase();
+// The key of the link this page was opened with, until a room is joined. Another tab in the same room
+// may store the room's old key again before this page has sent the link's (group-stats D5).
+let linkKey: { code: string; key: string } | null = null;
 let queued: CreateMessage | JoinMessage | null = null; // chosen while not connected; sent on open
 let awaiting: RoomRequest | null = null; // sent and not yet answered
 // The join the player chose, when enterRoom sent a rejoin with a stored token instead (returning-players D5).
@@ -95,7 +98,8 @@ function onOpen(): void {
   setNotice(null);
   const token = roomCode ? readStored(tokenKey(roomCode)) : null;
   if (token) {
-    request({ type: 'rejoin', code: roomCode, token });
+    const key = groupKeyFor(roomCode);
+    request({ type: 'rejoin', code: roomCode, token, ...(key && { key }) });
   } else if (queued) {
     enterRoom(queued);
   } else {
@@ -140,7 +144,7 @@ function request(msg: RoomRequest, fallback: JoinMessage | null = null): void {
 function enterRoom(msg: CreateMessage | JoinMessage): void {
   const token = msg.type === 'join' ? readStored(tokenKey(msg.code)) : null;
   if (msg.type === 'join' && token && sameNickname(readStored(nicknameKey(msg.code)), msg.nickname)) {
-    request({ type: 'rejoin', code: msg.code, token }, msg);
+    request({ type: 'rejoin', code: msg.code, token, ...(msg.key && { key: msg.key }) }, msg);
   } else {
     request(msg);
   }
@@ -187,6 +191,7 @@ function onMessage(event: MessageEvent<string>): void {
 
 function onJoined(msg: JoinedMessage): void {
   roomCode = msg.code;
+  linkKey = null; // sent; from now on the room says which key it has
   writeStored(tokenKey(msg.code), msg.token);
   writeStored(ROOM_KEY, msg.code);
   // The server accepted this nickname, so offer it next time (returning-players D6). A rejoin
@@ -281,7 +286,7 @@ function enterFromForm(): void {
   const nickname = $<HTMLInputElement>('nickname').value;
   const code = $<HTMLInputElement>('code').value.trim().toUpperCase();
   // An empty code creates a room with a random code; any code joins or reopens that room (D2).
-  const key = code ? readStored(groupKeyKey(code)) : null;
+  const key = code ? groupKeyFor(code) : null;
   const msg: CreateMessage | JoinMessage = code
     ? { type: 'join', code, nickname, ...(key && { key }) }
     : { type: 'create', nickname };
@@ -381,7 +386,7 @@ function renderHome(): void {
 // group's key, from its link, opens them (group-stats D5).
 function renderPicker(code: string): void {
   const valid = /^[A-Z]{4}$/.test(code);
-  const key = valid ? readStored(groupKeyKey(code)) : null;
+  const key = valid ? groupKeyFor(code) : null;
   if (key && code !== lookedUp && isOpen() && awaiting === null) {
     lookedUp = code;
     lookupPending = true;
@@ -555,18 +560,6 @@ function renderStats(box: HTMLElement, s: StateMessage): void {
   }));
   box.replaceChildren(el('h3', '', `All-time stats of ${s.code}: ${plural(stats.games, 'game')}`), list);
   if (!stats.saved) box.append(el('p', 'hint', 'These stats may be lost when the room closes.'));
-  if (s.you.isHost) {
-    // Results are kept until the group deletes them (group-stats D8).
-    const remove = el('button', 'link danger', "Delete this group's stats");
-    remove.type = 'button';
-    remove.addEventListener('click', deleteHistory);
-    box.append(remove);
-  }
-}
-
-function deleteHistory(): void {
-  const question = "Delete all stats and names of this group, for everyone? This can't be undone.";
-  if (window.confirm(question)) sendAction({ type: 'deleteHistory' });
 }
 
 function statFacts(p: PlayerStats): string[] {
@@ -693,10 +686,27 @@ function clearError(): void {
 }
 
 // The page's address for a room. The group's key rides along, so the link opens the group's names
-// and stats (group-stats D5).
+// and stats. It comes after `#`, which browsers don't send to the web host (group-stats D5).
 function roomPath(code: string, key = readStored(groupKeyKey(code))): string {
   const query = `?room=${encodeURIComponent(code)}`;
-  return location.pathname + (key ? `${query}&key=${encodeURIComponent(key)}` : query);
+  return location.pathname + (key ? `${query}#key=${encodeURIComponent(key)}` : query);
+}
+
+// Keeps the group key of the link this page was opened with, for the name list and for reopening the
+// room (D5). The first links had `&key=` instead of `#key=`; they still work, and the address is
+// updated. A damaged key is ignored, so it can't replace a good one.
+function keepLinkKey(): void {
+  const oldKey = new URLSearchParams(location.search).get('key');
+  const key = new URLSearchParams(location.hash.slice(1)).get('key') ?? oldKey;
+  if (!roomCode || !key || !/^[A-Za-z0-9_-]{22}$/.test(key)) return;
+  linkKey = { code: roomCode, key };
+  writeStored(groupKeyKey(roomCode), key);
+  if (oldKey) history.replaceState(null, '', roomPath(roomCode, key));
+}
+
+// The group key to send for a room: the link's, else the one this device keeps.
+function groupKeyFor(code: string): string | null {
+  return linkKey?.code === code ? linkKey.key : readStored(groupKeyKey(code));
 }
 
 // ---- Storage: player tokens (design D17) and the last nickname (returning-players D6) ----
@@ -748,11 +758,12 @@ $('start-btn').addEventListener('click', () => sendAction({
 $('again-btn').addEventListener('click', () => sendAction({ type: 'playAgain' }));
 $('copy-btn').addEventListener('click', () => void copyLink());
 $('reload-btn').addEventListener('click', () => location.reload());
+// Opening the group's link in a tab that already shows the same room code only changes the part after
+// `#`, which doesn't load the page. Load it, so that link works like any other (group-stats D5).
+window.addEventListener('hashchange', () => location.reload());
 
 $<HTMLInputElement>('code').value = roomCode;
-// A link's group key is kept for its room code, for the name list and for reopening the room (D5).
-const linkKey = new URLSearchParams(location.search).get('key');
-if (roomCode && linkKey) writeStored(groupKeyKey(roomCode), linkKey);
+keepLinkKey();
 // Offer the last accepted nickname, unless the browser has already filled the field (D6).
 const nicknameInput = $<HTMLInputElement>('nickname');
 if (!nicknameInput.value) nicknameInput.value = readStored(NICKNAME_KEY) ?? '';

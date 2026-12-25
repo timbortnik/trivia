@@ -16,8 +16,6 @@ export interface StatsStore {
   load(group: string): Promise<GameResult[]>;
   /** Saves the results of one or more games. Saving the same results again changes nothing. */
   save(group: string, results: readonly GameResult[]): Promise<void>;
-  /** Deletes every result of the group (group-stats D8). */
-  remove(group: string): Promise<void>;
 }
 
 const resultKey = (r: GameResult): string => `${r.gameId}:${nameKey(r.nickname)}`;
@@ -36,9 +34,6 @@ export function memoryStore(): StatsStore {
     save: async (group, results) => {
       groups.set(group, mergeResults(groups.get(group) ?? [], results));
     },
-    remove: async (group) => {
-      groups.delete(group);
-    },
   };
 }
 
@@ -47,19 +42,13 @@ export function fileStore(path: string): StatsStore {
   const groups = new Map<string, GameResult[]>(
     existsSync(path) ? Object.entries(JSON.parse(readFileSync(path, 'utf8')) as Record<string, GameResult[]>) : [],
   );
-  const write = (): void => {
-    writeFileSync(`${path}.tmp`, JSON.stringify(Object.fromEntries(groups), null, 1));
-    renameSync(`${path}.tmp`, path); // never leaves a half-written file
-  };
   return {
     durable: true,
     load: async (group) => [...(groups.get(group) ?? [])],
     save: async (group, results) => {
       groups.set(group, mergeResults(groups.get(group) ?? [], results));
-      write();
-    },
-    remove: async (group) => {
-      if (groups.delete(group)) write();
+      writeFileSync(`${path}.tmp`, JSON.stringify(Object.fromEntries(groups), null, 1));
+      renameSync(`${path}.tmp`, path); // never leaves a half-written file
     },
   };
 }
@@ -132,9 +121,6 @@ export function tursoStore(databaseUrl: string, token: string): StatsStore {
           integer(r.bestStreak), text(JSON.stringify(r.categories)),
         ]),
       });
-    },
-    async remove(group) {
-      await run({ sql: 'DELETE FROM results WHERE group_key = ?', args: [text(group)] });
     },
   };
 }
