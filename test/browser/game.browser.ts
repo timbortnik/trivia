@@ -516,6 +516,9 @@ test('two players play a game in headless Chrome', { timeout: 180_000 }, async (
     await waiting.click('enter-btn');
     await waiting.waitFor(`/Waiting for the game server/.test(document.getElementById('home-status').innerText)`, 'the join waits');
     await waiting.evaluate(`location.href = ${JSON.stringify(link)}`);
+    const stored = `localStorage['trivia:group:${code}']`;
+    await waiting.waitFor(`${stored} === ${JSON.stringify(link.split('#key=')[1])}`, "the link's key is stored");
+    await waiting.evaluate(`${stored} = '${'X'.repeat(22)}'`); // as another tab in the room would
 
     game = await startGameServer();
     await waiting.waitFor(shown('picker'), "the link's key is used, not a join without it", 20_000);

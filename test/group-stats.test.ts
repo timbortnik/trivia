@@ -148,6 +148,19 @@ test("a room reopened with a key without results takes the group's key", async (
   await ann.client.nextState((s) => s.stats?.games === 1);
 });
 
+test("a key without results that came first doesn't keep out the group's key", async (t) => {
+  const { store, key } = await storeWithGame();
+  const { url } = await start(t, store);
+  await enter(url, { type: 'join', code: 'CORE', nickname: 'Bob' });
+  await settle();
+  const eve = await enter(url, { type: 'join', code: 'CORE', nickname: 'Eve', key: OTHER_KEY });
+  assert.equal(eve.state.groupKey, OTHER_KEY);
+  await settle();
+  const ann = await enter(url, { type: 'join', code: 'CORE', nickname: 'Ann', key });
+  assert.equal(ann.state.groupKey, key);
+  await ann.client.nextState((s) => s.stats?.games === 1);
+});
+
 test("a room keeps its key if the results can't be read, or if it was just created", async (t) => {
   const { store, key } = await storeWithGame();
   const { url } = await start(t, { ...store, load: () => Promise.reject(new Error('down')) });

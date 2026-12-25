@@ -23,6 +23,7 @@
 - [x] 3.5 Read the history again if reading failed when the room took a key.
 - [x] 3.6 Carry the key after `#` in the link, and still take the first links (D5).
 - [x] 3.7 Don't lose the link's key when a room is reopened, on a rejoin, or while a join waits (D5).
+- [x] 3.8 Don't lose the link's key to another tab, and say that a key without results can always be replaced (D5).
 
 ## 4. Ship
 

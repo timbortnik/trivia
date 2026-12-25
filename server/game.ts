@@ -259,8 +259,8 @@ export function joinRoom(
   return { room, player, ...adoptKey(room, groupKey) };
 }
 
-// Someone without the link may open the code first. Until the room has a key worth keeping, the
-// first joiner who brings the group's key gives it to the room, so the group isn't split (D5).
+// Someone without the link may open the code first. Until the room has a key worth keeping, a
+// joiner who brings another key gives it to the room, so the group isn't split (D5).
 function adoptKey(room: Room, key: string | null): { keyAdopted?: true } {
   if (key === null || room.keyKept || key === room.groupKey) return {};
   room.groupKey = key;
