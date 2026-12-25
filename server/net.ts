@@ -195,13 +195,14 @@ export function createGameServer({
         ? game.createRoom(lobby, msg.nickname, t)
         : msg.type === 'join'
           ? game.joinRoom(lobby, msg.code, msg.nickname, t, msg.key)
-          : game.rejoinRoom(lobby, msg.code, msg.token, t);
+          : game.rejoinRoom(lobby, msg.code, msg.token, t, msg.key);
     if (game.isFailure(result)) return sendError(conn, result.error);
 
     const { room, player } = result;
     if (msg.type === 'create') log.info(`Room ${room.code} created (${lobby.rooms.size} rooms)`);
     if (result.keyAdopted) historyLoaded.delete(room); // what was read belongs to the old key
-    if (result.opened || result.keyAdopted) void loadHistory(room);
+    // A created room's link may already be shared, so its key stays even without results.
+    if (result.opened || result.keyAdopted) void loadHistory(room, msg.type !== 'create');
     const key = keyOf(room, player.id);
     const previous = connections.get(key);
     if (previous) {
@@ -261,8 +262,11 @@ export function createGameServer({
     send(conn.ws, { type: 'group', code, players: groupMembers(history, inRoom) });
   }
 
-  /** Reads the group's earlier results into a room. */
-  async function loadHistory(room: Room): Promise<void> {
+  /**
+   * Reads the group's earlier results into a room. If the key turns out to have none, it may be one
+   * the server made up for an earlier room, so with `mayReplaceKey` a joiner's key can replace it (D5).
+   */
+  async function loadHistory(room: Room, mayReplaceKey = false): Promise<void> {
     const { groupKey } = room;
     let results: GameResult[] = [];
     let problem = false;
@@ -278,6 +282,7 @@ export function createGameServer({
     const before = room.version;
     setSaved(room, store.durable && !problem);
     game.addHistory(room, results);
+    if (mayReplaceKey && !problem && room.history.length === 0) room.keyKept = false;
     afterChange(room, before);
   }
 

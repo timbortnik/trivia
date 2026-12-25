@@ -39,7 +39,7 @@ export interface Room {
   code: string;
   /** The group's secret: history is stored under it, and the share link carries it (group-stats D5). */
   groupKey: string;
-  /** False while the key is one the server made up and no game has finished: a joiner's key may replace it. */
+  /** False while the room was opened by code and its key has no results: a joiner's key may replace it. */
   keyKept: boolean;
   version: number;
   phase: Phase;
@@ -269,12 +269,14 @@ function adoptKey(room: Room, key: string | null): { keyAdopted?: true } {
   return { keyAdopted: true };
 }
 
-export function rejoinRoom(lobby: Lobby, code: string, token: string, now: number): Entered | Failure {
+export function rejoinRoom(
+  lobby: Lobby, code: string, token: string, now: number, key?: unknown,
+): Entered | Failure {
   const room = findRoom(lobby, code);
   const player = room && [...room.players.values()].find((p) => p.token === token);
   if (!room || !player) return fail('room_not_found', `Room ${String(code).trim().toUpperCase()} no longer exists.`);
   bringBack(lobby, room, player, now);
-  return { room, player };
+  return { room, player, ...adoptKey(room, normalizeGroupKey(key)) };
 }
 
 // The one way back into a room for an existing player: a rejoin with the token, or a takeover

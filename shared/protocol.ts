@@ -43,6 +43,8 @@ export interface RejoinMessage {
   type: 'rejoin';
   code: string;
   token: string;
+  /** As in `join`: the room takes it if its own key isn't kept yet (group-stats D5). */
+  key?: string;
 }
 
 export interface StartMessage {

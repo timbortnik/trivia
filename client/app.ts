@@ -95,7 +95,8 @@ function onOpen(): void {
   setNotice(null);
   const token = roomCode ? readStored(tokenKey(roomCode)) : null;
   if (token) {
-    request({ type: 'rejoin', code: roomCode, token });
+    const key = readStored(groupKeyKey(roomCode));
+    request({ type: 'rejoin', code: roomCode, token, ...(key && { key }) });
   } else if (queued) {
     enterRoom(queued);
   } else {
@@ -140,7 +141,7 @@ function request(msg: RoomRequest, fallback: JoinMessage | null = null): void {
 function enterRoom(msg: CreateMessage | JoinMessage): void {
   const token = msg.type === 'join' ? readStored(tokenKey(msg.code)) : null;
   if (msg.type === 'join' && token && sameNickname(readStored(nicknameKey(msg.code)), msg.nickname)) {
-    request({ type: 'rejoin', code: msg.code, token }, msg);
+    request({ type: 'rejoin', code: msg.code, token, ...(msg.key && { key: msg.key }) }, msg);
   } else {
     request(msg);
   }
@@ -698,16 +699,6 @@ function keepLinkKey(): void {
   if (oldKey) history.replaceState(null, '', roomPath(roomCode, key));
 }
 
-// Opening the group's link in a tab that already shows the same room code only changes the part
-// after `#`, so the page isn't loaded again.
-function onHashChange(): void {
-  if (state) return; // in a room, the room's own key counts
-  keepLinkKey();
-  group = null;
-  lookedUp = null;
-  render(state);
-}
-
 // ---- Storage: player tokens (design D17) and the last nickname (returning-players D6) ----
 // localStorage can be blocked by browser settings; the game still works then,
 // only a refresh cannot rejoin and the nickname isn't filled in.
@@ -757,7 +748,9 @@ $('start-btn').addEventListener('click', () => sendAction({
 $('again-btn').addEventListener('click', () => sendAction({ type: 'playAgain' }));
 $('copy-btn').addEventListener('click', () => void copyLink());
 $('reload-btn').addEventListener('click', () => location.reload());
-window.addEventListener('hashchange', onHashChange);
+// Opening the group's link in a tab that already shows the same room code only changes the part after
+// `#`, which doesn't load the page. Load it, so that link works like any other (group-stats D5).
+window.addEventListener('hashchange', () => location.reload());
 
 $<HTMLInputElement>('code').value = roomCode;
 keepLinkKey();

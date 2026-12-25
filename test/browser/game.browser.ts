@@ -508,7 +508,19 @@ test('two players play a game in headless Chrome', { timeout: 180_000 }, async (
     await game?.close();
     game = null;
     await bob.waitFor(noticeMatches('reconnect'), 'reconnecting notice');
+
+    const waiting = await open('waiting'); // joins by code while the server is down, then opens the link
+    await waiting.goto(`${site.url}/?room=${code}`);
+    await waiting.waitFor(shown('screen-home'), 'home');
+    await waiting.type('nickname', 'Wes');
+    await waiting.click('enter-btn');
+    await waiting.waitFor(`/Waiting for the game server/.test(document.getElementById('home-status').innerText)`, 'the join waits');
+    await waiting.evaluate(`location.href = ${JSON.stringify(link)}`);
+
     game = await startGameServer();
+    await waiting.waitFor(shown('picker'), "the link's key is used, not a join without it", 20_000);
+    await waiting.close();
+    pages.splice(pages.indexOf(waiting), 1);
     await bob.waitFor(`${shown('screen-home')} && ${shown('info')} && ` +
       `/no longer in room/i.test(document.getElementById('info').innerText)`, 'no-longer-in-room message', 20_000);
     assert.equal(await bob.text('info'), `You're no longer in room ${code}. Press Join to go back in.`);
@@ -531,6 +543,10 @@ test('two players play a game in headless Chrome', { timeout: 180_000 }, async (
     assert.equal(await stranger.visible('picker'), false, 'the code alone shows no names');
     await stranger.evaluate(`location.href = ${JSON.stringify(link)}`); // same page, only the # part is new
     await stranger.waitFor(shown('picker'), 'the link opened in the same tab shows the names');
+    await stranger.evaluate(`window.beforeReload = true; location.hash = 'key=damaged'`);
+    await stranger.waitFor(`!window.beforeReload && ${shown('picker')}`, 'the names again, after the page reloads');
+    assert.equal(await stranger.evaluate(`localStorage.getItem('trivia:group:${code}')`), link.split('#key=')[1],
+      "a damaged key doesn't replace a good one");
 
     const oldLink = await open('old-link'); // the first links had &key= instead of #key=
     await oldLink.goto(link.replace('#', '&'));
@@ -600,6 +616,14 @@ test('two players play a game in headless Chrome', { timeout: 180_000 }, async (
     await erin.waitFor(shown('screen-lobby'), 'Erin joins the same room');
     assert.equal(await erin.visible('start-btn'), false, 'Erin is not host');
     await dana.waitFor(`document.querySelectorAll('#lobby-players li').length === 2`, 'Dana sees two players');
+
+    // Erin joined by code; now she opens her group's link in a new tab, which rejoins with her token.
+    const groupLink = `${site.url}/?room=${unused}#key=${'E'.repeat(22)}`;
+    const erinTab2 = await open('erin-tab2', erin.contextId);
+    await erinTab2.goto(groupLink);
+    await erinTab2.waitFor(shown('screen-lobby'), 'Erin rejoins');
+    assert.equal(await erinTab2.evaluate(`document.getElementById('share-link').value`), groupLink, "the room takes the link's key");
+    await dana.waitFor(`document.getElementById('share-link').value === ${JSON.stringify(groupLink)}`, 'Dana gets it too');
   });
 
   await step('no page errors and no unexpected requests', async () => {

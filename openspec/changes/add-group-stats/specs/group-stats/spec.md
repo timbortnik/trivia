@@ -14,11 +14,19 @@ Each room SHALL have a random group key of at least 128 bits, and the system SHA
 - **THEN** the new room shows none of that group's stats
 
 ### Requirement: The group's key replaces a stranger's
-If a room was opened by code alone and no counted game has finished in it, the first joiner who brings a group key SHALL give it to the room. The host SHALL stay the same.
+If a room was opened by code, or with a key that has no results, and no counted game has finished in it, the first player who joins or rejoins with another group key SHALL give it to the room. The host SHALL stay the same.
 
 #### Scenario: Stranger opens the code first
 - **WHEN** a stranger opens `CORE` without the link, and then Ann joins with the group's link
 - **THEN** the room shows the group's stats and the stranger is still its host
+
+#### Scenario: Reopened with a made-up key
+- **WHEN** Bob opened `CORE` by code, the server restarts before a game finishes, Bob opens `CORE` again, and then Ann joins with the group's link
+- **THEN** the room shows the group's stats
+
+#### Scenario: Opening the link after joining by code
+- **WHEN** Cat is in room `CORE` by code alone, no counted game has finished there, and Cat opens the group's link in another tab
+- **THEN** Cat is the same player, and the room shows the group's stats
 
 ### Requirement: Pick a known name
 When a visitor opens a group's link, or enters a code whose group key the device has, the client SHALL list the players who finished a counted game in that group before, most recent first. Without the key the system SHALL NOT list any names. Choosing a name SHALL join the room with that nickname, even if the device holds a token for another player in that room. A name that is in the room and can't be taken over SHALL be shown but not selectable. Typing a new nickname SHALL stay possible.
